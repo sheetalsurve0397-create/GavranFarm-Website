@@ -282,26 +282,57 @@
   .animate-rise { animation: none; }
 }
 
-/* Research-led AgriTech theme */
+/* Earthy Cream (#FAF7F2), Forest Green (#1B4332) & Gold (#C8963E) theme */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(1 0 0); --cream: var(--background); --card: oklch(1 0 0); --popover: var(--card);
-  --foreground: oklch(0.29 0.035 164); --card-foreground: var(--foreground); --popover-foreground: var(--foreground);
-  --primary: oklch(0.289235425 0.051173371 163.623262328); --forest: var(--primary); --forest-deep: oklch(0.25 0.048 165); --primary-foreground: var(--card); --forest-foreground: var(--card);
-  --gold: oklch(0.724140428 0.137865550 78.757026954); --gold-foreground: var(--primary); --soil: var(--primary);
-  --secondary: oklch(0.935 0.025 145); --secondary-foreground: var(--primary); --muted: oklch(0.974 0.004 160); --muted-foreground: oklch(0.49 0.018 160);
-  --accent: oklch(0.93 0.043 91); --accent-foreground: var(--primary); --border: oklch(0.91 0.012 160); --input: var(--border); --ring: var(--primary);
-  --stat-sage: oklch(0.94 0.045 145); --stat-honey: oklch(0.95 0.065 90); --stat-sky: oklch(0.94 0.035 225);
-  --stat-rose: oklch(0.95 0.035 35); --stat-lilac: oklch(0.94 0.03 310); --stat-mint: oklch(0.94 0.05 170);
-  --gradient-gold: linear-gradient(var(--gold),var(--gold));
-  --shadow-soft: 0 4px 18px color-mix(in srgb, var(--primary) 5%, transparent);
-  --shadow-lift: 0 12px 36px color-mix(in srgb, var(--primary) 9%, transparent);
+  --radius: 0.75rem;
+  --background: #FAF7F2; --cream: #FAF7F2; --card: #FFFFFF; --popover: #FFFFFF;
+  --foreground: #1B2E24; --card-foreground: #1B2E24; --popover-foreground: #1B2E24;
+  --primary: #1B4332; --forest: #1B4332; --forest-deep: #133124; --primary-foreground: #FAF7F2; --forest-foreground: #FAF7F2;
+  --gold: #C8963E; --gold-foreground: #1B4332; --soil: #1B4332;
+  --secondary: #EFE8D8; --secondary-foreground: #1B4332; --muted: #F3EDE2; --muted-foreground: #53635A;
+  --accent: #F4E9D2; --accent-foreground: #1B4332; --border: #E5DCCB; --input: #DED3BF; --ring: #1B4332;
+  --stat-sage: #E9F0EA; --stat-honey: #F7EEDB; --stat-sky: #E9F0F5;
+  --stat-rose: #F5EAE6; --stat-lilac: #EFEAF4; --stat-mint: #E6F2EE;
+  --gradient-gold: linear-gradient(135deg, #DDB35E, #C8963E);
+  --shadow-soft: 0 8px 24px -8px rgba(27, 67, 50, 0.08);
+  --shadow-lift: 0 18px 40px -14px rgba(27, 67, 50, 0.16);
+}
+.card-lift-glow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+.card-lift-glow:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+  box-shadow: 0 20px 42px -14px rgba(27, 67, 50, 0.22), 0 0 24px -4px rgba(200, 150, 62, 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift-glow { transition: box-shadow 200ms ease, border-color 200ms ease; }
+  .card-lift-glow:hover { transform: none; }
+}
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-viewport { overflow-x: auto; }
 }
 .agri-wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
 .agri-section { padding-block: 76px; }
 .agri-kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0; }
 .agri-title { font-size: 36px; line-height: 1.3; color: var(--primary); }
-.agri-header { height: 84px; }
+.agri-header { height: 80px; }
 .agri-chart { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 13px; height: 142px; align-items: end; }
 .agri-bar { height: 120px; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 4px; }
 .agri-bar progress { appearance: none; width: 30px; height: 100px; transform: rotate(-90deg); display: none; }

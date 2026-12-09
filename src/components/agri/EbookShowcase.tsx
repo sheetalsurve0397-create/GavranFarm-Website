@@ -9,6 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { text } from '@/lib/agri-content';
+import { RevealOnScroll } from '@/components/site/RevealOnScroll';
 import { useT } from '@/lib/i18n';
 import { EBOOK_PAYMENT_URL, FARM_OFFER } from '@/lib/site';
 
@@ -40,7 +41,7 @@ export function EbookShowcase() {
   const t = useT();
 
   return <section id="ebook" className="agri-section scroll-mt-24 border-b border-border bg-background">
-    <div className="agri-wrap">
+    <RevealOnScroll className="agri-wrap">
       <div className="grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr]">
         <div className="flex justify-center lg:justify-start">
           <img
@@ -98,11 +99,11 @@ export function EbookShowcase() {
         </div>
       </div>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {modules.map((module) => <article key={module.range} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-5 text-primary">
-          <span><span className="block text-xs font-bold text-gold">{module.range}</span><span className="mt-2 block font-semibold">{t(module.title)}</span></span>
+        {modules.map((module) => <article key={module.range} className="card-lift-glow flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-5 text-primary shadow-soft">
+          <span><span className="block text-xs font-bold text-gold tabular-nums">{module.range}</span><span className="mt-2 block font-semibold">{t(module.title)}</span></span>
           <Lock className="size-4 shrink-0 text-gold" />
         </article>)}
       </div>
-    </div>
+    </RevealOnScroll>
   </section>;
 }

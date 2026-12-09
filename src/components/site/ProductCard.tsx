@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   const { lang } = useLang();
   const msg = productInquiryMessage(product.name, lang);
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="card-lift-glow group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={product.image}

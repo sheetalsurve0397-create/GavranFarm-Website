@@ -26,11 +26,11 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
         </span>
         <span
           className={cn(
-            "mt-1 text-[11px] font-semibold tracking-normal",
+            "mt-1 whitespace-nowrap text-[11px] font-semibold tracking-normal",
             tone === "dark" ? "text-muted-foreground" : "text-gold",
           )}
         >
-          || {t(text("मातीचा सुगंध, तंत्रज्ञानाची साथ", "मिट्टी की खुशबू, तकनीक का साथ", "Rooted in soil. Driven by insight."))} ||
+          {t(text("मातीचा सुगंध · तंत्रज्ञानाची साथ", "मिट्टी की खुशबू · तकनीक का साथ", "Scent of the soil · Backed by tech"))}
         </span>
       </span>
     </Link>

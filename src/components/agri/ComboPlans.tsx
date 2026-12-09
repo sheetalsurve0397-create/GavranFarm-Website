@@ -21,7 +21,7 @@ export function ComboPlans() {
         <p className="mt-3 text-sm text-forest-foreground/70">{t(text('ग्रँड लाँच · १ जानेवारी २०२७', 'ग्रैंड लॉन्च · 1 जनवरी 2027', 'Grand launch · 1 January 2027'))}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        {(['monthly', 'yearly'] as const).map(plan => <article key={plan} className={`relative flex flex-col rounded-lg border bg-card p-6 text-card-foreground ${plan === 'yearly' ? 'border-gold shadow-lift' : 'border-border'}`}>
+        {(['monthly', 'yearly'] as const).map(plan => <article key={plan} className={`card-lift-glow relative flex flex-col rounded-lg border bg-card p-6 text-card-foreground ${plan === 'yearly' ? 'border-gold shadow-lift' : 'border-border shadow-soft'}`}>
           <p className={`min-h-8 text-xs font-bold ${plan === 'yearly' ? 'text-primary' : 'text-muted-foreground'}`}>{plan === 'yearly' ? <span className="inline-block rounded bg-gold px-3 py-1.5 text-gold-foreground">{t(text('🔥 सर्वोत्तम ऑफर (Combo)', '🔥 सर्वश्रेष्ठ ऑफर (Combo)', '🔥 BEST OFFER · COMBO'))}</span> : t(text('लवचिक मासिक प्लॅन', 'लचीला मासिक प्लान', 'FLEXIBLE MONTHLY PLAN'))}</p>
           <h3 className="mt-4 text-xl text-primary">{plan === 'yearly' ? t(text('वार्षिक प्लॅन', 'वार्षिक प्लान', 'Annual plan')) : t(text('मासिक प्लॅन', 'मासिक प्लान', 'Monthly plan'))}</h3>
           <p className="mt-3 text-4xl font-bold text-primary">₹{FARM_OFFER[plan]}<span className="ml-1 text-sm font-normal text-muted-foreground">/{plan === 'yearly' ? t(text('वर्ष', 'वर्ष', 'year')) : t(text('महिना', 'महीना', 'month'))}</span></p>

@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, LayoutDashboard, Package, Sprout, Timer, TrendingUp, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { RevealOnScroll } from '@/components/site/RevealOnScroll';
 import { text } from '@/lib/agri-content';
 import { useLang, useT } from '@/lib/i18n';
 import hensPhoto from '@/assets/product-desi-hens.jpg';
@@ -23,9 +24,8 @@ export function DashboardPreview() {
   const [active, setActive] = useState('dashboard');
   const [period, setPeriod] = useState<'current' | 'previous'>('current');
   const [selected, setSelected] = useState(6);
-const values = period === 'current'
-  ? new Array(112, 124, 119, 132, 128, 141, 148)
-  : new Array(102, 110, 117, 115, 126, 132, 137);
+  const values =
+    period === "current" ? [112, 124, 119, 132, 128, 141, 148] : [102, 110, 117, 115, 126, 132, 137];
   
   const labels = lang === 'en'
     ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -48,7 +48,7 @@ const values = period === 'current'
   const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
 
   return <section id="dashboard" className="scroll-mt-20 agri-section bg-background">
-    <div className="agri-wrap">
+    <RevealOnScroll className="agri-wrap">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="agri-kicker">{t(text('स्मार्ट फार्म मॅनेजमेंट', 'स्मार्ट फार्म मैनेजमेंट', 'SMART FARM MANAGEMENT'))}</p>
@@ -89,10 +89,10 @@ const values = period === 'current'
             </div>
 
             <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-              {stats.map((stat) => <article key={stat.label.en} className="rounded-lg border border-border bg-card p-4">
+              {stats.map((stat) => <article key={stat.label.en} className="card-lift-glow rounded-lg border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-2"><span className="flex size-9 items-center justify-center rounded border border-border text-primary"><stat.icon className="size-5" /></span><ArrowUpRight className="size-3.5 text-gold" /></div>
                 <p className="mt-3 text-xs leading-snug text-muted-foreground">{t(stat.label)}</p>
-                <p className="mt-1 text-2xl font-bold text-primary">{stat.value}</p>
+                <p className="mt-1 text-2xl font-bold text-primary tabular-nums">{stat.value}</p>
               </article>)}
             </div>
 
@@ -106,10 +106,10 @@ const values = period === 'current'
                   </select>
                 </div>
                 <svg viewBox="0 0 700 190" className="mt-3 h-44 w-full" role="img" aria-label={t(text('आठवड्याच्या अंडी उत्पादनाचा रेषा आलेख', 'साप्ताहिक अंडा उत्पादन रेखा चार्ट', 'Weekly egg production line chart'))}>
-                  {[34, 78, 122, 166].map((y) => <line key={y} x1="28" x2="672" y1={y} y2={y} stroke="hsl(var(--border))" strokeDasharray="4 4" />)}
-                  <path d={path} fill="none" stroke="hsl(var(--primary))" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                  {[34, 78, 122, 166].map((y) => <line key={y} x1="28" x2="672" y1={y} y2={y} stroke="var(--border)" strokeDasharray="4 4" />)}
+                  <path d={path} fill="none" stroke="var(--primary)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
 {points.map((point, index) => <g key={labels[index]} onClick={() => setSelected(index)} className="cursor-pointer">
-  <circle cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'hsl(var(--gold))' : 'hsl(var(--primary))'} />
+  <circle cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'var(--gold)' : 'var(--primary)'} />
   <text x={point.x} y="185" textAnchor="middle" className="fill-muted-foreground text-xs">{labels[index]}</text>
 </g>)}
 </svg>
@@ -134,7 +134,7 @@ const values = period === 'current'
       <div className="laptop-base" aria-hidden="true" />
       </div>
 
-    </div>
+    </RevealOnScroll>
 
   </section>;
 }
@@ -148,15 +148,15 @@ export function ServiceCards() {
     { icon: Wallet, image: eggsPhoto, title: text('हिशोब व नफा-तोटा', 'हिसाब व लाभ-हानि', 'Accounts & profit-loss'), desc: text('विक्री, खर्च आणि बाकी रकमेचा सोपा हिशोब.', 'बिक्री, खर्च और बाकी राशि का आसान हिसाब।', 'Simple records for sales, expenses and outstanding dues.') },
   ];
 
-  return <section className="agri-section border-y border-border bg-secondary/30">
-    <div className="agri-wrap">
+  return <section className="agri-section border-y border-border bg-secondary/35">
+    <RevealOnScroll className="agri-wrap">
       <div className="mx-auto mb-9 max-w-2xl text-center">
         <p className="agri-kicker">{t(text('एक ॲप. संपूर्ण फार्म.', 'एक ऐप. पूरा फार्म.', 'ONE APP. YOUR WHOLE FARM.'))}</p>
         <h2 className="agri-title mt-2">{t(text('आमच्या सेवा', 'हमारी सेवाएं', 'Our services'))}</h2>
         <p className="mt-3 text-muted-foreground">{t(text('गावरान फार्मच्या रोजच्या गरजांसाठी सोपे आणि उपयोगी मराठी साधन.', 'देशी फार्म की रोज़ की ज़रूरतों के लिए आसान और उपयोगी साधन।', 'Simple, useful tools for the everyday needs of a desi farm.'))}</p>
       </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service) => <a key={service.title.en} href="#dashboard" className="group overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
+        {services.map((service) => <a key={service.title.en} href="#dashboard" className="card-lift-glow group overflow-hidden rounded-lg border border-border bg-card shadow-soft" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
           <div className="relative overflow-hidden">
             <img src={service.image} alt={t(service.title)} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
             <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft"><service.icon className="size-5" /></span>
@@ -171,6 +171,6 @@ export function ServiceCards() {
           </div>
         </a>)}
       </div>
-    </div>
+    </RevealOnScroll>
   </section>;
 }

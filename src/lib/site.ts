@@ -32,3 +32,45 @@ export function productInquiryMessage(name: T, lang: Lang): string {
       return `Hello GavRan Farm, I would like to enquire about "${productName}". Could you please share its price, details, and current availability? Thank you!`;
   }
 }
+
+export type FreshOrderPack = {
+  id: "eggs-6" | "eggs-12" | "eggs-30" | "desi-hen";
+  label: T;
+  detail: T;
+};
+
+export const FRESH_ORDER_PACKS: readonly FreshOrderPack[] = [
+  {
+    id: "eggs-6",
+    label: { mr: "६ अंडी", hi: "6 अंडे", en: "6 Eggs" },
+    detail: { mr: "चाचणी पॅक", hi: "ट्रायल पैक", en: "Starter pack" },
+  },
+  {
+    id: "eggs-12",
+    label: { mr: "१२ अंडी", hi: "12 अंडे", en: "12 Eggs" },
+    detail: { mr: "कुटुंब पॅक", hi: "फैमिली पैक", en: "Family pack" },
+  },
+  {
+    id: "eggs-30",
+    label: { mr: "३० अंडी", hi: "30 अंडे", en: "30 Eggs" },
+    detail: { mr: "संपूर्ण ट्रे", hi: "पूरा ट्रे", en: "Full tray" },
+  },
+  {
+    id: "desi-hen",
+    label: { mr: "गावरान कोंबडी", hi: "देशी मुर्गी", en: "Desi Hen" },
+    detail: { mr: "मुक्त संचार", hi: "मुक्त पालन", en: "Free-range" },
+  },
+] as const;
+
+export function freshEggsOrderMessage(packLabel: T, village: string, lang: Lang): string {
+  const chosen = packLabel[lang] ?? packLabel.en;
+  const place = village.trim();
+  switch (lang) {
+    case "mr":
+      return `नमस्कार GavRan Farm, मला ताज्या गावरान उत्पादनाची ऑर्डर / चौकशी करायची आहे.\n• पॅक: ${chosen}\n• गाव / परिसर: ${place}\nकृपया किंमत, उपलब्धता आणि डिलिव्हरी/पिकअप वेळ कळवा. धन्यवाद!`;
+    case "hi":
+      return `नमस्ते GavRan Farm, मुझे ताज़ा देशी उत्पाद का ऑर्डर / पूछताछ करनी है।\n• पैक: ${chosen}\n• गाँव / क्षेत्र: ${place}\nकृपया कीमत, उपलब्धता और डिलीवरी/पिकअप का समय बताएं। धन्यवाद!`;
+    case "en":
+      return `Hello GavRan Farm, I would like to place an order / enquiry.\n• Pack: ${chosen}\n• Village / Area: ${place}\nPlease share price, availability, and delivery/pickup details. Thank you!`;
+  }
+}
