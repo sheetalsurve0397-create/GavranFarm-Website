@@ -1,11 +1,86 @@
-<div align="center">
+# Gavran Farm Fresh Heritage
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+मला 'GavranFarm' (Desi • Fresh • Healthy) साठी एक अतिशय सुंदर, नैसर्गिक आणि अस्सल ग्रामीण शेतीचा अनुभव देणारी मराठी व इंग्रजी वेबसाइट बनवून दे.
 
-  <h1>Built with AI Studio</h2>
+१. लोगो आणि नैसर्गिक रंगसंगती:
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+• लोगो: मी सोबत दिलेला माझा 'GavranFarm' लोगो वरच्या डाव्या कोपऱ्यात आणि तळभागात वापरावा.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+• रंगसंगती: लोगोमधील सोनेरी पिवळा (Golden Yellow), नैसर्गिक हिरवा (Fresh Farm Green), मातकट तपकिरी आणि स्वच्छ क्रीम (Cream) रंगांचा वापर करावा. वेबसाइट पूर्णपणे नैसर्गिक आणि ताजी दिसली पाहिजे.
 
-</div>
+२. वरचा भाग (Header) आणि नवीन पाने:
+
+• मुख्य मेनू (Pages): मुख्यपृष्ठ (Home), आमच्याबद्दल (About Us), उत्पादने (Products), डेमो डॅशबोर्ड (App Demo), आणि संपर्क (Contact). प्रत्येक पर्यायावर क्लिक केल्यास स्वतंत्र पान उघडावे.
+
+• उजव्या बाजूला: भाषा बदलण्याचा टॉगल (मराठी / English), 'फार्म लॉगिन' बटण (जे थेट https://lovable.app या माझ्या अ‍ॅपला जोडलेले असेल), आणि हिरव्या रंगात 'WhatsApp वर चौकशी' बटण.
+
+३. मुख्य भाग (Hero Banner):
+
+• उगवत्या सूर्याच्या पार्श्वभूमीवर मुक्त संचार करणाऱ्या देशी कोंबड्या आणि अंड्यांच्या टोपलीचे नैसर्गिक चित्र असावे.
+
+• ठळक मथळा: "शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन"
+
+• उप-मथळा: "मातीचा सुगंध... देशीपणाचा अस्सल आनंद!"
+
+• खाली माहिती: "वाडीकोतवडे, ता. पाटण, जि. सातारा येथील आमच्या नैसर्गिक फार्मवर लवकरच उपलब्ध होत आहेत अस्सल देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले."
+
+४. आमची उत्पादने (५ स्वतंत्र कार्ड्समध्ये - Coming Soon):
+
+प्रत्येक उत्पादनावर "लवकरच येत आहे (Coming Soon)" असा बॅज आणि "अधिक माहिती / WhatsApp चौकशी" (9922566472) हे बटण असावे:
+
+१. देशी कोंबड्या (पूर्ण वाढ झालेल्या अस्सल देशी कोंबड्या व कोंबडे)
+
+२. शुद्ध देशी अंडी (ताजी व पौष्टिक देशी अंडी - ६ व १२ चा बॉक्स)
+
+३. १ दिवसाची पिल्ले (निरोगी व चांगली पिल्ले - नवीन सुरुवातीसाठी)
+
+४. १५ दिवसांची पिल्ले (उत्तम वाढीसाठी लसीकरण झालेली पिल्ले)
+
+५. १ महिन्याची पिल्ले (शेतासाठी व मुक्त संचारासाठी तयार पिल्ले)
+
+५. आमची वैशिष्ट्ये (४ आयकॉन बॉक्समध्ये):
+
+• १. १००% देशी आणि नैसर्गिक
+
+• २. रोगप्रतिकारक आणि निरोगी
+
+• ३. मुक्त संचारात वाढलेले (Free Range)
+
+• ४. ग्राहक समाधान आमची प्राथमिकता
+
+६. आमच्याबद्दल, व्हिजन आणि फार्म अ‍ॅप:
+
+• आमची कहानी व व्हिजन: "वाडीकोतवडे, ता. पाटण, जि. सातारा येथे आम्ही देशी पद्धतीने, मुक्त संचार पद्धतीने कोंबड्यांचे संगोपन करत आहोत. निरोगी कोंबड्या आणि समृद्ध शेतकरी हेच आमचे व्हिजन आहे." सोबत संस्थापकांचा फोटो लावण्यासाठी जागा ठेवावी.
+
+• GavranFarm स्मार्ट अ‍ॅप विभाग: शेतकऱ्यांसाठी अंडी उत्पादन, खाद्य साठा आणि बॅच व्यवस्थापनाचे स्मार्ट अ‍ॅप पाहण्यासाठी 'डेमो डॅशबोर्ड पहा' आणि 'फार्म लॉगिन' (https://lovable.app) बटणे द्यावीत.
+
+७. तळभाग (Footer):
+
+• घोषवाक्य: "निरोगी कोंबड्या... समृद्ध शेतकरी... | Healthy Chicken... Happy Life..."
+
+• पत्ता: वाडीकोतवडे, ता. पाटण, जि. सातारा.
+
+• थेट व्हॉट्सअ‍ॅप बटण: WhatsApp: +91 9922566472.
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://gavran-farm-fresh-heritage.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/67a8a235-aa96-4b77-8f3f-fed0eedede97).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
+```

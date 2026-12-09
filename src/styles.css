@@ -1,0 +1,349 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* GavRan Farm design system: golden yellow, fresh farm green, earthy brown, clean cream. */
+
+@theme inline {
+  --font-display: "Mukta", system-ui, sans-serif;
+  --font-sans: "Mukta", system-ui, sans-serif;
+  --font-accent: "Laila", "Mukta", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-soil: var(--soil);
+  --color-soil-foreground: var(--soil-foreground);
+  --color-cream: var(--cream);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-leaf: var(--leaf);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-stat-sage: var(--stat-sage);
+  --color-stat-honey: var(--stat-honey);
+  --color-stat-sky: var(--stat-sky);
+  --color-stat-rose: var(--stat-rose);
+  --color-stat-lilac: var(--stat-lilac);
+  --color-stat-mint: var(--stat-mint);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Raw palette */
+  --cream: oklch(0.975 0.022 88);
+  --gold: oklch(0.8 0.12 80);
+  --gold-foreground: oklch(0.26 0.05 165);
+  --soil: oklch(0.42 0.085 48);
+  --soil-foreground: oklch(0.97 0.02 88);
+  --leaf: oklch(0.5 0.125 145);
+  --forest: oklch(0.31 0.055 165);
+  --forest-deep: oklch(0.24 0.045 165);
+  --forest-foreground: oklch(0.96 0.025 88);
+  --whatsapp: oklch(0.6 0.16 150);
+  --whatsapp-foreground: oklch(0.99 0.01 150);
+
+  --background: var(--cream);
+  --foreground: oklch(0.27 0.05 48);
+  --card: oklch(0.99 0.012 88);
+  --card-foreground: oklch(0.27 0.05 48);
+  --popover: oklch(0.99 0.012 88);
+  --popover-foreground: oklch(0.27 0.05 48);
+  --primary: oklch(0.36 0.07 160);
+  --primary-foreground: oklch(0.98 0.02 95);
+  --secondary: oklch(0.93 0.05 85);
+  --secondary-foreground: oklch(0.32 0.07 50);
+  --muted: oklch(0.94 0.028 86);
+  --muted-foreground: oklch(0.48 0.045 55);
+  --accent: oklch(0.9 0.08 85);
+  --accent-foreground: oklch(0.3 0.07 50);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.87 0.04 80);
+  --input: oklch(0.87 0.04 80);
+  --ring: oklch(0.36 0.07 160);
+  --chart-1: oklch(0.8 0.155 78);
+  --chart-2: oklch(0.5 0.125 145);
+  --chart-3: oklch(0.42 0.085 48);
+  --chart-4: oklch(0.68 0.13 120);
+  --chart-5: oklch(0.65 0.14 55);
+  --sidebar: oklch(0.96 0.025 88);
+  --sidebar-foreground: oklch(0.27 0.05 48);
+  --sidebar-primary: oklch(0.47 0.12 145);
+  --sidebar-primary-foreground: oklch(0.98 0.02 95);
+  --sidebar-accent: oklch(0.93 0.05 85);
+  --sidebar-accent-foreground: oklch(0.32 0.07 50);
+  --sidebar-border: oklch(0.87 0.04 80);
+  --sidebar-ring: oklch(0.47 0.12 145);
+
+  /* Gradients & shadows */
+  --gradient-sunrise: linear-gradient(
+    100deg,
+    oklch(0.24 0.06 45 / 0.85) 0%,
+    oklch(0.3 0.07 50 / 0.55) 45%,
+    oklch(0.3 0.07 50 / 0) 75%
+  );
+  --gradient-sunrise-mobile: linear-gradient(
+    180deg,
+    oklch(0.24 0.06 45 / 0.35) 0%,
+    oklch(0.24 0.06 45 / 0.8) 100%
+  );
+  --gradient-field: linear-gradient(160deg, oklch(0.33 0.06 162), oklch(0.24 0.045 168));
+  --gradient-forest:
+    radial-gradient(circle at 85% 20%, oklch(0.4 0.07 150 / 0.55), transparent 45%),
+    radial-gradient(circle at 10% 90%, oklch(0.36 0.06 160 / 0.6), transparent 50%),
+    linear-gradient(160deg, oklch(0.3 0.055 165), oklch(0.22 0.04 168));
+  --gradient-soil: linear-gradient(160deg, oklch(0.4 0.08 48), oklch(0.3 0.06 45));
+  --gradient-gold: linear-gradient(135deg, oklch(0.9 0.08 88), oklch(0.78 0.11 75) 55%, oklch(0.7 0.11 65));
+  --gradient-gold-line: linear-gradient(90deg, transparent, oklch(0.78 0.11 75), transparent);
+  --shadow-soft: 0 10px 30px -12px oklch(0.35 0.07 50 / 0.25);
+  --shadow-lift: 0 22px 45px -18px oklch(0.35 0.07 50 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+}
+
+@utility bg-sunrise-overlay {
+  background-image: var(--gradient-sunrise-mobile);
+  @media (min-width: 768px) {
+    background-image: var(--gradient-sunrise);
+  }
+}
+
+@utility bg-field {
+  background-image: var(--gradient-field);
+}
+
+@utility bg-forest-gradient {
+  background-image: var(--gradient-forest);
+}
+
+@utility gold-line {
+  background-image: var(--gradient-gold-line);
+}
+
+@utility text-gold-gradient {
+  background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Letter-spaced gold section label, as in the reference design */
+@utility eyebrow {
+  font-family: var(--font-accent);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: oklch(0.66 0.1 70);
+}
+
+/* Large decorative rings used on deep-green sections */
+@utility forest-rings {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto -12rem -18rem auto;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 9999px;
+    border: 1px solid oklch(0.8 0.12 80 / 0.14);
+    box-shadow:
+      0 0 0 6rem oklch(0.8 0.12 80 / 0.025),
+      inset 0 0 0 7rem oklch(1 0 0 / 0.015);
+    pointer-events: none;
+  }
+}
+
+@utility bg-soil-gradient {
+  background-image: var(--gradient-soil);
+}
+
+@utility bg-gold-gradient {
+  background-image: var(--gradient-gold);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Subtle straw/grain texture for section backgrounds */
+@utility bg-grain {
+  background-image:
+    radial-gradient(oklch(0.42 0.085 48 / 0.06) 1px, transparent 1px),
+    radial-gradient(oklch(0.8 0.155 78 / 0.08) 1px, transparent 1px);
+  background-size:
+    22px 22px,
+    34px 34px;
+  background-position:
+    0 0,
+    11px 17px;
+}
+
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Preserve the complete landscape photograph on phones and tablets. */
+@media (max-width: 1023px) {
+  .home-hero-photo { position: relative; inset: auto; width: 100%; height: auto; object-fit: contain; }
+  .home-hero-overlay { display: none; }
+  .home-hero-copy { min-height: 0; padding-top: 2rem; padding-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
+}
+
+/* Research-led AgriTech theme */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0); --cream: var(--background); --card: oklch(1 0 0); --popover: var(--card);
+  --foreground: oklch(0.29 0.035 164); --card-foreground: var(--foreground); --popover-foreground: var(--foreground);
+  --primary: oklch(0.289235425 0.051173371 163.623262328); --forest: var(--primary); --forest-deep: oklch(0.25 0.048 165); --primary-foreground: var(--card); --forest-foreground: var(--card);
+  --gold: oklch(0.724140428 0.137865550 78.757026954); --gold-foreground: var(--primary); --soil: var(--primary);
+  --secondary: oklch(0.935 0.025 145); --secondary-foreground: var(--primary); --muted: oklch(0.974 0.004 160); --muted-foreground: oklch(0.49 0.018 160);
+  --accent: oklch(0.93 0.043 91); --accent-foreground: var(--primary); --border: oklch(0.91 0.012 160); --input: var(--border); --ring: var(--primary);
+  --stat-sage: oklch(0.94 0.045 145); --stat-honey: oklch(0.95 0.065 90); --stat-sky: oklch(0.94 0.035 225);
+  --stat-rose: oklch(0.95 0.035 35); --stat-lilac: oklch(0.94 0.03 310); --stat-mint: oklch(0.94 0.05 170);
+  --gradient-gold: linear-gradient(var(--gold),var(--gold));
+  --shadow-soft: 0 4px 18px color-mix(in srgb, var(--primary) 5%, transparent);
+  --shadow-lift: 0 12px 36px color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.agri-wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.agri-section { padding-block: 76px; }
+.agri-kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.agri-title { font-size: 36px; line-height: 1.3; color: var(--primary); }
+.agri-header { height: 84px; }
+.agri-chart { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 13px; height: 142px; align-items: end; }
+.agri-bar { height: 120px; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 4px; }
+.agri-bar progress { appearance: none; width: 30px; height: 100px; transform: rotate(-90deg); display: none; }
+.agri-bars-column { width: 100%; border-radius: 4px 4px 0 0; background: var(--primary); transition: height .3s; }
+.agri-bars-column.bg-gold { background: var(--gold); }
+.premium-hero h1 { font-weight: 700; }
+.farm-hero { position: relative; }
+.farm-hero-copy { position: relative; z-index: 1; padding-block: 68px 72px; }
+.farm-hero-copy h1 { max-width: 690px; font-size: 52px; line-height: 1.2; }
+.farm-hero-copy > p { max-width: 610px; }
+.farm-hero-visual { position: absolute; inset: 0 0 0 auto; width: 64%; }
+.farm-hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
+.farm-hero-visual-shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--forest) 0%, color-mix(in srgb, var(--forest) 82%, transparent) 18%, color-mix(in srgb, var(--forest) 24%, transparent) 48%, transparent 72%); }
+@media (max-width: 1023px) {
+ .farm-hero-copy { padding-block: 48px 36px; }
+ .farm-hero-copy h1 { max-width: 760px; font-size: 44px; }
+ .farm-hero-visual { position: relative; inset: auto; width: 100%; }
+ .farm-hero-visual img { height: auto; object-fit: contain; }
+ .farm-hero-visual-shade { display: none; }
+}
+@media (max-width: 767px) {
+ .premium-hero h1 { font-size: 34px; line-height: 1.25; }
+ .farm-hero-copy { padding-block: 38px 30px; }
+}
+.agri-hero h1 { font-size: 48px; line-height: 1.3; }
+@media(min-width:1450px) { .agri-header-inner { max-width: 1540px; } }
+@media(max-width:767px) { .agri-wrap { width: calc(100% - 32px); } .agri-section { padding-block: 48px; } .agri-title { font-size: 29px; } .agri-hero h1 { font-size: 34px; } .agri-header { height: 78px; } }
+
+progress { appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--secondary); }
+progress::-webkit-progress-bar { background: var(--secondary); }
+progress::-webkit-progress-value { background: var(--primary); }
+progress::-moz-progress-bar { background: var(--primary); }
+
+/* Executive SaaS presentation, using the shared semantic palette. */
+.header-nav-link { padding: 10px 9px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--muted-foreground); border-radius: 4px; }
+.header-nav-link:hover { color: var(--primary); background: var(--secondary); }
+.dashboard-stage { position: relative; }
+.dashboard-window { padding-bottom: 32px; }
+.laptop-base { position: relative; width: calc(100% + 24px); height: 15px; margin-left: -12px; background: var(--border); border-radius: 0 0 14px 14px; box-shadow: var(--shadow-soft); }
+.laptop-base::after { content: ''; display: block; width: 120px; height: 5px; margin-inline: auto; border-radius: 0 0 6px 6px; background: var(--muted-foreground); opacity: .3; }
+@media(max-width:767px) {
+ .header-nav-link { white-space: normal; }
+ .dashboard-window { padding-bottom: 0; }
+ .laptop-base { display: none; }
+}

@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795488802351,
+      "tag": "0000_reviews_roles_visitors",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795739709898,
+      "tag": "0001_private_farm_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795940459270,
+      "tag": "0002_visitor_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796200994866,
+      "tag": "0003_farmer_owned_permanent_records",
+      "breakpoints": true
+    }
+  ]
+}
