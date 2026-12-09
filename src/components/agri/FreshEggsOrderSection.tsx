@@ -60,19 +60,30 @@ export function FreshEggsOrderSection() {
   return (
     <section
       id="fresh-eggs"
-      className="agri-section scroll-mt-24 border-b border-border bg-secondary/35"
+      className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"
     >
       <RevealOnScroll className="agri-wrap">
         <div className="mb-9 max-w-2xl">
-          <p className="agri-kicker mb-2">
-            {t(
-              text(
-                "थेट फार्मवरून शुद्ध अंडी व कोंबड्या",
-                "सीधे फार्म से शुद्ध अंडे और मुर्गियाँ",
-                "FRESH FROM THE FARM",
-              ),
-            )}
-          </p>
+          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+            <p className="agri-kicker">
+              {t(
+                text(
+                  "थेट फार्मवरून शुद्ध अंडी व कोंबड्या",
+                  "सीधे फार्म से शुद्ध अंडे और मुर्गियाँ",
+                  "FRESH FROM THE FARM",
+                ),
+              )}
+            </p>
+            <span className="inline-flex items-center rounded-full border border-gold/50 bg-gold/15 px-3 py-0.5 text-xs font-bold text-primary">
+              {t(
+                text(
+                  "आगाऊ नोंदणी / WhatsApp चौकशी (लवकरच उपलब्ध)",
+                  "अग्रिम पंजीकरण / WhatsApp पूछताछ (जल्द उपलब्ध)",
+                  "Advance Booking / WhatsApp Enquiry (Coming Soon)",
+                ),
+              )}
+            </span>
+          </div>
           <h2 className="agri-title [text-wrap:balance]">
             {t(
               text(
@@ -85,9 +96,9 @@ export function FreshEggsOrderSection() {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t(
               text(
-                "तुमचे गाव आणि पॅक निवडा — सर्व तपशीलांसह तयार WhatsApp मेसेज एका क्लिकवर पाठवा.",
-                "अपना गाँव और पैक चुनें — सभी विवरणों के साथ तैयार WhatsApp संदेश एक क्लिक में भेजें।",
-                "Enter your village and pick a pack — send a ready-made WhatsApp order in one tap.",
+                "देशी कोंबड्या व ताजी गावरान अंडी लवकरच उपलब्ध होत आहेत. तुमचे गाव आणि पॅक निवडा — आगाऊ नोंदणी / WhatsApp चौकशी एका क्लिकवर पाठवा.",
+                "देशी मुर्गियाँ और ताज़ा अंडे जल्द उपलब्ध हो रहे हैं। अपना गाँव और पैक चुनें — अग्रिम पंजीकरण / WhatsApp पूछताछ एक क्लिक में भेजें।",
+                "Desi hens and fresh eggs are coming soon. Enter your village and pick a pack to send an advance enquiry on WhatsApp in one tap.",
               ),
             )}
           </p>

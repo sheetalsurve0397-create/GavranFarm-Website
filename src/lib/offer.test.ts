@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   EBOOK_PAYMENT_URL,
+  EBOOK_SITE_URL,
   FARM_OFFER,
   MONTHLY_PLAN_PAYMENT_URL,
   SUPPORT_EMAIL,
@@ -31,6 +32,7 @@ describe('Official launch offer', () => {
     expect(FARM_OFFER.ebook).toBe(99);
     expect(FARM_OFFER.yearlyIncludesEbook).toBe(true);
   });
+  it('uses https://ebook.gavranfarm.in as the direct e-book destination', () => expect(EBOOK_SITE_URL).toBe('https://ebook.gavranfarm.in'));
   it('uses the supplied e-book payment destination', () => expect(EBOOK_PAYMENT_URL).toBe('https://rzp.io/rzp/gavranfarm-ebook'));
   it('keeps the monthly plan on its official payment link', () => expect(MONTHLY_PLAN_PAYMENT_URL).toBe('https://rzp.io/rzp/rhcmLpYi'));
   it('keeps the yearly plan on its official payment link', () => expect(YEARLY_PLAN_PAYMENT_URL).toBe('https://rzp.io/rzp/jdTDRnC5'));

@@ -61,31 +61,31 @@ function ContactPage() {
         title={t({ mr: "संपर्क", en: "Contact" })}
         subtitle={t({ mr: "आम्ही तुमच्या चौकशीची वाट पाहत आहोत!", en: "We look forward to hearing from you!" })}
       />
-      <section className="bg-grain py-20">
+      <section className="bg-[#FAF7F2] py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_1.3fr] lg:px-6">
           <div className="space-y-4">
-            <div className="rounded-3xl bg-card p-6 shadow-soft">
-              <MapPin className="size-7 text-primary" />
-              <h3 className="mt-3 text-xl text-soil">{t({ mr: "पत्ता", en: "Address" })}</h3>
-              <p className="mt-1 text-lg text-foreground/85">{t(ui.address)}</p>
+            <div className="rounded-3xl border border-[#C8963E] bg-[#F4EFE6] p-6 shadow-soft">
+              <MapPin className="size-7 text-[#1B4332]" />
+              <h3 className="mt-3 text-xl font-bold text-[#1B4332]">{t({ mr: "पत्ता", en: "Address" })}</h3>
+              <p className="mt-1 text-lg text-[#1B2E24]/85">{t(ui.address)}</p>
             </div>
-            <div className="rounded-3xl bg-card p-6 shadow-soft">
-              <Phone className="size-7 text-primary" />
-              <h3 className="mt-3 text-xl text-soil">WhatsApp</h3>
-              <p className="mt-1 text-lg text-foreground/85">{WHATSAPP_DISPLAY}</p>
+            <div className="rounded-3xl border border-[#C8963E] bg-[#F4EFE6] p-6 shadow-soft">
+              <Phone className="size-7 text-[#1B4332]" />
+              <h3 className="mt-3 text-xl font-bold text-[#1B4332]">WhatsApp</h3>
+              <p className="mt-1 text-lg font-medium text-[#1B2E24]/90 tabular-nums">{WHATSAPP_DISPLAY}</p>
               <Button asChild variant="whatsapp" size="xl" className="mt-4">
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="size-5" /> {t(ui.whatsappEnquiry)}
                 </a>
               </Button>
-              <ContactLinks/>
+              <ContactLinks />
             </div>
-            <div className="rounded-3xl bg-soil-gradient p-6 text-soil-foreground shadow-soft">
-              <h3 className="text-xl text-gold">{t({ mr: "शेतकरी आहात?", en: "Are you a farmer?" })}</h3>
-              <p className="mt-1 text-cream/90">
+            <div className="rounded-3xl border border-[#C8963E] bg-[#1B4332] p-6 text-[#FAF7F2] shadow-soft">
+              <h3 className="text-xl font-bold text-[#E8C57B]">{t({ mr: "शेतकरी आहात?", en: "Are you a farmer?" })}</h3>
+              <p className="mt-1 text-[#E8E4D9]">
                 {t({ mr: "GavRan Farm स्मार्ट अ‍ॅपमध्ये लॉगिन करा.", en: "Log in to the GavRan Farm smart app." })}
               </p>
-              <Button asChild variant="gold" size="xl" className="mt-4">
+              <Button asChild variant="gold" size="xl" className="mt-4 bg-[#C8963E] text-[#122B22] hover:bg-[#D9A74A]">
                 <Link to="/dashboard">
                   <LogIn /> {t(ui.farmLogin)}
                 </Link>
@@ -93,11 +93,14 @@ function ContactPage() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-5 rounded-[2rem] bg-card p-7 shadow-lift md:p-9">
+          <form
+            onSubmit={onSubmit}
+            className="space-y-5 rounded-[2rem] border border-[#C8963E] bg-[#122B22] p-7 text-[#FAF7F2] shadow-lift md:p-9"
+          >
             <div>
-              <h2 className="text-3xl text-soil">{t({ mr: "चौकशी पाठवा", en: "Send an Enquiry" })}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">GavRan Farm · {t(FARM_ADDRESS)}</p>
-              <p className="mt-1 text-muted-foreground">
+              <h2 className="text-3xl font-bold text-white">{t({ mr: "चौकशी पाठवा", en: "Send an Enquiry" })}</h2>
+              <p className="mt-2 text-sm font-medium text-[#E8C57B]">GavRan Farm · {t(FARM_ADDRESS)}</p>
+              <p className="mt-1 text-sm text-[#E8E4D9]/90 sm:text-base">
                 {t({
                   mr: "माहिती भरा — तुमचा संदेश थेट WhatsApp वर उघडेल.",
                   en: "Fill in the details — your message opens directly in WhatsApp.",
@@ -106,21 +109,40 @@ function ContactPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="name">{t({ mr: "तुमचे नाव", en: "Your Name" })}</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required />
+                <Label htmlFor="name" className="text-[#FAF7F2]">
+                  {t({ mr: "तुमचे नाव", en: "Your Name" })}
+                </Label>
+                <Input
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={80}
+                  required
+                  className="h-11 border-[#C8963E]/60 bg-[#FAF7F2] text-[#122B22] placeholder:text-[#122B22]/50 focus-visible:ring-[#C8963E]"
+                />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="village">{t({ mr: "गाव / शहर", en: "Village / City" })}</Label>
-                <Input id="village" value={village} onChange={(e) => setVillage(e.target.value)} maxLength={80} />
+                <Label htmlFor="village" className="text-[#FAF7F2]">
+                  {t({ mr: "गाव / शहर", en: "Village / City" })}
+                </Label>
+                <Input
+                  id="village"
+                  value={village}
+                  onChange={(e) => setVillage(e.target.value)}
+                  maxLength={80}
+                  className="h-11 border-[#C8963E]/60 bg-[#FAF7F2] text-[#122B22] placeholder:text-[#122B22]/50 focus-visible:ring-[#C8963E]"
+                />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="product">{t({ mr: "उत्पादन", en: "Product" })}</Label>
+              <Label htmlFor="product" className="text-[#FAF7F2]">
+                {t({ mr: "उत्पादन", en: "Product" })}
+              </Label>
               <select
                 id="product"
                 value={product}
                 onChange={(e) => setProduct(e.target.value)}
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-base"
+                className="h-11 w-full rounded-md border border-[#C8963E]/60 bg-[#FAF7F2] px-3 text-base text-[#122B22] shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C8963E]"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -130,10 +152,23 @@ function ContactPage() {
               </select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="message">{t({ mr: "संदेश", en: "Message" })}</Label>
-              <Textarea id="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} />
+              <Label htmlFor="message" className="text-[#FAF7F2]">
+                {t({ mr: "संदेश", en: "Message" })}
+              </Label>
+              <Textarea
+                id="message"
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                maxLength={500}
+                className="border-[#C8963E]/60 bg-[#FAF7F2] text-[#122B22] placeholder:text-[#122B22]/50 focus-visible:ring-[#C8963E]"
+              />
             </div>
-            <Button type="submit" variant="whatsapp" size="xl" className="w-full">
+            <Button
+              type="submit"
+              size="xl"
+              className="w-full rounded-xl border border-[#E8C57B]/70 bg-[#C8963E] font-bold text-[#122B22] shadow-[0_12px_28px_-10px_rgba(200,150,62,0.55)] transition-all hover:bg-[#D9A74A]"
+            >
               <WhatsAppIcon className="size-5" /> {t({ mr: "WhatsApp वर पाठवा", en: "Send on WhatsApp" })}
             </Button>
           </form>

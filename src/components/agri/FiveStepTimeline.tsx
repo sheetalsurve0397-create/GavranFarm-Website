@@ -3,6 +3,14 @@ import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+const STEP_DELAYS = [
+  "delay-0",
+  "delay-100",
+  "delay-200",
+  "delay-300",
+  "delay-[400ms]",
+] as const;
+
 const steps = [
   {
     no: "01",
@@ -94,10 +102,10 @@ export function FiveStepTimeline() {
   return (
     <section
       id="timeline"
-      className="agri-section scroll-mt-24 border-b border-border bg-background"
+      className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"
     >
       <div className="agri-wrap" ref={containerRef}>
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="agri-kicker">
             {t(text("टप्प्याटप्प्याने प्रगती", "चरण-दर-चरण प्रगति", "STEP-BY-STEP ROADMAP"))}
           </p>
@@ -125,50 +133,53 @@ export function FiveStepTimeline() {
           {/* Connecting progress line on desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-border lg:block"
+            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-[#E5DEC9] lg:block"
           >
             <div
               className={cn(
-                "h-full origin-left bg-gold transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "h-full origin-left bg-[#C8963E] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 illuminated ? "scale-x-100" : "scale-x-0",
               )}
             />
           </div>
 
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((step, index) => (
-              <li
-                key={step.no}
-                style={{ transitionDelay: illuminated ? `${index * 110}ms` : "0ms" }}
-                className={cn(
-                  "card-lift-glow relative flex flex-col rounded-xl border bg-card p-5 shadow-soft transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  illuminated
-                    ? "translate-y-0 border-gold/40 opacity-100"
-                    : "translate-y-4 border-border opacity-90",
-                )}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span
+          <ol className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-5">
+            {steps.map((step, index) => {
+              const isFifth = index === steps.length - 1;
+              return (
+                <li
+                  key={step.no}
+                  className={cn(
+                    "card-lift-glow relative flex flex-col rounded-2xl border bg-[#1B4332] p-4 shadow-lift transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
+                    illuminated
+                      ? `translate-y-0 border-[#C8963E] opacity-100 ${STEP_DELAYS[index] ?? "delay-0"}`
+                      : "translate-y-4 border-[#C8963E]/60 opacity-90 delay-0",
+                    isFifth && "col-span-2 text-center sm:items-center lg:col-span-1 lg:items-stretch lg:text-left",
+                  )}
+                >
+                  <div
                     className={cn(
-                      "relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border-2 font-display text-sm font-extrabold tabular-nums transition-colors duration-500",
-                      illuminated
-                        ? "border-gold bg-primary text-primary-foreground shadow-sm"
-                        : "border-border bg-secondary text-primary",
+                      "flex items-center justify-between gap-2.5",
+                      isFifth && "w-full justify-center gap-3 lg:justify-between",
                     )}
                   >
-                    {step.no}
-                  </span>
-                  <span className="text-xs font-bold text-gold tabular-nums">
-                    {t(text("टप्पा", "चरण", "Step"))} {step.no}
-                  </span>
-                </div>
+                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#DDB35E] bg-[#C8963E] font-display text-sm font-extrabold text-[#1B4332] shadow-sm tabular-nums sm:size-11">
+                      {step.no}
+                    </span>
+                    <span className="text-xs font-bold text-[#DDB35E] tabular-nums">
+                      {t(text("टप्पा", "चरण", "Step"))} {step.no}
+                    </span>
+                  </div>
 
-                <h3 className="mt-4 text-lg leading-snug text-primary">{t(step.title)}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {t(step.desc)}
-                </p>
-              </li>
-            ))}
+                  <h3 className="mt-4 text-base font-bold leading-snug text-[#FFFFFF] sm:text-lg">
+                    {t(step.title)}
+                  </h3>
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#E8E4D9] sm:text-sm">
+                    {t(step.desc)}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

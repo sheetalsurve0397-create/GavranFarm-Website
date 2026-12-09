@@ -166,7 +166,22 @@ export const approach: { icon: "simple" | "clear" | "trust"; title: T; desc: T }
   },
 ];
 
-export const gallery: { image: string; caption: T }[] = [
+export const gallery: { image: string; caption: T; hd?: boolean }[] = [
+  {
+    image: "/assets/aistudio/IMG-20261207-WA0012_0efaf0da.jpg",
+    caption: { mr: "घरगुती इनक्युबेटरमधील पिल्लांची जोडी (प्रत्यक्ष फोटो)", en: "Newly hatched desi chick pair from our incubator" },
+    hd: true,
+  },
+  {
+    image: "/assets/aistudio/IMG-20261207-WA0016_636248e0.jpg",
+    caption: { mr: "ताजे उबवलेले निरोगी गावरान पिल्लू", en: "Freshly hatched healthy desi chick" },
+    hd: true,
+  },
+  {
+    image: "/assets/aistudio/IMG-20261207-WA0015_e4ab1950.jpg",
+    caption: { mr: "वाडीकोतावडे फार्मवरील १ दिवसाचे अस्सल पिल्लू", en: "Day-old authentic chick at Wadikotawade farm" },
+    hd: true,
+  },
   { image: heroPhoto, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
   { image: hens, caption: { mr: "आमच्या देशी कोंबड्या", en: "Our desi hens" } },
   { image: eggs, caption: { mr: "ताजी देशी अंडी", en: "Fresh desi eggs" } },

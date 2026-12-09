@@ -1,3 +1,4 @@
+import { LivingFarmPhoto, type LivingPhotoVariant } from "@/components/agri/LivingFarmPhoto";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/content";
 import { ui } from "@/lib/content";
@@ -5,20 +6,28 @@ import { useLang, useT } from "@/lib/i18n";
 import { productInquiryMessage, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
+function productVariant(id: string): LivingPhotoVariant {
+  if (id === "chicks-1-day" || id === "chicks-15-day") return "brooder";
+  if (id === "chicks-1-month") return "chicks";
+  if (id === "desi-eggs") return "eggs";
+  return "hens";
+}
+
 export function ProductCard({ product }: { product: Product }) {
   const t = useT();
   const { lang } = useLang();
   const msg = productInquiryMessage(product.name, lang);
   return (
-    <article className="card-lift-glow group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft">
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <img
+    <article className="card-lift-glow group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-2xl bg-[#122B22]">
+        <LivingFarmPhoto
           src={product.image}
           alt={product.name.en}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          variant={productVariant(product.id)}
+          className="h-full w-full"
+          imgClassName="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground shadow-soft">
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground shadow-soft">
           {t({ mr: "लवकरच येत आहे (Coming Soon)", hi: "जल्द आ रहा है", en: "Coming Soon" })}
         </span>
       </div>

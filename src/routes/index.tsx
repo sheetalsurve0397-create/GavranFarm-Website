@@ -6,6 +6,7 @@ import { ThreePillarsSection } from '@/components/agri/ThreePillarsSection';
 import { FarmShowcaseMarquee } from '@/components/agri/FarmShowcaseMarquee';
 import { DashboardPreview, ServiceCards } from '@/components/agri/DashboardShowcase';
 import { EbookShowcase } from '@/components/agri/EbookShowcase';
+import { PlansTrustAndMarquee } from '@/components/agri/PlansTrustAndMarquee';
 import { Journey, Founder, FaqList, Plans, SectionTitle } from '@/components/agri/Sections';
 import { ProductCard } from '@/components/site/ProductCard';
 import { RevealOnScroll } from '@/components/site/RevealOnScroll';
@@ -30,17 +31,18 @@ function Home() {
   const t = useT();
   return <>
     <HeroShowcase />
-    <FreshEggsOrderSection />
     <FiveStepTimeline />
     <ThreePillarsSection />
     <FarmShowcaseMarquee />
     <DashboardPreview />
     <section id="plans" className="agri-section scroll-mt-24 bg-forest"><RevealOnScroll className="agri-wrap"><Plans /></RevealOnScroll></section>
+    <PlansTrustAndMarquee />
     <EbookShowcase />
     <ServiceCards />
-    <section className="agri-section border-y border-border bg-secondary/35"><RevealOnScroll className="agri-wrap"><Journey /></RevealOnScroll></section>
-    <section id="upcoming-products" className="agri-section scroll-mt-24 border-b border-border bg-secondary/35"><RevealOnScroll className="agri-wrap"><SectionTitle kicker={t(text('अभ्यासातून प्रत्यक्ष फार्मकडे', 'अध्ययन से वास्तविक फार्म तक', 'FROM RESEARCH TO THE FARM'))} title={t(text('आगामी प्रकल्प — प्रत्यक्ष फार्म उत्पादने', 'आगामी परियोजना — फार्म उत्पाद', 'Upcoming projects — real farm products'))} description={t(text('देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले. सर्व उत्पादने लवकरच येत आहेत.', 'देशी मुर्गियाँ, शुद्ध अंडे और स्वस्थ चूज़े। सभी उत्पाद जल्द आएंगे।', 'Desi chickens, pure eggs and healthy chicks. All products are coming soon.'))} /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div></RevealOnScroll></section>
-    <section className="agri-section"><RevealOnScroll className="agri-wrap"><Founder /></RevealOnScroll></section>
-    <section className="agri-section border-t border-border bg-secondary/35"><RevealOnScroll className="agri-wrap max-w-4xl"><SectionTitle title={t(text('तुमचे प्रश्न. स्पष्ट उत्तरे.', 'आपके सवाल। स्पष्ट जवाब।', 'Your questions. Clear answers.'))} /><FaqList /></RevealOnScroll></section>
+    <section className="agri-section border-y border-[#E5DEC9] bg-[#FAF7F2]"><RevealOnScroll className="agri-wrap"><Journey /></RevealOnScroll></section>
+    <section id="upcoming-products" className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"><RevealOnScroll className="agri-wrap"><SectionTitle kicker={t(text('अभ्यासातून प्रत्यक्ष फार्मकडे', 'अध्ययन से वास्तविक फार्म तक', 'FROM RESEARCH TO THE FARM'))} title={t(text('आगामी प्रकल्प — प्रत्यक्ष फार्म उत्पादने', 'आगामी परियोजना — फार्म उत्पाद', 'Upcoming projects — real farm products'))} description={t(text('देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले. सर्व उत्पादने लवकरच येत आहेत.', 'देशी मुर्गियाँ, शुद्ध अंडे और स्वस्थ चूज़े। सभी उत्पाद जल्द आएंगे।', 'Desi chickens, pure eggs and healthy chicks. All products are coming soon.'))} /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div></RevealOnScroll></section>
+    <FreshEggsOrderSection />
+    <section className="agri-section bg-[#FAF7F2]"><RevealOnScroll className="agri-wrap"><Founder /></RevealOnScroll></section>
+    <section className="agri-section border-t border-[#E5DEC9] bg-[#FAF7F2]"><RevealOnScroll className="agri-wrap max-w-4xl"><SectionTitle title={t(text('तुमचे प्रश्न. स्पष्ट उत्तरे.', 'आपके सवाल। स्पष्ट जवाब।', 'Your questions. Clear answers.'))} /><FaqList /></RevealOnScroll></section>
   </>;
 }
