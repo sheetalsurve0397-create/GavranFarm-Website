@@ -67,7 +67,7 @@ const galleryItems: readonly GalleryItem[] = [
     badgeKind: "farm",
     badge: text("फार्म झलक", "फार्म झलक", "Farm Glimpse"),
     title: text("ताजी अंडी", "ताज़ा अंडे", "Fresh Desi Eggs"),
-    subtitle: text("शुद्ध, पौष्टिक ६ · १२ · ३० अंडी पॅक", "शुद्ध, पौष्टिक 6 · 12 · 30 अंडे पैक", "Pure 6 · 12 · 30 egg packs"),
+    subtitle: text("शुद्ध, पौष्टिक 6 · 12 · 30 अंडी पॅक", "शुद्ध, पौष्टिक 6 · 12 · 30 अंडे पैक", "Pure 6 · 12 · 30 egg packs"),
   },
   {
     id: "ebook",
@@ -77,7 +77,7 @@ const galleryItems: readonly GalleryItem[] = [
     badgeKind: "ebook",
     badge: text("ई-बुक मार्गदर्शन", "ई-बुक मार्गदर्शन", "E-book Guide"),
     title: text("गावरान कुक्कुटपालन ई-बुक", "देशी पोल्ट्री ई-बुक", "Gavran Poultry E-book"),
-    subtitle: text("१५ धडे · ५० पाने — ₹९९ (₹199 वर 50% OFF)", "15 अध्याय · 50 पेज — ₹99 (₹199 पर 50% OFF)", "15 chapters · 50 pages — ₹99 (50% OFF on ₹199)"),
+    subtitle: text("15 धडे · 50 पाने — ₹99 (₹199 वर 50% OFF)", "15 अध्याय · 50 पेज — ₹99 (₹199 पर 50% OFF)", "15 chapters · 50 pages — ₹99 (50% OFF on ₹199)"),
   },
   {
     id: "real-chicks-pair",
@@ -109,8 +109,8 @@ const galleryItems: readonly GalleryItem[] = [
     objectPosClass: "object-[50%_60%]",
     badgeKind: "farm",
     badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
-    title: text("१ दिवसाचे गावरान पिल्लू", "1 दिन का देशी चूज़ा", "Day-Old Desi Chick"),
-    subtitle: text("घरगुती इनक्युबेटर बॅच ०१ — प्रत्यक्ष नोंद", "घरेलू इनक्यूबेटर बैच 01 — प्रत्यक्ष रिकॉर्ड", "Homemade incubator Batch 01 — real log"),
+    title: text("1 दिवसाचे गावरान पिल्लू", "1 दिन का देशी चूज़ा", "Day-Old Desi Chick"),
+    subtitle: text("घरगुती इनक्युबेटर बॅच 01 — प्रत्यक्ष नोंद", "घरेलू इनक्यूबेटर बैच 01 — प्रत्यक्ष रिकॉर्ड", "Homemade incubator Batch 01 — real log"),
   },
   {
     id: "dashboard",

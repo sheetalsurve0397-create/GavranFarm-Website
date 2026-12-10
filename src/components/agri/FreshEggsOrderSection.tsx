@@ -27,7 +27,7 @@ export function FreshEggsOrderSection() {
   const selectedPack: FreshOrderPack =
     FRESH_ORDER_PACKS.find((pack) => pack.id === selectedPackId) ?? {
       id: "eggs-12",
-      label: { mr: "१२ अंडी", hi: "12 अंडे", en: "12 Eggs" },
+      label: { mr: "12 अंडी", hi: "12 अंडे", en: "12 Eggs" },
       detail: { mr: "कुटुंब पॅक", hi: "फैमिली पैक", en: "Family pack" },
     };
 
@@ -87,7 +87,7 @@ export function FreshEggsOrderSection() {
           <h2 className="agri-title [text-wrap:balance]">
             {t(
               text(
-                "ताजी गावरान अंडी — ३ टप्प्यांत सोपी WhatsApp ऑर्डर",
+                "ताजी गावरान अंडी — 3 टप्प्यांत सोपी WhatsApp ऑर्डर",
                 "ताज़ा देशी अंडे — 3 चरणों में आसान WhatsApp ऑर्डर",
                 "Fresh Gavran Eggs — Easy 3-Step WhatsApp Order",
               ),

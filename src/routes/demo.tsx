@@ -46,9 +46,9 @@ const feeds: { name: T; kg: number; capacity: number }[] = [
 ];
 
 const batches: { id: string; type: T; birds: number; age: T; status: T; tone: "ok" | "due" }[] = [
-  { id: "B-101", type: { mr: "अंडी देणाऱ्या कोंबड्या", en: "Layer Hens" }, birds: 180, age: { mr: "२४ आठवडे", en: "24 weeks" }, status: { mr: "निरोगी", en: "Healthy" }, tone: "ok" },
-  { id: "B-102", type: { mr: "१५ दिवसांची पिल्ले", en: "15-day Chicks" }, birds: 250, age: { mr: "१५ दिवस", en: "15 days" }, status: { mr: "लसीकरण बाकी", en: "Vaccine due" }, tone: "due" },
-  { id: "B-103", type: { mr: "१ महिन्याची पिल्ले", en: "1-month Chicks" }, birds: 140, age: { mr: "३० दिवस", en: "30 days" }, status: { mr: "निरोगी", en: "Healthy" }, tone: "ok" },
+  { id: "B-101", type: { mr: "अंडी देणाऱ्या कोंबड्या", en: "Layer Hens" }, birds: 180, age: { mr: "24 आठवडे", en: "24 weeks" }, status: { mr: "निरोगी", en: "Healthy" }, tone: "ok" },
+  { id: "B-102", type: { mr: "15 दिवसांची पिल्ले", en: "15-day Chicks" }, birds: 250, age: { mr: "15 दिवस", en: "15 days" }, status: { mr: "लसीकरण बाकी", en: "Vaccine due" }, tone: "due" },
+  { id: "B-103", type: { mr: "1 महिन्याची पिल्ले", en: "1-month Chicks" }, birds: 140, age: { mr: "30 दिवस", en: "30 days" }, status: { mr: "निरोगी", en: "Healthy" }, tone: "ok" },
 ];
 
 function DemoPage() {

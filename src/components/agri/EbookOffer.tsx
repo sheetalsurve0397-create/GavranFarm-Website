@@ -9,9 +9,9 @@ export function EbookOffer() {
   return <div className="my-8 flex flex-wrap items-center justify-between gap-5 border-y border-border bg-secondary/40 px-5 py-6">
     <div>
       <p className="agri-kicker">{t(text('गावरान कुक्कुटपालन ई-बुक', 'देशी पोल्ट्री ई-बुक', 'DESI POULTRY E-BOOK'))}</p>
-      <p className="mt-2 text-lg font-semibold text-primary">{t(text('१५ धडे · ५० पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)', '15 अध्याय · 50 पेज की संपूर्ण विस्तृत गाइड (PDF)', '15 chapters · a complete, in-depth 50-page guide (PDF)'))}</p>
-      <p className="mt-1 text-muted-foreground"><s>₹{FARM_OFFER.ebookOriginal}</s> <span className="ml-2 font-bold text-primary">{t(text('₹९९ (₹199 वर 50% OFF)', '₹99 (₹199 पर 50% OFF)', '₹99 (50% OFF on ₹199)'))}</span></p>
+      <p className="mt-2 text-lg font-semibold text-primary">{t(text('15 धडे · 50 पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)', '15 अध्याय · 50 पेज की संपूर्ण विस्तृत गाइड (PDF)', '15 chapters · a complete, in-depth 50-page guide (PDF)'))}</p>
+      <p className="mt-1 text-muted-foreground"><s>₹{FARM_OFFER.ebookOriginal}</s> <span className="ml-2 font-bold text-primary">{t(text('₹99 (₹199 वर 50% OFF)', '₹99 (₹199 पर 50% OFF)', '₹99 (50% OFF on ₹199)'))}</span></p>
     </div>
-    <Button asChild variant="gold" size="xl"><a href={EBOOK_SITE_URL} target="_blank" rel="noopener noreferrer"><BookOpen/>{t(text('E-Book खरेदी करा — ₹९९', 'E-Book खरीदें — ₹99', 'Buy E-Book — ₹99'))}<ArrowUpRight/></a></Button>
+    <Button asChild variant="gold" size="xl"><a href={EBOOK_SITE_URL} target="_blank" rel="noopener noreferrer"><BookOpen/>{t(text('E-Book खरेदी करा — ₹99', 'E-Book खरीदें — ₹99', 'Buy E-Book — ₹99'))}<ArrowUpRight/></a></Button>
   </div>;
 }

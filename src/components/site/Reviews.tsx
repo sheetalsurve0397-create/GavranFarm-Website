@@ -72,7 +72,7 @@ function ReviewForm() {
     if (!parsed.success) {
       setError(
         t({
-          mr: "कृपया नाव, गाव/शहर, स्टार आणि किमान ३ अक्षरांचा अभिप्राय भरा.",
+          mr: "कृपया नाव, गाव/शहर, स्टार आणि किमान 3 अक्षरांचा अभिप्राय भरा.",
           en: "Please fill in your name, village/city, stars and a comment of at least 3 letters.",
         }),
       );

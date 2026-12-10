@@ -18,8 +18,8 @@ export function ComboPlans() {
           <p className="agri-kicker">{t(text('स्मार्ट फार्म. स्पष्ट प्लॅन्स.', 'स्मार्ट फार्म। स्पष्ट प्लान।', 'SMART FARM. SIMPLE PLANS.'))}</p>
           <h2 className="mt-3 text-4xl leading-tight">{t(text('तुमच्या प्रगतीसाठी योग्य प्लॅन', 'आपकी प्रगति के लिए सही प्लान', 'A plan for your next chapter'))}</h2>
           <p className="mt-5 text-forest-foreground/75">{t(text('बॅचपासून नफा-तोट्यापर्यंत — तुमच्या फार्मच्या नोंदी एकाच ठिकाणी.', 'बैच से लाभ-हानि तक — फार्म के रिकॉर्ड एक जगह।', 'From batches to profit and loss — your farm records in one place.'))}</p>
-          <div className="mt-6 flex items-center gap-2 text-gold"><ShieldCheck className="size-5"/><span className="font-bold">{t(text('१५ दिवस मोफत चाचणी', '15 दिन मुफ़्त ट्रायल', '15-day free trial'))}</span></div>
-          <p className="mt-3 text-sm text-forest-foreground/70">{t(text('ग्रँड लाँच · १ जानेवारी २०२७', 'ग्रैंड लॉन्च · 1 जनवरी 2027', 'Grand launch · 1 January 2027'))}</p>
+          <div className="mt-6 flex items-center gap-2 text-gold"><ShieldCheck className="size-5"/><span className="font-bold">{t(text('15 दिवस मोफत चाचणी', '15 दिन मुफ़्त ट्रायल', '15-day free trial'))}</span></div>
+          <p className="mt-3 text-sm text-forest-foreground/70">{t(text('ग्रँड लाँच · 1 जानेवारी 2027', 'ग्रैंड लॉन्च · 1 जनवरी 2027', 'Grand launch · 1 January 2027'))}</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {(['monthly', 'yearly'] as const).map((plan) => {
@@ -68,7 +68,7 @@ export function ComboPlans() {
                         {t(text('मोफत बोनस समाविष्ट', 'मुफ़्त बोनस शामिल', 'FREE BONUS INCLUDED'))}
                       </span>
                       {t(text(
-                        '₹99 चे ई-बुक मोफत! वार्षिक PRO प्लॅन (₹799 / वर्ष) घ्या आणि ₹99 (₹199 वर 50% OFF) चे १५-धड्यांचे (५० पानांचे) गावरान कुक्कुटपालन ई-बुक पूर्णपणे मोफत मिळवा!',
+                        '₹99 चे ई-बुक मोफत! वार्षिक PRO प्लॅन (₹799 / वर्ष) घ्या आणि ₹99 (₹199 वर 50% OFF) चे 15-धड्यांचे (50 पानांचे) गावरान कुक्कुटपालन ई-बुक पूर्णपणे मोफत मिळवा!',
                         '₹99 की ई-बुक मुफ़्त! वार्षिक PRO प्लान (₹799 / वर्ष) लें और ₹99 की 15-अध्याय (50 पेज) वाली देशी पोल्ट्री ई-बुक बिल्कुल मुफ़्त पाएं!',
                         'Free ₹99 e-book! Get the ₹799/year Annual PRO Plan and receive the ₹99, 15-chapter, 50-page desi poultry e-book completely free!',
                       ))}

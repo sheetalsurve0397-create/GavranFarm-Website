@@ -30,7 +30,7 @@ describe("site links", () => {
     ]);
     const pack = FRESH_ORDER_PACKS[1]!;
     const msgMr = freshEggsOrderMessage(pack.label, "पाटण", "mr");
-    expect(msgMr).toContain("१२ अंडी");
+    expect(msgMr).toContain("12 अंडी");
     expect(msgMr).toContain("पाटण");
     const url = new URL(whatsappLink(msgMr));
     expect(url.origin + url.pathname).toBe("https://wa.me/919185266472");

@@ -80,7 +80,7 @@ export function ThreePillarsSection() {
               <p className="mt-2 text-sm leading-relaxed text-[#FAF7F2]/88">
                 {t(
                   text(
-                    "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत — १५ धड्यांची संपूर्ण मार्गदर्शिका फक्त ₹99 मध्ये.",
+                    "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत — 15 धड्यांची संपूर्ण मार्गदर्शिका फक्त ₹99 मध्ये.",
                     "देशी पोल्ट्री: शुरुआत से बिक्री तक — 15 अध्यायों की संपूर्ण मार्गदर्शिका सिर्फ ₹99 में।",
                     "Desi poultry from zero to sales — a complete 15-chapter practical guide for just ₹99.",
                   ),
@@ -232,7 +232,7 @@ export function ThreePillarsSection() {
                     <p className="mt-1 truncate text-[7.5px] text-[#FAF7F2]/55">
                       {t(
                         text(
-                          "✓ लसीकरण वेळापत्रक · बॅच १ नोंद पूर्ण",
+                          "✓ लसीकरण वेळापत्रक · बॅच 1 नोंद पूर्ण",
                           "✓ टीकाकरण शेड्यूल · बैच 1 रिकॉर्ड पूर्ण",
                           "✓ Vaccination schedule · Batch 1 logged",
                         ),

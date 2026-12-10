@@ -44,17 +44,17 @@ export type FreshOrderPack = {
 export const FRESH_ORDER_PACKS: readonly FreshOrderPack[] = [
   {
     id: "eggs-6",
-    label: { mr: "६ अंडी", hi: "6 अंडे", en: "6 Eggs" },
+    label: { mr: "6 अंडी", hi: "6 अंडे", en: "6 Eggs" },
     detail: { mr: "चाचणी पॅक", hi: "ट्रायल पैक", en: "Starter pack" },
   },
   {
     id: "eggs-12",
-    label: { mr: "१२ अंडी", hi: "12 अंडे", en: "12 Eggs" },
+    label: { mr: "12 अंडी", hi: "12 अंडे", en: "12 Eggs" },
     detail: { mr: "कुटुंब पॅक", hi: "फैमिली पैक", en: "Family pack" },
   },
   {
     id: "eggs-30",
-    label: { mr: "३० अंडी", hi: "30 अंडे", en: "30 Eggs" },
+    label: { mr: "30 अंडी", hi: "30 अंडे", en: "30 Eggs" },
     detail: { mr: "संपूर्ण ट्रे", hi: "पूरा ट्रे", en: "Full tray" },
   },
   {

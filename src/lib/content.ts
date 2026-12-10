@@ -57,14 +57,14 @@ export const products: Product[] = [
     image: eggs,
     name: { mr: "शुद्ध देशी अंडी", hi: "शुद्ध देशी अंडे", en: "Pure Desi Eggs" },
     desc: {
-      mr: "ताजी व पौष्टिक देशी अंडी - ६ व १२ चा बॉक्स",
+      mr: "ताजी व पौष्टिक देशी अंडी - 6 व 12 चा बॉक्स",
       en: "Fresh, nutritious desi eggs - boxes of 6 & 12",
     },
   },
   {
     id: "chicks-1-day",
     image: chicks1,
-    name: { mr: "१ दिवसाची पिल्ले", hi: "1 दिन के चूज़े", en: "1-Day-Old Chicks" },
+    name: { mr: "1 दिवसाची पिल्ले", hi: "1 दिन के चूज़े", en: "1-Day-Old Chicks" },
     desc: {
       mr: "निरोगी व चांगली पिल्ले - नवीन सुरुवातीसाठी",
       en: "Healthy, quality chicks - for a fresh start",
@@ -73,7 +73,7 @@ export const products: Product[] = [
   {
     id: "chicks-15-day",
     image: chicks15,
-    name: { mr: "१५ दिवसांची पिल्ले", hi: "15 दिन के चूज़े", en: "15-Day-Old Chicks" },
+    name: { mr: "15 दिवसांची पिल्ले", hi: "15 दिन के चूज़े", en: "15-Day-Old Chicks" },
     desc: {
       mr: "उत्तम वाढीसाठी लसीकरण झालेली पिल्ले",
       en: "Vaccinated chicks for better growth",
@@ -82,7 +82,7 @@ export const products: Product[] = [
   {
     id: "chicks-1-month",
     image: chicks30,
-    name: { mr: "१ महिन्याची पिल्ले", hi: "1 महीने के चूज़े", en: "1-Month-Old Chicks" },
+    name: { mr: "1 महिन्याची पिल्ले", hi: "1 महीने के चूज़े", en: "1-Month-Old Chicks" },
     desc: {
       mr: "शेतासाठी व मुक्त संचारासाठी तयार पिल्ले",
       en: "Chicks ready for the farm and free-range life",
@@ -93,7 +93,7 @@ export const products: Product[] = [
 export const features: { icon: "leaf" | "shield" | "sun" | "heart"; title: T; desc: T }[] = [
   {
     icon: "leaf",
-    title: { mr: "१००% देशी आणि नैसर्गिक", en: "100% Desi & Natural" },
+    title: { mr: "100% देशी आणि नैसर्गिक", en: "100% Desi & Natural" },
     desc: { mr: "अस्सल गावरान जाती, नैसर्गिक खाद्य.", en: "Authentic native breeds, natural feed." },
   },
   {
@@ -116,11 +116,11 @@ export const features: { icon: "leaf" | "shield" | "sun" | "heart"; title: T; de
 export const about = {
   title: { mr: "मातीशी नातं. तंत्रज्ञानाची साथ.", en: "Rooted in the soil. Backed by technology." },
   intro: {
-    mr: `${FARM_ADDRESS.mr} येथील आपल्या मातीशी जोडलेले राहून ग्राहकांना १००% शुद्ध, केमिकल-मुक्त व पौष्टिक गावरान उत्पादने उपलब्ध करून देण्याच्या ध्यासातून 'GavRan Farm' ची उभारणी केली आहे. पारंपरिक गावरान कुक्कुटपालनाला आधुनिक तंत्रज्ञानाची (GavRan Farm App) जोड देऊन स्वच्छ आणि निरोगी वातावरणात संगोपन करणे, हेच आमचे वैशिष्ट्य आहे.`,
+    mr: `${FARM_ADDRESS.mr} येथील आपल्या मातीशी जोडलेले राहून ग्राहकांना 100% शुद्ध, केमिकल-मुक्त व पौष्टिक गावरान उत्पादने उपलब्ध करून देण्याच्या ध्यासातून 'GavRan Farm' ची उभारणी केली आहे. पारंपरिक गावरान कुक्कुटपालनाला आधुनिक तंत्रज्ञानाची (GavRan Farm App) जोड देऊन स्वच्छ आणि निरोगी वातावरणात संगोपन करणे, हेच आमचे वैशिष्ट्य आहे.`,
     en: `GavRan Farm was built at ${FARM_ADDRESS.en}, staying connected to our soil, with one passion: to bring customers 100% pure, chemical-free and nutritious gavran (desi) products. What sets us apart is raising our birds in a clean, healthy environment by pairing traditional gavran poultry farming with modern technology (the GavRan Farm App).`,
   },
   purpose: {
-    mr: `${FARM_ADDRESS.mr} येथील मुळाशी आणि गावरान कुक्कुटपालनाच्या आवडीशी जोडलेला 'GavRan Farm' हा उपक्रम आहे. ग्राहकांना १००% शुद्ध गावरान उत्पादने आणि शेतकऱ्यांना सोपी डिजिटल साधने उपलब्ध करून देणे हा आमचा उद्देश आहे.`,
+    mr: `${FARM_ADDRESS.mr} येथील मुळाशी आणि गावरान कुक्कुटपालनाच्या आवडीशी जोडलेला 'GavRan Farm' हा उपक्रम आहे. ग्राहकांना 100% शुद्ध गावरान उत्पादने आणि शेतकऱ्यांना सोपी डिजिटल साधने उपलब्ध करून देणे हा आमचा उद्देश आहे.`,
     en: `GavRan Farm is rooted in ${FARM_ADDRESS.en}, and in a love for gavran poultry farming. Our purpose is to give customers 100% pure gavran products and give farmers simple digital tools.`,
   },
   founderQuote: {
@@ -131,7 +131,7 @@ export const about = {
 
 export const missionVision: { no: string; title: T; desc: T }[] = [
   {
-    no: "०१",
+    no: "01",
     title: { mr: "आमचे ध्येय", en: "Our Mission" },
     desc: {
       mr: "ग्राहकांना शुद्ध, नैसर्गिक गावरान उत्पादने देणे आणि शेतकऱ्यांना मराठीत समजणारी सोपी डिजिटल साधने उपलब्ध करून देणे.",
@@ -139,7 +139,7 @@ export const missionVision: { no: string; title: T; desc: T }[] = [
     },
   },
   {
-    no: "०२",
+    no: "02",
     title: { mr: "आमची दूरदृष्टी", en: "Our Vision" },
     desc: {
       mr: "लहान असो वा मोठा फार्म, प्रत्येक शेतकऱ्याला स्वतःच्या नोंदी समजून प्रगती करण्यासाठी एक विश्वासार्ह डिजिटल साथीदार मिळावा.",
@@ -179,7 +179,7 @@ export const gallery: { image: string; caption: T; hd?: boolean }[] = [
   },
   {
     image: "/assets/aistudio/IMG-20261207-WA0015_e4ab1950.jpg",
-    caption: { mr: "वाडीकोतावडे फार्मवरील १ दिवसाचे अस्सल पिल्लू", en: "Day-old authentic chick at Wadikotawade farm" },
+    caption: { mr: "वाडीकोतावडे फार्मवरील 1 दिवसाचे अस्सल पिल्लू", en: "Day-old authentic chick at Wadikotawade farm" },
     hd: true,
   },
   { image: heroPhoto, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
@@ -205,8 +205,8 @@ export const smartApp = {
     { icon: "vaccine", title: { mr: "लसीकरण आठवण", en: "Vaccination Reminders" }, desc: { mr: "वेळेवर लसीकरणाची सूचना.", en: "Timely reminders for every vaccine." } },
     { icon: "report", title: { mr: "नफा-तोटा रिपोर्ट", en: "Profit & Loss Report" }, desc: { mr: "महिन्याचा स्पष्ट हिशोब.", en: "A clear monthly picture." } },
   ] as { icon: "batch" | "ledger" | "vaccine" | "report"; title: T; desc: T }[],
-  plansTitle: { mr: "ग्रँड लाँच — १ जानेवारी २०२७", hi: "ग्रैंड लॉन्च — 1 जनवरी 2027", en: "Grand launch — 1 January 2027" },
-  plansBadge: { mr: "१५ दिवस मोफत चाचणी", hi: "15 दिन मुफ़्त ट्रायल", en: "15-day free trial" },
+  plansTitle: { mr: "ग्रँड लाँच — 1 जानेवारी 2027", hi: "ग्रैंड लॉन्च — 1 जनवरी 2027", en: "Grand launch — 1 January 2027" },
+  plansBadge: { mr: "15 दिवस मोफत चाचणी", hi: "15 दिन मुफ़्त ट्रायल", en: "15-day free trial" },
   plansBody: {
     mr: `₹${FARM_OFFER.monthly}/महिना किंवा ₹${FARM_OFFER.yearly}/वर्ष — स्पष्ट, परवडणारे प्लॅन्स.`,
     hi: `₹${FARM_OFFER.monthly}/महीना या ₹${FARM_OFFER.yearly}/वर्ष।`,

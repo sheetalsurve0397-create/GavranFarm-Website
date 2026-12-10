@@ -16,7 +16,7 @@ const steps = [
     no: "01",
     title: text("अभ्यास आणि ज्ञान", "अध्ययन और ज्ञान", "Study & Knowledge"),
     desc: text(
-      "१५ धड्यांच्या मराठी ई-बुकमधून अचूक माहिती",
+      "15 धड्यांच्या मराठी ई-बुकमधून अचूक माहिती",
       "15 अध्यायों की ई-बुक से सटीक जानकारी",
       "Accurate guidance from the 15-chapter Marathi e-book",
     ),
@@ -112,7 +112,7 @@ export function FiveStepTimeline() {
           <h2 className="agri-title mt-2 [text-wrap:balance]">
             {t(
               text(
-                "शून्यापासून यशस्वी फार्मपर्यंत — ५ टप्पे",
+                "शून्यापासून यशस्वी फार्मपर्यंत — 5 टप्पे",
                 "शून्य से सफल फार्म तक — 5 चरण",
                 "From Zero to a Thriving Farm — 5 Steps",
               ),

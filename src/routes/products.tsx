@@ -11,7 +11,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "देशी कोंबड्या, शुद्ध देशी अंडी (६ व १२ चा बॉक्स), १ दिवस, १५ दिवस व १ महिन्याची पिल्ले — लवकरच येत आहे.",
+          "देशी कोंबड्या, शुद्ध देशी अंडी (6 व 12 चा बॉक्स), 1 दिवस, 15 दिवस व 1 महिन्याची पिल्ले — लवकरच येत आहे.",
       },
       { property: "og:title", content: "GavRan Farm Products — Desi Chickens, Eggs & Chicks" },
       {
