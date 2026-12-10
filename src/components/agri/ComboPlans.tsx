@@ -7,70 +7,122 @@ import { FARM_OFFER, MONTHLY_PLAN_PAYMENT_URL, YEARLY_PLAN_PAYMENT_URL, WHATSAPP
 export function ComboPlans() {
   const t = useT();
   const steps = [
-    { icon: CreditCard, title: text('प्लॅन निवडा', 'प्लान चुनें', 'Choose your plan'), description: text('प्लॅन निवडा आणि Razorpay वर सुरक्षित पेमेंट पूर्ण करा.', 'प्लान चुनें और Razorpay पर सुरक्षित भुगतान करें।', 'Choose a plan and complete secure payment on Razorpay.') },
-    { icon: LogIn, title: text('WhatsApp वर पावती पाठवा', 'WhatsApp पर रसीद भेजें', 'Send your receipt on WhatsApp'), description: text('पेमेंटची पावती +91 9185266472 या WhatsApp क्रमांकावर पाठवा. Smart Tracker ॲप लगेच सक्रिय करण्यासाठी आमची टीम मदत करेल; वार्षिक प्लॅनमध्ये मोफत ई-बुकही पाठवले जाईल.', 'भुगतान की रसीद +91 9185266472 के WhatsApp नंबर पर भेजें। हमारी टीम Smart Tracker ऐप तुरंत सक्रिय करने में मदद करेगी; वार्षिक प्लान में मुफ़्त ई-बुक भी भेजी जाएगी।', 'Send your payment receipt to +91 9185266472 on WhatsApp. Our team will help activate the Smart Tracker app immediately; annual-plan customers also receive the free e-book.') },
-    { icon: BookOpen, title: text('PRO प्रवेश व ई-बुक मिळवा', 'PRO एक्सेस और ई-बुक पाएं', 'Get PRO access & your e-book'), description: text('पावती नोंदवल्यानंतर Farm Login सुरू करा. वार्षिक प्लॅनचे मोफत ई-बुक WhatsApp वर मिळवा.', 'रसीद दर्ज होने के बाद Farm Login शुरू करें। वार्षिक प्लान की मुफ़्त ई-बुक WhatsApp पर पाएं।', 'Start Farm Login once your receipt is recorded. Annual-plan customers receive the free e-book on WhatsApp.') },
+    {
+      icon: CreditCard,
+      title: text('प्लॅन निवडा', 'प्लान चुनें', 'Choose your plan'),
+      description: text(
+        'प्लॅन निवडा आणि Razorpay वर सुरक्षित पेमेंट पूर्ण करा.',
+        'प्लान चुनें और Razorpay पर सुरक्षित भुगतान करें।',
+        'Choose a plan and complete secure payment on Razorpay.',
+      ),
+    },
+    {
+      icon: LogIn,
+      title: text('WhatsApp वर पावती पाठवा', 'WhatsApp पर रसीद भेजें', 'Send receipt on WhatsApp'),
+      description: text(
+        'पेमेंटची पावती +91 9185266472 वर पाठवा; आमची टीम लगेच ॲप सक्रिय करेल.',
+        'भुगतान की रसीद +91 9185266472 पर भेजें; टीम तुरंत ऐप सक्रिय करेगी।',
+        'Send receipt to +91 9185266472; our team activates your app right away.',
+      ),
+    },
+    {
+      icon: BookOpen,
+      title: text('PRO प्रवेश व ई-बुक मिळवा', 'PRO एक्सेस और ई-बुक पाएं', 'Get PRO & free e-book'),
+      description: text(
+        'Farm Login सुरू करा. वार्षिक प्लॅनसोबत ₹99 चे ई-बुक WhatsApp वर मोफत मिळेल.',
+        'Farm Login शुरू करें। वार्षिक प्लान के साथ ₹99 की ई-बुक WhatsApp पर मुफ़्त मिलेगी।',
+        'Start Farm Login. Annual plan includes the ₹99 e-book free on WhatsApp.',
+      ),
+    },
   ];
+
   return (
-    <div>
-      <div className="grid items-start gap-10 lg:grid-cols-[.7fr_1.3fr]">
-        <div className="text-forest-foreground">
-          <p className="agri-kicker">{t(text('स्मार्ट फार्म. स्पष्ट प्लॅन्स.', 'स्मार्ट फार्म। स्पष्ट प्लान।', 'SMART FARM. SIMPLE PLANS.'))}</p>
-          <h2 className="mt-3 text-4xl leading-tight">{t(text('तुमच्या प्रगतीसाठी योग्य प्लॅन', 'आपकी प्रगति के लिए सही प्लान', 'A plan for your next chapter'))}</h2>
-          <p className="mt-5 text-forest-foreground/75">{t(text('बॅचपासून नफा-तोट्यापर्यंत — तुमच्या फार्मच्या नोंदी एकाच ठिकाणी.', 'बैच से लाभ-हानि तक — फार्म के रिकॉर्ड एक जगह।', 'From batches to profit and loss — your farm records in one place.'))}</p>
-          <div className="mt-6 flex items-center gap-2 text-gold"><ShieldCheck className="size-5"/><span className="font-bold">{t(text('15 दिवस मोफत चाचणी', '15 दिन मुफ़्त ट्रायल', '15-day free trial'))}</span></div>
-          <p className="mt-3 text-sm text-forest-foreground/70">{t(text('ग्रँड लाँच · 1 जानेवारी 2027', 'ग्रैंड लॉन्च · 1 जनवरी 2027', 'Grand launch · 1 January 2027'))}</p>
+    <div className="mx-auto max-w-5xl">
+      {/* Compact Header */}
+      <div className="mx-auto mb-5 max-w-2xl text-center text-forest-foreground sm:mb-6">
+        <p className="agri-kicker">
+          {t(text('स्मार्ट फार्म. स्पष्ट प्लॅन्स.', 'स्मार्ट फार्म। स्पष्ट प्लान।', 'SMART FARM. SIMPLE PLANS.'))}
+        </p>
+        <h2 className="mt-1.5 text-3xl leading-tight text-[#FAF7F2] sm:text-4xl [text-wrap:balance]">
+          {t(text('तुमच्या प्रगतीसाठी योग्य प्लॅन', 'आपकी प्रगति के लिए सही प्लान', 'A plan for your next chapter'))}
+        </h2>
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-forest-foreground/80 sm:text-sm">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-gold">
+            <ShieldCheck className="size-4" />
+            {t(text('15 दिवस मोफत चाचणी', '15 दिन मुफ़्त ट्रायल', '15-day free trial'))}
+          </span>
+          <span aria-hidden="true" className="text-forest-foreground/40">·</span>
+          <span>{t(text('ग्रँड लाँच: 1 जानेवारी 2027', 'ग्रैंड लॉन्च: 1 जनवरी 2027', 'Grand launch: 1 January 2027'))}</span>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2">
+      </div>
+
+      {/* Structured Light Container with Side-by-Side Light Pricing Cards */}
+      <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-4 text-card-foreground shadow-lift sm:p-6">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           {(['monthly', 'yearly'] as const).map((plan) => {
             const isYearly = plan === 'yearly';
             return (
               <article
                 key={plan}
-                className={`card-lift-glow relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 text-[#FAF7F2] backdrop-blur-md sm:p-7 ${
+                className={`card-lift-glow flex flex-col justify-between rounded-xl bg-white p-5 sm:p-6 ${
                   isYearly
-                    ? 'pro-plan-card-featured border-gold/75'
-                    : 'pro-plan-card border-gold/35'
+                    ? 'border-2 border-gold shadow-soft'
+                    : 'border border-[#E5DEC9]'
                 }`}
               >
                 <div>
-                  <div className="min-h-8">
-                    {isYearly ? (
-                      <span className="inline-block rounded-full border border-gold/60 bg-gold px-3 py-1 text-xs font-bold text-gold-foreground shadow-soft">
-                        {t(text('🔥 सर्वोत्तम ऑफर (Combo)', '🔥 सर्वश्रेष्ठ ऑफर (Combo)', '🔥 BEST OFFER · COMBO'))}
-                      </span>
-                    ) : (
-                      <span className="inline-block rounded-full border border-gold/45 bg-gold/15 px-3 py-1 text-xs font-bold text-gold">
-                        {t(text('लवचिक मासिक प्लॅन', 'लचीला मासिक प्लान', 'FLEXIBLE MONTHLY PLAN'))}
-                      </span>
-                    )}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
+                        isYearly
+                          ? 'bg-gold text-gold-foreground'
+                          : 'border border-[#E5DEC9] bg-[#F3EDE2] text-primary'
+                      }`}
+                    >
+                      {isYearly
+                        ? t(text('🔥 सर्वोत्तम ऑफर (Combo)', '🔥 सर्वश्रेष्ठ ऑफर (Combo)', '🔥 BEST OFFER · COMBO'))
+                        : t(text('लवचिक मासिक प्लॅन', 'लचीला मासिक प्लान', 'FLEXIBLE MONTHLY'))}
+                    </span>
                   </div>
 
-                  <h3 className="mt-4 text-2xl font-bold text-[#FAF7F2]">
-                    {isYearly ? t(text('वार्षिक PRO प्लॅन', 'वार्षिक PRO प्लान', 'Annual PRO Plan')) : t(text('मासिक PRO प्लॅन', 'मासिक PRO प्लान', 'Monthly PRO Plan'))}
-                  </h3>
+                  <div className="mt-3.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-3.5">
+                    <h3 className="text-xl font-bold text-primary sm:text-2xl">
+                      {isYearly
+                        ? t(text('वार्षिक PRO', 'वार्षिक PRO', 'Annual PRO'))
+                        : t(text('मासिक PRO', 'मासिक PRO', 'Monthly PRO'))}
+                    </h3>
+                    <p className="text-3xl font-extrabold text-primary tabular-nums sm:text-4xl">
+                      ₹{FARM_OFFER[plan]}
+                      <span className="ml-1 text-sm font-medium text-muted-foreground">
+                        / {isYearly ? t(text('वर्ष', 'वर्ष', 'year')) : t(text('महिना', 'महीना', 'month'))}
+                      </span>
+                    </p>
+                  </div>
 
-                  <p className="mt-3 text-4xl font-extrabold text-gold tabular-nums">
-                    ₹{FARM_OFFER[plan]}
-                    <span className="ml-1.5 text-sm font-medium text-[#FAF7F2]/75">
-                      / {isYearly ? t(text('वर्ष', 'वर्ष', 'year')) : t(text('महिना', 'महीना', 'month'))}
-                    </span>
-                  </p>
-
-                  <p className="mt-5 flex items-start gap-2 text-sm text-[#FAF7F2]/85">
-                    <Check className="mt-0.5 size-4 shrink-0 text-gold" />
-                    <span>{t(text('बॅच, अंडी, खाद्य, लसीकरण आणि हिशोब', 'बैच, अंडे, फ़ीड, टीकाकरण और हिसाब', 'Batches, eggs, feed, vaccination & accounts'))}</span>
-                  </p>
+                  <ul className="mt-3.5 space-y-2 text-sm text-foreground/85">
+                    <li className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span>
+                        {t(text('बॅच, अंडी, खाद्य, लसीकरण आणि हिशोब', 'बैच, अंडे, फ़ीड, टीकाकरण और हिसाब', 'Batches, eggs, feed, vaccination & accounts'))}
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span>
+                        {t(text('मोबाईल व लॅपटॉपवर 24x7 सुरक्षित नोंदी', 'मोबाइल व लैपटॉप पर 24x7 सुरक्षित रिकॉर्ड', 'Secure 24x7 records on mobile & laptop'))}
+                      </span>
+                    </li>
+                  </ul>
 
                   {isYearly && (
-                    <div className="mt-4 rounded-xl border border-gold/35 bg-[#0C2018]/75 p-3.5 text-sm font-semibold leading-relaxed text-[#FAF7F2]">
-                      <span className="mb-1 block text-xs font-bold text-gold">
-                        {t(text('मोफत बोनस समाविष्ट', 'मुफ़्त बोनस शामिल', 'FREE BONUS INCLUDED'))}
+                    <div className="mt-3.5 rounded-lg border border-gold/50 bg-[#FDF8EC] px-3.5 py-2.5 text-xs leading-relaxed text-primary sm:text-sm">
+                      <span className="font-bold text-[#9A6B19]">
+                        {t(text('मोफत बोनस: ', 'मुफ़्त बोनस: ', 'FREE BONUS: '))}
                       </span>
                       {t(text(
-                        '₹99 चे ई-बुक मोफत! वार्षिक PRO प्लॅन (₹799 / वर्ष) घ्या आणि ₹99 (₹199 वर 50% OFF) चे 15-धड्यांचे (50 पानांचे) गावरान कुक्कुटपालन ई-बुक पूर्णपणे मोफत मिळवा!',
-                        '₹99 की ई-बुक मुफ़्त! वार्षिक PRO प्लान (₹799 / वर्ष) लें और ₹99 की 15-अध्याय (50 पेज) वाली देशी पोल्ट्री ई-बुक बिल्कुल मुफ़्त पाएं!',
-                        'Free ₹99 e-book! Get the ₹799/year Annual PRO Plan and receive the ₹99, 15-chapter, 50-page desi poultry e-book completely free!',
+                        '₹99 चे 15-धड्यांचे (50 पानांचे) गावरान कुक्कुटपालन ई-बुक पूर्णपणे मोफत!',
+                        '₹99 की 15-अध्याय (50 पेज) वाली देशी पोल्ट्री ई-बुक बिल्कुल मुफ़्त!',
+                        '₹99, 15-chapter, 50-page desi poultry e-book included completely free!',
                       ))}
                     </div>
                   )}
@@ -78,13 +130,9 @@ export function ComboPlans() {
 
                 <Button
                   asChild
-                  variant={isYearly ? 'gold' : 'outline'}
+                  variant={isYearly ? 'gold' : 'farm'}
                   size="lg"
-                  className={
-                    isYearly
-                      ? 'mt-7 w-full font-bold shadow-soft'
-                      : 'mt-7 w-full border-gold/60 bg-gold/15 font-bold text-gold hover:bg-gold hover:text-gold-foreground'
-                  }
+                  className="mt-5 w-full font-bold shadow-soft"
                 >
                   <a
                     href={isYearly ? YEARLY_PLAN_PAYMENT_URL : MONTHLY_PLAN_PAYMENT_URL}
@@ -93,8 +141,8 @@ export function ComboPlans() {
                   >
                     <span>
                       {isYearly
-                        ? t(text('वार्षिक PRO प्लॅन निवडा (₹799 / वर्ष)', 'वार्षिक PRO प्लान चुनें (₹799 / वर्ष)', 'Choose Annual PRO (₹799 / yr)'))
-                        : t(text('मासिक PRO प्लॅन निवडा (₹99 / महिना)', 'मासिक PRO प्लान चुनें (₹99 / महीना)', 'Choose Monthly PRO (₹99 / mo)'))}
+                        ? t(text('वार्षिक PRO निवडा (₹799 / वर्ष)', 'वार्षिक PRO चुनें (₹799 / वर्ष)', 'Choose Annual PRO (₹799 / yr)'))
+                        : t(text('मासिक PRO निवडा (₹99 / महिना)', 'मासिक PRO चुनें (₹99 / महीना)', 'Choose Monthly PRO (₹99 / mo)'))}
                     </span>
                     <ArrowUpRight />
                   </a>
@@ -103,24 +151,32 @@ export function ComboPlans() {
             );
           })}
         </div>
-      </div>
-      <div className="mt-12 border-t border-forest-foreground/20 pt-9 text-forest-foreground">
-        <h3 className="text-2xl">{t(text('पेमेंटनंतर ॲप कसे सुरू करावे?', 'भुगतान के बाद ऐप कैसे शुरू करें?', 'How do I start after payment?'))}</h3>
-        <ol className="mt-7 grid gap-7 md:grid-cols-3">
-          {steps.map((step, index) => (
-            <li key={step.title.en} className="flex items-start gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded border border-gold/50 text-gold">
-                <step.icon className="size-5"/>
-              </span>
-              <div>
-                <p className="text-xs font-bold text-gold">{t(text('पायरी', 'चरण', 'STEP'))} {index + 1}</p>
-                <h4 className="mt-1 font-bold">{t(step.title)}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-forest-foreground/75">{t(step.description)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <a href={whatsappLink()} className="mt-7 inline-block text-sm text-gold">{t(text('मदत', 'मदद', 'Support'))}: {WHATSAPP_DISPLAY}</a>
+
+        {/* Compact 3-Step Activation Footer Strip */}
+        <div className="mt-5 border-t border-[#E5DEC9] pt-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-bold text-primary sm:text-lg">
+              {t(text('पेमेंटनंतर ॲप कसे सुरू करावे?', 'भुगतान के बाद ऐप कैसे शुरू करें?', 'How do I start after payment?'))}
+            </h3>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-primary underline underline-offset-4 hover:text-gold sm:text-sm">
+              {t(text('मदत', 'मदद', 'Support'))}: {WHATSAPP_DISPLAY}
+            </a>
+          </div>
+          <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
+            {steps.map((step, index) => (
+              <li key={step.title.en} className="flex items-start gap-3 rounded-xl border border-[#E5DEC9] bg-white/80 p-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-gold/50 bg-[#FDF8EC] text-primary">
+                  <step.icon className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-[#9A6B19]">{t(text('पायरी', 'चरण', 'STEP'))} {index + 1}</p>
+                  <h4 className="text-sm font-bold text-primary">{t(step.title)}</h4>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{t(step.description)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );

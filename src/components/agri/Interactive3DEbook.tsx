@@ -44,10 +44,10 @@ export function Interactive3DEbook() {
     return () => observer.disconnect();
   }, []);
 
-  // Auto-open cover upon scrolling into view, then flip pages every 3 seconds and loop cleanly
+  // Show cover clearly for 2.5s when entering view, then flip pages every 2s and loop cleanly
   useEffect(() => {
     if (!isAutoActive) return;
-    const delayMs = page === 0 ? 1100 : 3000;
+    const delayMs = page === 0 ? 2500 : 2000;
     const timer = window.setTimeout(() => {
       setPage((prev) => (prev + 1) % TOTAL_STATES);
     }, delayMs);
@@ -93,13 +93,15 @@ export function Interactive3DEbook() {
       : 'sm:[transform:translateX(0%)_rotateX(2deg)]';
 
   const leafTransform = (i: number) => {
+    const zOffset = (4 - i) * 3;
     if (i < page) {
-      return `rotateY(${-176 + i * 1.1}deg)`;
+      return `rotateY(${-179 + i * 0.5}deg) translateZ(${zOffset}px)`;
     }
-    return `rotateY(${-i * 0.4}deg)`;
+    return `rotateY(${i * 0.25}deg) translateZ(${zOffset}px)`;
   };
 
-  const leafZIndex = (i: number) => (i < page ? 10 + i : 30 - i);
+  const leafZIndex = (i: number) => (i < page ? 10 + i : 40 - i);
+  const leafVisible = (i: number) => Math.abs(i - page) <= 1;
 
   return (
     <div
@@ -122,10 +124,13 @@ export function Interactive3DEbook() {
                 setManualPaused(true);
               }
             }}
-            style={{ zIndex: 1 }}
-            className={`ebook-3d-paper absolute inset-y-0 right-0 left-0 flex flex-col justify-between rounded-r-xl border border-[#C8963E]/70 p-4 shadow-[0_22px_45px_-16px_rgba(12,33,24,0.45)] sm:left-1/2 sm:w-1/2 sm:p-5 ${
-              page === 4 ? 'pointer-events-auto' : 'pointer-events-none'
-            }`}
+            style={{
+              zIndex: 1,
+              transform: 'translateZ(-4px)',
+            }}
+            className={`ebook-3d-paper absolute inset-y-0 right-0 left-0 flex flex-col justify-between rounded-r-xl border border-[#C8963E]/70 p-4 shadow-[0_22px_45px_-16px_rgba(12,33,24,0.45)] transition-opacity duration-300 sm:left-1/2 sm:w-1/2 sm:p-5 ${
+              page < 3 ? 'opacity-0' : ''
+            } ${page === 4 ? 'pointer-events-auto' : 'pointer-events-none'}`}
           >
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#C8963E]/30 pb-2">
@@ -181,14 +186,17 @@ export function Interactive3DEbook() {
             style={{
               zIndex: leafZIndex(3),
               transform: leafTransform(3),
+              transitionDuration: '680ms',
             }}
             onClick={() => {
               if (page === 3) handleManualStep(4);
               else if (page === 4) handleManualStep(3);
             }}
             className={`ebook-3d-leaf left-0 w-full cursor-pointer sm:left-1/2 sm:w-1/2 ${
-              3 < page ? 'ebook-3d-leaf-flipped' : ''
-            } ${page === 3 || page === 4 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              !leafVisible(3) ? 'opacity-0' : ''
+            } ${3 < page ? 'ebook-3d-leaf-flipped' : ''} ${
+              page === 3 || page === 4 ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
           >
             {/* Front of Leaf 3 (Page 3) */}
             <div className="ebook-3d-face ebook-3d-paper flex flex-col justify-between rounded-r-xl border border-[#C8963E]/65 p-4 shadow-md sm:p-5">
@@ -237,14 +245,17 @@ export function Interactive3DEbook() {
             style={{
               zIndex: leafZIndex(2),
               transform: leafTransform(2),
+              transitionDuration: '680ms',
             }}
             onClick={() => {
               if (page === 2) handleManualStep(3);
               else if (page === 3) handleManualStep(2);
             }}
             className={`ebook-3d-leaf left-0 w-full cursor-pointer sm:left-1/2 sm:w-1/2 ${
-              2 < page ? 'ebook-3d-leaf-flipped' : ''
-            } ${page === 2 || page === 3 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              !leafVisible(2) ? 'opacity-0' : ''
+            } ${2 < page ? 'ebook-3d-leaf-flipped' : ''} ${
+              page === 2 || page === 3 ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
           >
             {/* Front of Leaf 2 (Page 2: Chapter 1) */}
             <div className="ebook-3d-face ebook-3d-paper flex flex-col justify-between rounded-r-xl border border-[#C8963E]/65 p-4 shadow-md sm:p-5">
@@ -294,14 +305,17 @@ export function Interactive3DEbook() {
             style={{
               zIndex: leafZIndex(1),
               transform: leafTransform(1),
+              transitionDuration: '680ms',
             }}
             onClick={() => {
               if (page === 1) handleManualStep(2);
               else if (page === 2) handleManualStep(1);
             }}
             className={`ebook-3d-leaf left-0 w-full cursor-pointer sm:left-1/2 sm:w-1/2 ${
-              1 < page ? 'ebook-3d-leaf-flipped' : ''
-            } ${page === 1 || page === 2 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              !leafVisible(1) ? 'opacity-0' : ''
+            } ${1 < page ? 'ebook-3d-leaf-flipped' : ''} ${
+              page === 1 || page === 2 ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
           >
             {/* Front of Leaf 1 (Page 1: अनुक्रमणिका) */}
             <div className="ebook-3d-face ebook-3d-paper flex flex-col justify-between rounded-r-xl border border-[#C8963E]/65 p-4 shadow-md sm:p-5">
@@ -360,22 +374,25 @@ export function Interactive3DEbook() {
             style={{
               zIndex: leafZIndex(0),
               transform: leafTransform(0),
+              transitionDuration: '680ms',
             }}
             onClick={() => {
               if (page === 0) handleManualStep(1);
               else if (page === 1) handleManualStep(0);
             }}
             className={`ebook-3d-leaf left-0 w-full cursor-pointer sm:left-1/2 sm:w-1/2 ${
-              0 < page ? 'ebook-3d-leaf-flipped' : ''
-            } ${page === 0 || page === 1 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              !leafVisible(0) ? 'opacity-0' : ''
+            } ${0 < page ? 'ebook-3d-leaf-flipped' : ''} ${
+              page === 0 || page === 1 ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
           >
             {/* Front Cover Face (Leaf 0 Front) */}
-            <div className="ebook-3d-face flex flex-col justify-between rounded-r-xl rounded-l-[4px] border border-[#C8963E]/70 bg-[#16382B] shadow-[0_24px_48px_-14px_rgba(10,28,20,0.65)]">
+            <div className="ebook-3d-face flex flex-col justify-between rounded-r-xl rounded-l-[4px] border border-[#C8963E]/70 bg-[#16382B] shadow-[0_24px_48px_-14px_rgba(10,28,20,0.65)] [transform:translateZ(0.5px)]">
               <img
                 src="/assets/aistudio/file_0000000086908211a64ccbcdb0f72060_68984535.png"
                 alt={t(text('गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत ई-बुक मुखपृष्ठ', 'देशी पोल्ट्री: शुरुआत से बिक्री तक ई-बुक कवर', 'Desi poultry e-book cover'))}
-                className="h-full w-full scale-[1.34] object-cover object-[51%_49%]"
-                loading="lazy"
+                className="h-full w-full scale-[1.24] object-cover object-[54%_50%]"
+                loading="eager"
               />
               {/* Subtle Spine Ridge & Gold Foil Highlight */}
               <div

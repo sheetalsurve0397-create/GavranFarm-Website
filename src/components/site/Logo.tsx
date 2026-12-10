@@ -18,16 +18,23 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "whitespace-nowrap font-display text-xl md:text-xl",
-            tone === "dark" ? "text-soil" : "text-cream",
+            "whitespace-nowrap font-['Poppins','Mukta',sans-serif] text-xl font-extrabold tracking-tight sm:text-[22px]",
+            tone === "dark" ? "text-[#1B4332]" : "text-cream",
           )}
         >
-          GavRan <span className="text-primary">Farm</span>
+          GavRan{" "}
+          <span
+            className={cn(
+              tone === "dark" ? "text-[#C57D14]" : "text-[#E5B85C]",
+            )}
+          >
+            Farm
+          </span>
         </span>
         <span
           className={cn(
             "mt-1 whitespace-nowrap text-[11px] font-semibold tracking-normal",
-            tone === "dark" ? "text-muted-foreground" : "text-gold",
+            tone === "dark" ? "text-[#4D5D53]" : "text-gold",
           )}
         >
           {t(text("मातीचा सुगंध · तंत्रज्ञानाची साथ", "मिट्टी की खुशबू · तकनीक का साथ", "Scent of the soil · Backed by tech"))}

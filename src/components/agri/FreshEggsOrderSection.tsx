@@ -63,7 +63,7 @@ export function FreshEggsOrderSection() {
       className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"
     >
       <RevealOnScroll className="agri-wrap">
-        <div className="mb-9 max-w-2xl">
+        <div className="mb-6 max-w-2xl">
           <div className="mb-3 flex flex-wrap items-center gap-2.5">
             <p className="agri-kicker">
               {t(

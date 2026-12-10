@@ -1,9 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Egg, LogIn, Package, Syringe, Users } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Egg, Package, Syringe, Users } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ui } from "@/lib/content";
 import { useT, type T } from "@/lib/i18n";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -64,7 +63,6 @@ function DemoPage() {
 
   if (!started) return <EntryShell title={t({mr:"मोफत इंटरॲक्टिव्ह डेमो",hi:"मुफ़्त इंटरैक्टिव डेमो",en:"Free interactive demo"})}>
     <Button size="xl" variant="farm" className="mt-6 w-full" onClick={()=>setStarted(true)}>{t({mr:"मोफत डेमो सुरू करा",hi:"मुफ़्त डेमो शुरू करें",en:"Start the free demo"})}<ArrowUpRight/></Button>
-    <Button asChild variant="link" className="mt-3"><Link to="/auth">{t(ui.farmLogin)}</Link></Button>
   </EntryShell>;
 
   return (
@@ -85,11 +83,6 @@ function DemoPage() {
               })}
             </p>
           </div>
-          <Button asChild variant="soil" size="xl">
-            <Link to="/dashboard">
-              <LogIn /> {t(ui.farmLogin)}
-            </Link>
-          </Button>
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">

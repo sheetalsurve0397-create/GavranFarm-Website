@@ -4,48 +4,59 @@ import { text } from "@/lib/agri-content";
 import { useLang, useT } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
 import farmPhoto from "@/assets/hero-desi-poultry.jpg";
-import hensPhoto from "@/assets/product-desi-hens.jpg";
-import chicksPhoto from "@/assets/product-chicks-1day.jpg";
-import eggsPhoto from "@/assets/product-desi-eggs.jpg";
 
-const heroSlides = [
+type HeroSlide = {
+  id: string;
+  src: string;
+  containBackdrop?: boolean;
+  imgClass: string;
+  alt: ReturnType<typeof text>;
+};
+
+const heroSlides: readonly HeroSlide[] = [
+  {
+    id: "farm-sign-shed",
+    src: "/assets/aistudio/IMG-20261210-WA0016_7a833e4f.jpg",
+    imgClass: "object-cover object-center",
+    alt: text(
+      "GavRan Farm च्या लाकडी पाटीसमोर मोकळ्या शेतात चरणाऱ्या अस्सल देशी कोंबड्या आणि हवेशीर शेड",
+      "GavRan Farm के लकड़ी के बोर्ड के सामने खुले मैदान में देशी मुर्गियाँ और हवादार शेड",
+      "Free-range desi hens and ventilated shed beside the GavRan Farm wooden sign",
+    ),
+  },
+  {
+    id: "son-holding-chicks",
+    src: "/assets/aistudio/IMG-20261210-WA0000_94f3d0b5.jpg",
+    containBackdrop: true,
+    imgClass: "object-cover object-[50%_26%] md:object-contain md:object-[78%_center]",
+    alt: text(
+      "GavRan Farm च्या लाकडी पाटीजवळ हातात निरोगी गावरान पिल्ले घेतलेले छायाचित्र",
+      "GavRan Farm के लकड़ी के बोर्ड के पास हाथ में स्वस्थ देशी चूज़े लिए तस्वीर",
+      "Holding healthy desi chicks gently in front of the GavRan Farm wooden sign",
+    ),
+  },
+  {
+    id: "chicks-near-wooden-sign",
+    src: "/assets/aistudio/IMG-20261210-WA0013_395d08dc.jpg",
+    containBackdrop: true,
+    imgClass: "object-cover object-center md:object-contain md:object-[78%_center]",
+    alt: text(
+      "GavRan Farm च्या लाकडी पाटीजवळ दाणे खाणारी निरोगी गावरान पिल्ले",
+      "GavRan Farm के लकड़ी के बोर्ड के पास दाना चुगते स्वस्थ देशी चूज़े",
+      "Healthy desi chicks beside the GavRan Farm wooden sign",
+    ),
+  },
   {
     id: "hero-desi-poultry",
     src: farmPhoto,
+    imgClass: "object-cover object-[56%_30%] lg:object-[62%_35%]",
     alt: text(
-      "निरोगी गावरान मोर, कोंबड्या आणि पिल्ले",
+      "निरोगी गावरान कोंबडा, कोंबड्या आणि पिल्ले",
       "स्वस्थ देशी मुर्गा, मुर्गियाँ और चूज़े",
       "Healthy desi rooster, hens and chicks",
     ),
   },
-  {
-    id: "product-desi-hens",
-    src: hensPhoto,
-    alt: text(
-      "मुक्त संचारातील अस्सल देशी कोंबड्या",
-      "खुले मैदान में शुद्ध देशी मुर्गियाँ",
-      "Authentic free-range desi hens",
-    ),
-  },
-  {
-    id: "product-chicks-1day",
-    src: chicksPhoto,
-    alt: text(
-      "ब्रूडरमधील निरोगी गावरान पिल्ले",
-      "ब्रूडर में स्वस्थ देशी चूज़े",
-      "Healthy desi chicks in brooder",
-    ),
-  },
-  {
-    id: "product-desi-eggs",
-    src: eggsPhoto,
-    alt: text(
-      "ताजी आणि पौष्टिक शुद्ध गावरान अंडी",
-      "ताज़ा और पौष्टिक शुद्ध देशी अंडे",
-      "Fresh and nutritious pure desi eggs",
-    ),
-  },
-] as const;
+];
 
 const trustItems = [
   { icon: ShieldCheck, label: text("सुरक्षित डेटा व्यवस्थापन", "सुरक्षित डेटा प्रबंधन", "Secure data management") },
@@ -91,6 +102,14 @@ export function HeroShowcase() {
                   isActive ? "z-[1] opacity-100" : "z-0 opacity-0"
                 }`}
               >
+                {slide.containBackdrop && (
+                  <img
+                    src={slide.src}
+                    alt=""
+                    aria-hidden="true"
+                    className="hidden h-full w-full scale-110 object-cover opacity-50 blur-2xl md:block"
+                  />
+                )}
                 <img
                   key={isActive ? `${slide.id}-active` : slide.id}
                   src={slide.src}
@@ -98,7 +117,7 @@ export function HeroShowcase() {
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : undefined}
                   decoding="async"
-                  className={`h-full w-full object-cover object-[56%_30%] lg:object-[62%_35%] ${
+                  className={`relative z-[1] h-full w-full ${slide.imgClass} ${
                     isActive ? "hero-slide-zoom" : ""
                   }`}
                 />

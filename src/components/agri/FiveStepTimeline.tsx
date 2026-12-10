@@ -105,11 +105,11 @@ export function FiveStepTimeline() {
       className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"
     >
       <div className="agri-wrap" ref={containerRef}>
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className="mx-auto mb-6 max-w-2xl text-center sm:mb-7">
           <p className="agri-kicker">
             {t(text("टप्प्याटप्प्याने प्रगती", "चरण-दर-चरण प्रगति", "STEP-BY-STEP ROADMAP"))}
           </p>
-          <h2 className="agri-title mt-2 [text-wrap:balance]">
+          <h2 className="agri-title mt-1.5 [text-wrap:balance]">
             {t(
               text(
                 "शून्यापासून यशस्वी फार्मपर्यंत — 5 टप्पे",
@@ -118,7 +118,7 @@ export function FiveStepTimeline() {
               ),
             )}
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
             {t(
               text(
                 "योग्य ज्ञानापासून थेट नफ्यापर्यंतचा व्यावहारिक आणि पारदर्शक प्रवास.",

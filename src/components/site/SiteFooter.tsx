@@ -1,11 +1,12 @@
-import { ContactLinks } from "@/components/agri/ContactLinks";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, MapPin, MessageCircle } from "lucide-react";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
 import {
   EBOOK_SITE_URL,
+  FACEBOOK_URL,
   FARM_ADDRESS,
+  INSTAGRAM_URL,
   SUPPORT_EMAIL,
   WHATSAPP_DISPLAY,
   whatsappLink,
@@ -154,7 +155,30 @@ export function SiteFooter() {
                 </Link>
               </li>
             </ul>
-            <ContactLinks />
+            <div className="mt-5 flex flex-row flex-nowrap items-center gap-3">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram — GavRan Farm"
+                title="Instagram — GavRan Farm"
+                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#122B22] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F2] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#122B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <Instagram className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#122B22]" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook — GavRan Farm"
+                title="Facebook — GavRan Farm"
+                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#122B22] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F2] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#122B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <Facebook className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#122B22]" />
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
         </div>
 

@@ -1,10 +1,8 @@
 import { FARM_ADDRESS, FARM_OFFER } from "./site";
 import type { T } from "./i18n";
-import hens from "@/assets/product-desi-hens.jpg";
-import eggs from "@/assets/product-desi-eggs.jpg";
-import chicks1 from "@/assets/product-chicks-1day.jpg";
-import chicks15 from "@/assets/product-chicks-15day.jpg";
-import chicks30 from "@/assets/product-chicks-1month.jpg";
+import hens from "@/assets/images/upcoming_desi_hens_1796891789191.jpg";
+import eggs from "@/assets/images/upcoming_pure_eggs_1796891788119.jpg";
+import chicks15 from "@/assets/images/upcoming_chicks_15day_1796891790322.jpg";
 import heroPhoto from "@/assets/hero-farm-sunrise.jpg";
 
 export const nav: { to: "/" | "/about" | "/products" | "/demo" | "/contact"; label: T }[] = [
@@ -63,7 +61,7 @@ export const products: Product[] = [
   },
   {
     id: "chicks-1-day",
-    image: chicks1,
+    image: "/assets/aistudio/IMG-20261210-WA0008_8edf1bef.jpg",
     name: { mr: "1 दिवसाची पिल्ले", hi: "1 दिन के चूज़े", en: "1-Day-Old Chicks" },
     desc: {
       mr: "निरोगी व चांगली पिल्ले - नवीन सुरुवातीसाठी",
@@ -81,7 +79,7 @@ export const products: Product[] = [
   },
   {
     id: "chicks-1-month",
-    image: chicks30,
+    image: "/assets/aistudio/IMG-20261210-WA0013_395d08dc.jpg",
     name: { mr: "1 महिन्याची पिल्ले", hi: "1 महीने के चूज़े", en: "1-Month-Old Chicks" },
     desc: {
       mr: "शेतासाठी व मुक्त संचारासाठी तयार पिल्ले",
@@ -168,6 +166,26 @@ export const approach: { icon: "simple" | "clear" | "trust"; title: T; desc: T }
 
 export const gallery: { image: string; caption: T; hd?: boolean }[] = [
   {
+    image: "/assets/aistudio/IMG-20261210-WA0006_fca6aea9.jpg",
+    caption: { mr: "ब्रूडरमधील उबदार वातावरणातील गावरान पिल्ले", en: "Desi chicks in our warm, well-lit brooder" },
+    hd: true,
+  },
+  {
+    image: "/assets/aistudio/IMG-20261210-WA0007_7221f5fa.jpg",
+    caption: { mr: "काठीवर बसलेली चपळ सोनेरी व काळी पिल्ले", en: "Alert golden and black chicks perched on wood" },
+    hd: true,
+  },
+  {
+    image: "/assets/aistudio/IMG-20261210-WA0017_4b3726b4.jpg",
+    caption: { mr: "हॅचरीमधील नवजात गावरान पिल्ले व अंडी", en: "Newly hatched desi chicks in the hatcher" },
+    hd: true,
+  },
+  {
+    image: "/assets/aistudio/IMG-20261210-WA0009_6431b42e.jpg",
+    caption: { mr: "स्वच्छ बेडिंग, खाद्य व पाण्यासह पिल्लांची काळजी", en: "Clean litter, starter feed and water care" },
+    hd: true,
+  },
+  {
     image: "/assets/aistudio/IMG-20261207-WA0012_0efaf0da.jpg",
     caption: { mr: "घरगुती इनक्युबेटरमधील पिल्लांची जोडी (प्रत्यक्ष फोटो)", en: "Newly hatched desi chick pair from our incubator" },
     hd: true,
@@ -183,11 +201,6 @@ export const gallery: { image: string; caption: T; hd?: boolean }[] = [
     hd: true,
   },
   { image: heroPhoto, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
-  { image: hens, caption: { mr: "आमच्या देशी कोंबड्या", en: "Our desi hens" } },
-  { image: eggs, caption: { mr: "ताजी देशी अंडी", en: "Fresh desi eggs" } },
-  { image: chicks1, caption: { mr: "नवीन पिल्ले", en: "Newly hatched chicks" } },
-  { image: chicks15, caption: { mr: "वाढणारी पिल्ले", en: "Growing chicks" } },
-  { image: chicks30, caption: { mr: "शेतात फिरणारी पिल्ले", en: "Chicks out in the field" } },
 ];
 
 export const smartApp = {

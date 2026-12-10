@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LogIn, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -58,12 +58,6 @@ export function SiteHeader() {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageToggle />
-          <Button asChild variant="gold" size="default" className="shrink-0 whitespace-nowrap font-bold">
-            <Link to="/auth">
-              <LogIn className="size-4" />
-              {t(text("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login"))}
-            </Link>
-          </Button>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 xl:hidden">
@@ -84,14 +78,6 @@ export function SiteHeader() {
               <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile">
                 {navLinks}
               </nav>
-              <div className="mt-6 flex flex-col gap-3">
-                <Button asChild variant="gold" className="w-full justify-center font-bold">
-                  <Link to="/auth" onClick={() => setOpen(false)}>
-                    <LogIn className="size-4" />
-                    {t(text("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login"))}
-                  </Link>
-                </Button>
-              </div>
             </SheetContent>
           </Sheet>
         </div>

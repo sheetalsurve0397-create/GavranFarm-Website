@@ -4,10 +4,6 @@ import { Button } from "@/components/ui/button";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
-import hensPhoto from "@/assets/product-desi-hens.jpg";
-import shedPhoto from "@/assets/images/farm_ventilated_shed_1796816461037.jpg";
-import chicksPhoto from "@/assets/product-chicks-1day.jpg";
-import eggsPhoto from "@/assets/product-desi-eggs.jpg";
 
 type GalleryItem =
   | {
@@ -33,43 +29,6 @@ type GalleryItem =
 
 const galleryItems: readonly GalleryItem[] = [
   {
-    id: "hens",
-    kind: "image",
-    src: hensPhoto,
-    badgeKind: "farm",
-    badge: text("फार्म झलक", "फार्म झलक", "Farm Glimpse"),
-    title: text("शेतातील गावरान कोंबड्या", "खेत की देशी मुर्गियाँ", "Free-Range Desi Hens"),
-    subtitle: text("मुक्त संचारात नैसर्गिक वाढ", "खुले मैदान में प्राकृतिक पालन", "Natural outdoor free-range care"),
-  },
-  {
-    id: "shed",
-    kind: "image",
-    src: shedPhoto,
-    containBackdrop: true,
-    badgeKind: "farm",
-    badge: text("फार्म झलक", "फार्म झलक", "Farm Glimpse"),
-    title: text("हवेशीर शेड", "हवादार शेड", "Ventilated Farm Shed"),
-    subtitle: text("स्वच्छ, कोरडे व सूर्यप्रकाशयुक्त वातावरण", "साफ़, सूखा और हवादार शेड", "Clean, airy & sunlit housing"),
-  },
-  {
-    id: "chicks",
-    kind: "image",
-    src: chicksPhoto,
-    badgeKind: "farm",
-    badge: text("फार्म झलक", "फार्म झलक", "Farm Glimpse"),
-    title: text("ब्रूडरमधील पिल्ले", "ब्रूडर में चूज़े", "Chicks in Brooder"),
-    subtitle: text("उबदार व निरोगी सुरुवातीची काळजी", "गर्म और स्वस्थ शुरुआती देखभाल", "Warm & healthy early brooding"),
-  },
-  {
-    id: "eggs",
-    kind: "image",
-    src: eggsPhoto,
-    badgeKind: "farm",
-    badge: text("फार्म झलक", "फार्म झलक", "Farm Glimpse"),
-    title: text("ताजी अंडी", "ताज़ा अंडे", "Fresh Desi Eggs"),
-    subtitle: text("शुद्ध, पौष्टिक 6 · 12 · 30 अंडी पॅक", "शुद्ध, पौष्टिक 6 · 12 · 30 अंडे पैक", "Pure 6 · 12 · 30 egg packs"),
-  },
-  {
     id: "ebook",
     kind: "image",
     src: "/assets/aistudio/file_0000000086908211a64ccbcdb0f72060_68984535.png",
@@ -80,37 +39,76 @@ const galleryItems: readonly GalleryItem[] = [
     subtitle: text("15 धडे · 50 पाने — ₹99 (₹199 वर 50% OFF)", "15 अध्याय · 50 पेज — ₹99 (₹199 पर 50% OFF)", "15 chapters · 50 pages — ₹99 (50% OFF on ₹199)"),
   },
   {
-    id: "real-chicks-pair",
+    id: "farm-board-shed",
     kind: "image",
-    src: "/assets/aistudio/IMG-20261207-WA0012_0efaf0da.jpg",
+    src: "/assets/aistudio/IMG-20261210-WA0016_7a833e4f.jpg",
     hd: true,
-    objectPosClass: "object-[50%_62%]",
+    containBackdrop: true,
     badgeKind: "farm",
     badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
-    title: text("इनक्युबेटरमधील पिल्लांची जोडी", "इनक्यूबेटर में चूज़ों की जोड़ी", "Hatched Desi Chick Pair"),
-    subtitle: text("वाडीकोतावडे येथे उबवलेली सोनेरी व काळी पिल्ले", "वाडीकोतावडे में निकले सुनहरे और काले चूज़े", "Golden & black desi chicks hatched on-farm"),
+    title: text("GavRan Farm लाकडी बोर्ड व शेड", "GavRan Farm लकड़ी का बोर्ड व शेड", "GavRan Farm Sign & Shed"),
+    subtitle: text("हवेशीर शेड आणि मुक्तसंचार गावरान कोंबड्या", "हवादार शेड और मुक्त-संचार देशी मुर्गियाँ", "Ventilated shed with free-range desi flock"),
   },
   {
-    id: "real-chick-hand",
+    id: "board-growing-chicks",
     kind: "image",
-    src: "/assets/aistudio/IMG-20261207-WA0016_636248e0.jpg",
+    src: "/assets/aistudio/IMG-20261210-WA0013_395d08dc.jpg",
     hd: true,
-    objectPosClass: "object-[50%_62%]",
+    objectPosClass: "object-[58%_center]",
     badgeKind: "farm",
     badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
-    title: text("ताजे उबवलेले गावरान पिल्लू", "ताज़ा निकला देशी चूज़ा", "Freshly Hatched Desi Chick"),
-    subtitle: text("निरोगी, चपळ आणि अस्सल गावरान पिल्लू", "स्वस्थ, सक्रिय और शुद्ध देशी चूज़ा", "Healthy, active authentic native chick"),
+    title: text("GavRan Farm बोर्डजवळ वाढणारी पिल्ले", "GavRan Farm बोर्ड के पास बढ़ते चूज़े", "Growing Chicks by GavRan Sign"),
+    subtitle: text("लाकडी बोर्डजवळ दाणे खाणारी चपळ गावरान पिल्ले", "लकड़ी के बोर्ड के पास दाना खाते सक्रिय चूज़े", "Active native chicks feeding by the wooden sign"),
   },
   {
-    id: "real-chick-closeup",
+    id: "hand-chicks-pair",
     kind: "image",
-    src: "/assets/aistudio/IMG-20261207-WA0015_e4ab1950.jpg",
+    src: "/assets/aistudio/IMG-20261210-WA0008_8edf1bef.jpg",
     hd: true,
-    objectPosClass: "object-[50%_60%]",
     badgeKind: "farm",
     badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
-    title: text("1 दिवसाचे गावरान पिल्लू", "1 दिन का देशी चूज़ा", "Day-Old Desi Chick"),
-    subtitle: text("घरगुती इनक्युबेटर बॅच 01 — प्रत्यक्ष नोंद", "घरेलू इनक्यूबेटर बैच 01 — प्रत्यक्ष रिकॉर्ड", "Homemade incubator Batch 01 — real log"),
+    title: text("हातावरील १ दिवसाची गावरान पिल्ले", "हाथ में 1 दिन के देशी चूज़े", "Day-Old Chicks in Hand"),
+    subtitle: text("ताज्या उबवणीतून निघालेली निरोगी पिल्लांची जोडी", "ताज़ी हैचिंग से निकले स्वस्थ चूज़ों की जोड़ी", "Healthy newly hatched golden & black chicks"),
+  },
+  {
+    id: "chicks",
+    kind: "image",
+    src: "/assets/aistudio/IMG-20261210-WA0006_fca6aea9.jpg",
+    hd: true,
+    badgeKind: "farm",
+    badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
+    title: text("गोल ब्रूडरमधील पिल्ले", "गोल ब्रूडर में चूज़े", "Chicks in Round Brooder"),
+    subtitle: text("बल्बच्या उबदार प्रकाशात वाढणारी सुरुवातीची पिल्ले", "बल्ब की गर्माहट में पलते शुरुआती चूज़े", "Warm & healthy early brooder care under heat bulbs"),
+  },
+  {
+    id: "perch-chicks",
+    kind: "image",
+    src: "/assets/aistudio/IMG-20261210-WA0007_7221f5fa.jpg",
+    hd: true,
+    badgeKind: "farm",
+    badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
+    title: text("काठीवर बसलेली पिल्ले", "लकड़ी पर बैठे चूज़े", "Chicks Perched on Wood"),
+    subtitle: text("चपळ आणि निरोगी गावरान पिल्लांची जोडी", "सक्रिय और स्वस्थ देशी चूज़ों की जोड़ी", "Active & healthy golden and black chicks"),
+  },
+  {
+    id: "hatcher-chicks",
+    kind: "image",
+    src: "/assets/aistudio/IMG-20261210-WA0017_4b3726b4.jpg",
+    hd: true,
+    badgeKind: "farm",
+    badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
+    title: text("हॅचरीमधील नवजात पिल्ले व अंडी", "हैचरी में नवजात चूज़े व अंडे", "Newly Hatched Chicks & Eggs"),
+    subtitle: text("घरगुती उबवणीतून जन्मलेली पिल्ले व शुद्ध गावरान अंडी", "घरेलू हैचिंग से निकले चूज़े व शुद्ध देशी अंडे", "Fresh hatch beside pure desi eggs"),
+  },
+  {
+    id: "straw-chicks",
+    kind: "image",
+    src: "/assets/aistudio/IMG-20261210-WA0009_6431b42e.jpg",
+    hd: true,
+    badgeKind: "farm",
+    badge: text("प्रत्यक्ष फार्म झलक", "वास्तविक फार्म झलक", "Real Farm Photo"),
+    title: text("पिल्लांचे खाद्य व पाणी", "चूज़ों का दाना व पानी", "Chick Starter & Care"),
+    subtitle: text("स्वच्छ भुसा बेडिंग आणि संतुलित दाणा", "साफ़ बिछावन और संतुलित दाना", "Clean litter, starter feed & waterer"),
   },
   {
     id: "dashboard",
@@ -150,8 +148,8 @@ function GalleryCard({ item }: { item: GalleryItem }) {
               className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-xl"
             />
           )}
-          <div className={`relative z-[1] h-full w-full ${item.id === "hens" || item.id === "chicks" || item.hd ? "living-kenburns" : ""}`}>
-            <div className={`h-full w-full ${item.id === "hens" || item.id === "chicks" || item.hd ? "living-organic-motion" : ""}`}>
+          <div className={`relative z-[1] h-full w-full ${item.hd ? "living-kenburns" : ""}`}>
+            <div className={`h-full w-full ${item.hd ? "living-organic-motion" : ""}`}>
               <img
                 src={item.src}
                 alt={t(item.title)}
@@ -166,9 +164,6 @@ function GalleryCard({ item }: { item: GalleryItem }) {
           )}
           {item.id === "chicks" && (
             <div className="living-brooder-glow absolute inset-0 z-[2]" aria-hidden="true" />
-          )}
-          {item.id === "hens" && (
-            <div className="living-sunlight-wash absolute inset-0 z-[2]" aria-hidden="true" />
           )}
         </div>
       ) : (
@@ -222,12 +217,12 @@ export function FarmShowcaseMarquee() {
       className="agri-section scroll-mt-24 overflow-hidden border-b border-border bg-background"
     >
       <RevealOnScroll className="agri-wrap">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-6">
           <div className="max-w-2xl">
             <p className="agri-kicker">
               {t(text("प्रत्यक्ष फार्म व डिजिटल साधने", "वास्तविक फार्म व डिजिटल उपकरण", "FARM & DIGITAL PREVIEW"))}
             </p>
-            <h2 className="agri-title mt-2 [text-wrap:balance]">
+            <h2 className="agri-title mt-1.5 [text-wrap:balance]">
               {t(text("फार्म व ई-बुक झलक", "फार्म व ई-बुक झलक", "Farm & E-book Showcase"))}
             </h2>
             <p className="mt-2 text-base text-muted-foreground">

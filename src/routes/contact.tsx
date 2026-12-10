@@ -1,6 +1,6 @@
 import { ContactLinks } from "@/components/agri/ContactLinks";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { LogIn, MapPin, Phone } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageBanner } from "@/components/site/PageBanner";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
@@ -79,17 +79,6 @@ function ContactPage() {
                 </a>
               </Button>
               <ContactLinks />
-            </div>
-            <div className="rounded-3xl border border-[#C8963E] bg-[#1B4332] p-6 text-[#FAF7F2] shadow-soft">
-              <h3 className="text-xl font-bold text-[#E8C57B]">{t({ mr: "शेतकरी आहात?", en: "Are you a farmer?" })}</h3>
-              <p className="mt-1 text-[#E8E4D9]">
-                {t({ mr: "GavRan Farm स्मार्ट अ‍ॅपमध्ये लॉगिन करा.", en: "Log in to the GavRan Farm smart app." })}
-              </p>
-              <Button asChild variant="gold" size="xl" className="mt-4 bg-[#C8963E] text-[#122B22] hover:bg-[#D9A74A]">
-                <Link to="/dashboard">
-                  <LogIn /> {t(ui.farmLogin)}
-                </Link>
-              </Button>
             </div>
           </div>
 

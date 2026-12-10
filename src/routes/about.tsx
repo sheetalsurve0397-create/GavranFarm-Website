@@ -42,8 +42,8 @@ function AboutPage() {
     </section>
     <section className="bg-secondary/60 py-16"><div className="mx-auto max-w-7xl px-4 lg:px-6">
       <SectionHeading title="GavRan Farm Team" />
-      <div className="grid items-center gap-8 md:grid-cols-[280px_1fr]">
-        <img src="/gavranfarm-logo.jpg" alt="GavRan Farm Team" width="240" height="240" className="mx-auto size-52 rounded-full" loading="lazy" />
+      <div className="grid items-center gap-8 md:grid-cols-[240px_1fr]">
+        <img src="/assets/aistudio/IMG-20261210-WA0000_94f3d0b5.jpg" alt="GavRan Farm Team" width="240" height="260" className="mx-auto h-60 w-52 rounded-2xl border-2 border-gold/45 object-cover object-[50%_25%] shadow-soft" loading="lazy" />
         <div><p className="font-bold text-primary">GavRan Farm Team</p><p className="mt-3 text-lg">{t({ mr: "गावरान कुक्कुटपालन आणि शेतकऱ्यांसाठी सोप्या तंत्रज्ञानाच्या ध्यासातून उभा राहिलेला उपक्रम.", en: "An initiative driven by a passion for desi poultry and simple technology for farmers." })}</p><blockquote className="mt-6 border-l-4 border-gold pl-5 font-accent text-xl leading-relaxed text-primary">“{t(about.founderQuote)}”</blockquote></div>
       </div>
     </div></section>

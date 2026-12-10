@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { BarChart3, Calculator, Layers, LogIn, Sparkles, Syringe, TrendingUp } from "lucide-react";
+import { BarChart3, Calculator, Layers, Syringe, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { smartApp, ui } from "@/lib/content";
+import { smartApp } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const icons = { batch: Layers, ledger: Calculator, vaccine: Syringe, report: TrendingUp };
 
-/** "Digital revolution for farmers" smart app section with the plans-launching-soon card. */
+/** "Digital revolution for farmers" smart app section with WhatsApp and Demo actions. */
 export function AppPromo() {
   const t = useT();
   return (
@@ -39,36 +39,21 @@ export function AppPromo() {
           </ul>
         </div>
 
-        <div className="rounded-lg bg-card p-7 text-card-foreground shadow-lift">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
-            <Sparkles className="size-3.5 text-primary" /> {t(smartApp.plansBadge)}
-          </span>
-          <h3 className="mt-4 text-2xl text-primary">{t(smartApp.plansTitle)}</h3>
-
-          <p className="mt-3 text-muted-foreground">{t(smartApp.plansBody)}</p>
-          <div className="mt-6 flex flex-col gap-3">
-            <Button asChild variant="whatsapp" size="xl">
-              <a
-                href={whatsappLink("नमस्कार GavRan Farm, मला स्मार्ट अ‍ॅपबद्दल अधिक माहिती हवी आहे.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="size-5" /> {t(smartApp.whatsapp)}
-              </a>
-            </Button>
-            <p className="-mt-1 text-center text-sm text-muted-foreground">{WHATSAPP_DISPLAY}</p>
-            <Button asChild variant="farm" size="xl">
-              <Link to="/demo">
-                <BarChart3 /> {t(smartApp.demo)}
-              </Link>
-            </Button>
-            <Link
-              to="/dashboard"
-              className="mt-1 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:justify-center">
+          <Button asChild variant="whatsapp" size="xl" className="w-full">
+            <a
+              href={whatsappLink("नमस्कार GavRan Farm, मला स्मार्ट अ‍ॅपबद्दल अधिक माहिती हवी आहे.")}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <LogIn className="size-4" /> {t(ui.farmLogin)}
+              <WhatsAppIcon className="size-5" /> {t(smartApp.whatsapp)}
+            </a>
+          </Button>
+          <Button asChild variant="gold" size="xl" className="w-full rounded-xl">
+            <Link to="/demo">
+              <BarChart3 /> {t(smartApp.demo)}
             </Link>
-          </div>
+          </Button>
         </div>
       </div>
       </div>
