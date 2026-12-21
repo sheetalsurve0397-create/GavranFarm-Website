@@ -23,6 +23,8 @@ describe("review rules", () => {
   });
 
   it("the badge counts only pending reviews", () => {
-    expect(countPending([{ status: "pending" }, { status: "approved" }, { status: "pending" }])).toBe(2);
+    expect(
+      countPending([{ status: "pending" }, { status: "approved" }, { status: "pending" }]),
+    ).toBe(2);
   });
 });

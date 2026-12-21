@@ -4,7 +4,11 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 function header(name: string): string | null {
   const v = getRequestHeader(name);
   if (!v) return null;
-  try { return decodeURIComponent(v); } catch { return v; }
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
 }
 
 /** Approximate visitor location from the hosting provider's IP headers (Vercel or Cloudflare). */

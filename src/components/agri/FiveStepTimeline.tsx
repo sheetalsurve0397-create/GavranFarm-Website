@@ -3,13 +3,7 @@ import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const STEP_DELAYS = [
-  "delay-0",
-  "delay-100",
-  "delay-200",
-  "delay-300",
-  "delay-[400ms]",
-] as const;
+const STEP_DELAYS = ["delay-0", "delay-100", "delay-200", "delay-300", "delay-[400ms]"] as const;
 
 const steps = [
   {
@@ -102,7 +96,7 @@ export function FiveStepTimeline() {
   return (
     <section
       id="timeline"
-      className="agri-section scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2]"
+      className="agri-section scroll-mt-24 border-b border-[#E6DFD3] bg-[#FAF7F0]"
     >
       <div className="agri-wrap" ref={containerRef}>
         <div className="mx-auto mb-6 max-w-2xl text-center sm:mb-7">
@@ -133,11 +127,11 @@ export function FiveStepTimeline() {
           {/* Connecting progress line on desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-[#E5DEC9] lg:block"
+            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-[#E6DFD3] lg:block"
           >
             <div
               className={cn(
-                "h-full origin-left bg-[#C8963E] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "h-full origin-left bg-[#D99B26] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 illuminated ? "scale-x-100" : "scale-x-0",
               )}
             />
@@ -150,11 +144,12 @@ export function FiveStepTimeline() {
                 <li
                   key={step.no}
                   className={cn(
-                    "card-lift-glow relative flex flex-col rounded-2xl border bg-[#1B4332] p-4 shadow-lift transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
+                    "card-lift-glow relative flex flex-col rounded-2xl border bg-[#0D2B1D] p-4 shadow-lift transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
                     illuminated
-                      ? `translate-y-0 border-[#C8963E] opacity-100 ${STEP_DELAYS[index] ?? "delay-0"}`
-                      : "translate-y-4 border-[#C8963E]/60 opacity-90 delay-0",
-                    isFifth && "col-span-2 text-center sm:items-center lg:col-span-1 lg:items-stretch lg:text-left",
+                      ? `translate-y-0 border-[#D99B26] opacity-100 ${STEP_DELAYS[index] ?? "delay-0"}`
+                      : "translate-y-4 border-[#D99B26]/60 opacity-90 delay-0",
+                    isFifth &&
+                      "col-span-2 text-center sm:items-center lg:col-span-1 lg:items-stretch lg:text-left",
                   )}
                 >
                   <div
@@ -163,10 +158,10 @@ export function FiveStepTimeline() {
                       isFifth && "w-full justify-center gap-3 lg:justify-between",
                     )}
                   >
-                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#DDB35E] bg-[#C8963E] font-display text-sm font-extrabold text-[#1B4332] shadow-sm tabular-nums sm:size-11">
+                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#F4C95D] bg-[#D99B26] font-display text-sm font-extrabold text-[#0D2B1D] shadow-sm tabular-nums sm:size-11">
                       {step.no}
                     </span>
-                    <span className="text-xs font-bold text-[#DDB35E] tabular-nums">
+                    <span className="text-xs font-bold text-[#F4C95D] tabular-nums">
                       {t(text("टप्पा", "चरण", "Step"))} {step.no}
                     </span>
                   </div>

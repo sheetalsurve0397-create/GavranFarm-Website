@@ -1,10 +1,12 @@
-import { FARM_ADDRESS } from "@/lib/site";
+import { FARM_ADDRESS, whatsappLink, whatsappSupportMessage } from "@/lib/site";
+import { localBusinessJsonLd } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,25 +18,62 @@ import appCss from "../styles.css?url";
 import { LanguageProvider } from "../lib/i18n";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { FloatingWhatsApp } from "../components/site/FloatingWhatsApp";
+import { WhatsAppIcon } from "../components/site/WhatsAppIcon";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="flex min-h-[75vh] items-center justify-center bg-[#FAF7F0] px-4 py-16">
+      <div className="w-full max-w-lg rounded-3xl border border-[#E6DFD3] bg-white p-8 text-center shadow-lift sm:p-10">
+        <img
+          src="/gavranfarm-logo.jpg"
+          width="68"
+          height="68"
+          alt="GavRan Farm logo"
+          className="mx-auto size-16 rounded-full border-2 border-[#D99B26]"
+        />
+        <p className="mt-4 text-6xl font-extrabold tracking-tight text-[#0D2B1D] tabular-nums">
+          404
         </p>
-        <div className="mt-6">
+        <h1 className="mt-2 font-display text-2xl font-bold text-[#0D2B1D] sm:text-3xl">
+          हे पान सापडले नाही
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#11291E]/75 sm:text-base">
+          तुम्ही शोधत असलेले पान हटवले गेले असेल किंवा लिंक चुकली असेल. खालील बटनांवरून हव्या त्या पानावर जा.
+        </p>
+        <p className="mt-1 text-xs text-[#11291E]/55">
+          Page not found. Use the links below to continue.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0D2B1D] px-5 text-sm font-bold text-[#FAF7F0] transition-colors hover:bg-[#16422D]"
           >
-            Go home
+            मुख्य पानावर जा
+          </Link>
+          <Link
+            to="/plans"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-[#F4C95D] px-5 text-sm font-bold text-[#0D2B1D] transition-all hover:brightness-105"
+          >
+            PRO प्लॅन्स
+          </Link>
+          <Link
+            to="/ebook"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-[#D99B26]/70 bg-[#FAF7F0] px-5 text-sm font-bold text-[#0D2B1D] transition-colors hover:bg-[#F3EDE2]"
+          >
+            ई-बुक (₹99)
           </Link>
         </div>
+        <a
+          href={whatsappLink(whatsappSupportMessage("mr"))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#16422D] underline decoration-[#D99B26] underline-offset-4 hover:text-[#0D2B1D]"
+        >
+          <WhatsAppIcon className="size-4 text-[#1B8A4B]" />
+          <span>काही अडचण असल्यास WhatsApp वर संदेश पाठवा</span>
+        </a>
       </div>
     </div>
   );
@@ -92,6 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: `GavRan Farm: शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन, ${FARM_ADDRESS.mr}.`,
       },
       { name: "author", content: "GavRan Farm" },
+      { name: "theme-color", content: "#0D2B1D" },
       { property: "og:title", content: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         property: "og:description",
@@ -115,6 +155,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Laila:wght@500;600;700&family=Poppins:wght@700;800&display=swap",
       },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -139,17 +180,25 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname]);
+
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
-        const privateQuery = (query: { queryKey: readonly unknown[] }) => ["farm-records", "is-admin", "admin-reviews"].includes(String(query.queryKey[0]));
+        const privateQuery = (query: { queryKey: readonly unknown[] }) =>
+          ["farm-records", "is-admin", "admin-reviews"].includes(String(query.queryKey[0]));
         void queryClient.cancelQueries({ predicate: privateQuery });
         queryClient.removeQueries({ predicate: privateQuery });
       }
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
-      if (event === "SIGNED_IN" && router.state.location.pathname === "/auth") void router.navigate({ to: "/dashboard", replace: true });
+      if (event === "SIGNED_IN" && router.state.location.pathname === "/auth")
+        void router.navigate({ to: "/dashboard", replace: true });
     });
     return () => data.subscription.unsubscribe();
   }, [queryClient, router]);
@@ -158,12 +207,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LanguageProvider>
-        <div className="flex min-h-screen flex-col bg-[#FAF7F2]">
+        <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
           <SiteHeader />
           <main className="flex-1">
             <Outlet />
           </main>
           <SiteFooter />
+          <FloatingWhatsApp />
         </div>
       </LanguageProvider>
     </QueryClientProvider>

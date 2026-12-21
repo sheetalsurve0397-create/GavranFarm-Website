@@ -1,4 +1,4 @@
-import { FARM_ADDRESS, WHATSAPP_DISPLAY, SUPPORT_EMAIL } from "./site";
+import { FARM_ADDRESS, FARM_OFFER, WHATSAPP_DISPLAY, SUPPORT_EMAIL } from "./site";
 import type { T } from "./i18n";
 export type LegalSection = { title: T; body: T; link?: { label: string; url: string } };
 export const privacySections: LegalSection[] = [
@@ -71,8 +71,9 @@ export const termsSections: LegalSection[] = [
   {
     title: { mr: "स्मार्ट ॲप आणि प्लॅन", hi: "स्मार्ट ऐप और प्लान", en: "Smart app and plans" },
     body: {
-      mr: "डेमोतील आकडे नमुना आहेत; ते प्रत्यक्ष फार्मचे आकडे नाहीत. ॲपची माहिती पशुवैद्यकीय किंवा आर्थिक सल्ल्याचा पर्याय नाही.",
-      en: "Demo figures are samples, not actual farm records. App information is not a substitute for veterinary or financial advice.",
+      mr: `डेमोतील आकडे नमुना आहेत; ते प्रत्यक्ष फार्मचे आकडे नाहीत. ॲपची माहिती पशुवैद्यकीय किंवा आर्थिक सल्ल्याचा पर्याय नाही. मोफत बेसिक प्लॅन कायमस्वरूपी उपलब्ध आहे; मासिक PRO (₹${FARM_OFFER.monthly}) व वार्षिक PRO (₹${FARM_OFFER.yearly}, ₹${FARM_OFFER.ebook} चे ई-बुक मोफत) यांचे पेमेंट Razorpay द्वारे होते आणि पेमेंट पूर्ण होताच अनलॉक लिंक उघडते. रद्दीकरण व परताव्याबाबत आमचे Refund & Cancellation धोरण लागू होते.`,
+      hi: `डेमो के आंकड़े नमूना हैं; ये वास्तविक फार्म रिकॉर्ड नहीं हैं। ऐप की जानकारी पशुचिकित्सकीय या वित्तीय सलाह का विकल्प नहीं है। मुफ़्त बेसिक प्लान हमेशा उपलब्ध है; मासिक PRO (₹${FARM_OFFER.monthly}) व वार्षिक PRO (₹${FARM_OFFER.yearly}, ₹${FARM_OFFER.ebook} की ई-बुक मुफ़्त) का भुगतान Razorpay द्वारा होता है और भुगतान होते ही अनलॉक लिंक खुलता है। रद्दीकरण व रिफंड के लिए हमारी Refund & Cancellation नीति लागू होती है।`,
+      en: `Demo figures are samples, not actual farm records. App information is not a substitute for veterinary or financial advice. The free basic plan remains available; Monthly PRO (₹${FARM_OFFER.monthly}) and Annual PRO (₹${FARM_OFFER.yearly}, includes the ₹${FARM_OFFER.ebook} e-book free) are billed via Razorpay and open their unlock link immediately upon payment. Refunds and cancellations follow our Refund & Cancellation Policy.`,
     },
   },
   {
@@ -94,6 +95,69 @@ export const termsSections: LegalSection[] = [
     body: {
       mr: `प्रश्न किंवा तक्रारींसाठी WhatsApp ${WHATSAPP_DISPLAY} वर संपर्क करा. पत्ता: ${FARM_ADDRESS.mr}. सेवा बदलल्यास अटी अद्ययावत करू; व्यवहारापूर्वी लागू अटी तपासा. सर्व व्यवहार व संभाव्य वाद वाडीकोतावडे, ता. पाटण, जि. सातारा (महाराष्ट्र) न्यायक्षेत्राच्या अधीन राहतील.`,
       en: `For questions or complaints, contact WhatsApp ${WHATSAPP_DISPLAY} or ${SUPPORT_EMAIL}. Address: ${FARM_ADDRESS.en}. Terms may be updated as services change; check the applicable terms before a transaction. All transactions and any disputes shall be subject to the jurisdiction of Wadikotawade, Tal. Patan, Dist. Satara (Maharashtra).`,
+    },
+  },
+];
+
+export const refundSections: LegalSection[] = [
+  {
+    title: {
+      mr: "डिजिटल उत्पादने व डिलिव्हरी",
+      hi: "डिजिटल उत्पाद व डिलीवरी",
+      en: "Digital products & delivery",
+    },
+    body: {
+      mr: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) आणि GavRan Farm स्मार्ट ट्रॅकर PRO प्लॅन्स (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) ही डिजिटल उत्पादने आहेत. Razorpay वर पेमेंट पूर्ण होताच तुमची अनलॉक लिंक लगेच उघडते. कोणतीही भौतिक वस्तू कुरिअरने पाठवली जात नाही.`,
+      hi: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) और GavRan Farm स्मार्ट ट्रैकर PRO प्लान (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) डिजिटल उत्पाद हैं। Razorpay पर भुगतान पूरा होते ही आपका अनलॉक लिंक तुरंत खुल जाता है। कोई भौतिक उत्पाद कुरियर से नहीं भेजा जाता।`,
+      en: `The Marathi E-Book (PDF, ₹${FARM_OFFER.ebook}) and GavRan Farm Smart Tracker PRO plans (Monthly ₹${FARM_OFFER.monthly} / Annual ₹${FARM_OFFER.yearly}) are digital products. Your unlock link opens immediately after payment succeeds on Razorpay. No physical item is shipped.`,
+    },
+  },
+  {
+    title: {
+      mr: "मराठी ई-बुक (₹99 PDF) परतावा धोरण",
+      hi: "मराठी ई-बुक (₹99 PDF) रिफंड नीति",
+      en: "Marathi E-Book (₹99 PDF) refund policy",
+    },
+    body: {
+      mr: `ई-बुक हे डाउनलोड करण्यायोग्य डिजिटल PDF उत्पादन असल्याने, पेमेंट पूर्ण होऊन ई-बुकची लिंक/फाईल मिळाल्यानंतर पैसे परत (Refund) दिले जात नाहीत. खरेदीपूर्वी ई-बुकचा 1 मोफत नमुना भाग अवश्य तपासा.`,
+      hi: `चूंकि ई-बुक डाउनलोड करने योग्य डिजिटल PDF उत्पाद है, इसलिए भुगतान पूरा होकर फ़ाइल/लिंक मिलने के बाद रिफंड नहीं दिया जाता। खरीदने से पहले 1 मुफ़्त नमूना पृष्ठ ज़रूर देखें।`,
+      en: `Because the e-book is a downloadable digital PDF, refunds are not issued once payment is complete and the file/link has been delivered. Please review the free preview page before purchasing.`,
+    },
+  },
+  {
+    title: {
+      mr: "PRO प्लॅन्स (₹99 / ₹799) रद्दीकरण व परतावा",
+      hi: "PRO प्लान (₹99 / ₹799) रद्दीकरण व रिफंड",
+      en: "PRO Plans (₹99 / ₹799) cancellation & refunds",
+    },
+    body: {
+      mr: `मासिक (₹${FARM_OFFER.monthly}) व वार्षिक (₹${FARM_OFFER.yearly}) PRO प्लॅन्ससाठी अ‍ॅक्सेस त्वरित सुरू होत असल्याने चालू कालावधीसाठी साधारणपणे पैसे परत केले जात नाहीत. तुम्ही पुढील नूतनीकरणापूर्वी कधीही प्लॅन नूतनीकरण थांबवू/रद्द करू शकता (संपूर्ण पेड कालावधीपर्यंत तुमचा अ‍ॅक्सेस सुरू राहतो). वार्षिक प्लॅनसोबत मिळणारे ई-बुक डिजिटल बोनस असल्याने ते मिळाल्यानंतर परतावा लागू होत नाही.`,
+      hi: `मासिक (₹${FARM_OFFER.monthly}) और वार्षिक (₹${FARM_OFFER.yearly}) PRO प्लान का एक्सेस तुरंत शुरू हो जाता है, इसलिए चालू अवधि के लिए सामान्यतः रिफंड नहीं होता। आप अगले नवीनीकरण से पहले कभी भी रिन्यूअल रद्द कर सकते हैं (भुगतान की गई अवधि तक एक्सेस चालू रहेगा)। वार्षिक प्लान के साथ मिलने वाली ई-बुक डिजिटल बोनस है।`,
+      en: `Since access for Monthly (₹${FARM_OFFER.monthly}) and Annual (₹${FARM_OFFER.yearly}) PRO plans activates immediately, fees for an active billing period are generally non-refundable. You may cancel future renewal before the next billing cycle (access continues until the end of the paid period). The complimentary e-book included with the annual plan is non-refundable once delivered.`,
+    },
+  },
+  {
+    title: {
+      mr: "दुहेरी पेमेंट किंवा तांत्रिक अडचण",
+      hi: "दोहरा भुगतान या तकनीकी समस्या",
+      en: "Duplicate payments or technical issues",
+    },
+    body: {
+      mr: `तांत्रिक बिघाडामुळे एकाच ऑर्डरचे पैसे दोनदा कट झाले किंवा पेमेंट पूर्ण होऊनही अनलॉक लिंक उघडली नाही, तर 7 दिवसांच्या आत पेमेंट तपशिलासह WhatsApp ${WHATSAPP_DISPLAY} किंवा ${SUPPORT_EMAIL} वर संदेश पाठवा. पडताळणीनंतर त्वरित अ‍ॅक्सेस दिला जाईल किंवा दुहेरी पेमेंट मूळ पद्धतीने (5–7 कामकाजाचे दिवस) परत केले जाईल.`,
+      hi: `यदि तकनीकी समस्या के कारण एक ही ऑर्डर का भुगतान दो बार कट गया हो या भुगतान के बाद भी अनलॉक लिंक न खुला हो, तो 7 दिनों के भीतर भुगतान विवरण सहित WhatsApp ${WHATSAPP_DISPLAY} या ${SUPPORT_EMAIL} पर संदेश भेजें। सत्यापन के बाद तुरंत एक्सेस दिया जाएगा या अतिरिक्त राशि 5–7 कार्यदिवसों में मूल भुगतान माध्यम से वापस की जाएगी।`,
+      en: `If a duplicate charge occurs or your unlock link does not open after a completed payment, please message WhatsApp ${WHATSAPP_DISPLAY} or email ${SUPPORT_EMAIL} within 7 days with your payment details. After verification, we will restore access promptly or refund any verified duplicate charge to the original payment method within 5–7 business days.`,
+    },
+  },
+  {
+    title: {
+      mr: "आगामी फार्म उत्पादने व चौकशी",
+      hi: "आगामी फार्म उत्पाद और पूछताछ",
+      en: "Upcoming farm products & enquiries",
+    },
+    body: {
+      mr: `देशी कोंबड्या, अंडी आणि पिल्ले ही आगामी उत्पादने आहेत; WhatsApp वरील चौकशी ही निश्चित ऑर्डर मानली जात नाही. पत्ता: ${FARM_ADDRESS.mr}.`,
+      hi: `देशी मुर्गियाँ, अंडे और चूज़े आगामी उत्पाद हैं; WhatsApp पूछताछ को पक्का ऑर्डर नहीं माना जाता। पता: ${FARM_ADDRESS.hi}.`,
+      en: `Desi chickens, eggs and chicks are upcoming farm products; a WhatsApp enquiry is not a confirmed order. Address: ${FARM_ADDRESS.en}.`,
     },
   },
 ];

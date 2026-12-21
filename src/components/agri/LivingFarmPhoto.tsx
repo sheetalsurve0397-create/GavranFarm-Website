@@ -71,7 +71,7 @@ function createParticles(variant: LivingPhotoVariant) {
   }));
 
   const grains: GrainSparkle[] = Array.from({ length: grainCount }, (_, i) => ({
-    x: (0.08 + ((i * 0.173) % 0.86)),
+    x: 0.08 + ((i * 0.173) % 0.86),
     y: 0.74 + ((i * 0.097) % 0.22),
     r: 1.2 + (i % 3) * 0.55,
     phase: i * 1.9,
@@ -138,10 +138,7 @@ export function LivingFarmPhoto({
 
     resize();
 
-    const ro =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => resize())
-        : null;
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => resize()) : null;
     ro?.observe(container);
 
     const drawFrame = (now: number) => {
@@ -157,10 +154,7 @@ export function LivingFarmPhoto({
       ctx.globalCompositeOperation = "screen";
 
       if (variant === "brooder") {
-        const flicker =
-          0.76 +
-          0.14 * Math.sin(t * 3.4) +
-          0.1 * Math.sin(t * 7.9 + 1.2);
+        const flicker = 0.76 + 0.14 * Math.sin(t * 3.4) + 0.1 * Math.sin(t * 7.9 + 1.2);
         const lampX = width * 0.52 + Math.sin(t * 0.6) * width * 0.02;
         const lampY = height * 0.08;
         const radius = Math.max(width, height) * 0.78;
@@ -302,7 +296,11 @@ export function LivingFarmPhoto({
   }, [variant]);
 
   const usePeckMotion = variant !== "eggs" && !videoSrc;
-  const kenBurnsClass = videoSrc ? "" : variant === "hero" ? "living-kenburns-hero" : "living-kenburns";
+  const kenBurnsClass = videoSrc
+    ? ""
+    : variant === "hero"
+      ? "living-kenburns-hero"
+      : "living-kenburns";
 
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>

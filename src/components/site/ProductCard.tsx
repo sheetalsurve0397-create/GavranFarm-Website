@@ -2,7 +2,12 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LivingFarmPhoto, type LivingPhotoVariant } from "@/components/agri/LivingFarmPhoto";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import type { Product } from "@/lib/content";
 import { ui } from "@/lib/content";
 import { useLang, useT } from "@/lib/i18n";
@@ -22,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
   const msg = productInquiryMessage(product.name, lang);
   return (
     <article className="card-lift-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-t-2xl bg-[#122B22]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-2xl bg-[#0D2B1D]">
         <LivingFarmPhoto
           src={product.image}
           alt={product.name.en}
@@ -37,7 +42,12 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="text-xl text-soil">{t(product.name)}</h3>
         <p className="flex-1 text-muted-foreground">{t(product.desc)}</p>
-        <Button asChild variant="whatsapp" size="lg" className="mt-3 h-auto min-h-10 w-full whitespace-normal px-3 py-2">
+        <Button
+          asChild
+          variant="whatsapp"
+          size="lg"
+          className="mt-3 h-auto min-h-10 w-full whitespace-normal px-3 py-2"
+        >
           <a href={whatsappLink(msg)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-4" /> {t(ui.moreInfo)}
           </a>
@@ -106,7 +116,11 @@ export function UpcomingProductsCarousel({ products }: { products: Product[] }) 
         </CarouselContent>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label={t({ mr: "उत्पादन निवडा", en: "Select product slide" })}>
+          <div
+            className="flex items-center gap-1.5"
+            role="tablist"
+            aria-label={t({ mr: "उत्पादन निवडा", en: "Select product slide" })}
+          >
             {products.map((product, index) => {
               const active = index === selectedIndex;
               return (

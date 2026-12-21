@@ -13,7 +13,8 @@ describe("visitor counter", () => {
 import { browserName, deviceType, referrerSource } from "./visitor-count";
 describe("visit details", () => {
   it("names device and browser", () => {
-    const android = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
+    const android =
+      "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
     expect(deviceType(android)).toBe("Mobile");
     expect(browserName(android)).toBe("Chrome");
     expect(deviceType("Mozilla/5.0 (Windows NT 10.0) Chrome/120 Safari/537.36")).toBe("Computer");

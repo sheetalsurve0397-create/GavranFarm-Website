@@ -14,7 +14,7 @@ describe("product WhatsApp inquiries", () => {
   });
 
   it("preserves multilingual text and URL-sensitive characters without extra parameters", () => {
-    const message = 'नमस्कार / नमस्ते / Hello: अंडी & chicks + eggs? #1\nधन्यवाद!';
+    const message = "नमस्कार / नमस्ते / Hello: अंडी & chicks + eggs? #1\nधन्यवाद!";
     const url = new URL(whatsappLink(message));
     expect(url.searchParams.get("text")).toBe(message);
     expect([...url.searchParams.keys()]).toEqual(["text"]);

@@ -1,8 +1,8 @@
 import { FARM_ADDRESS, FARM_OFFER } from "./site";
 import type { T } from "./i18n";
-import hens from "@/assets/images/upcoming_desi_hens_1796891789191.jpg";
-import eggs from "@/assets/images/upcoming_pure_eggs_1796891788119.jpg";
-import chicks15 from "@/assets/images/upcoming_chicks_15day_1796891790322.jpg";
+import hens from "@/assets/images/upcoming_desi_hens_1796891789191.webp";
+import eggs from "@/assets/images/upcoming_pure_eggs_1796891788119.webp";
+import chicks15 from "@/assets/images/upcoming_chicks_15day_1796891790322.webp";
 import heroPhoto from "@/assets/hero-farm-sunrise.jpg";
 
 export const nav: { to: "/" | "/about" | "/products" | "/demo" | "/contact"; label: T }[] = [
@@ -19,7 +19,11 @@ export const ui = {
   farmLogin: { hi: "फार्म लॉगिन", mr: "फार्म लॉगिन", en: "Farm Login" },
   whatsappEnquiry: { mr: "WhatsApp वर चौकशी", en: "Enquire on WhatsApp" },
   comingSoon: { mr: "लवकरच येत आहे", en: "Coming Soon" },
-  moreInfo: { hi: "WhatsApp पूछताछ", mr: "अधिक माहिती / WhatsApp चौकशी", en: "More Info / WhatsApp Enquiry" },
+  moreInfo: {
+    hi: "WhatsApp पूछताछ",
+    mr: "अधिक माहिती / WhatsApp चौकशी",
+    en: "More Info / WhatsApp Enquiry",
+  },
   viewProducts: { mr: "उत्पादने पहा", en: "View Products" },
   viewDemo: { mr: "डेमो डॅशबोर्ड पहा", en: "View Demo Dashboard" },
   address: FARM_ADDRESS,
@@ -150,7 +154,10 @@ export const approach: { icon: "simple" | "clear" | "trust"; title: T; desc: T }
   {
     icon: "simple",
     title: { mr: "सोपेपणा", en: "Simplicity" },
-    desc: { mr: "शेतकऱ्यांच्या भाषेत स्पष्ट व सोपा वापर.", en: "Clear, easy use in the farmer's own language." },
+    desc: {
+      mr: "शेतकऱ्यांच्या भाषेत स्पष्ट व सोपा वापर.",
+      en: "Clear, easy use in the farmer's own language.",
+    },
   },
   {
     icon: "clear",
@@ -160,34 +167,52 @@ export const approach: { icon: "simple" | "clear" | "trust"; title: T; desc: T }
   {
     icon: "trust",
     title: { mr: "विश्वास व सुरक्षितता", en: "Trust & Safety" },
-    desc: { mr: "डेटा आणि व्यवहारांची पूर्ण सुरक्षितता.", en: "Complete safety for your data and transactions." },
+    desc: {
+      mr: "डेटा आणि व्यवहारांची पूर्ण सुरक्षितता.",
+      en: "Complete safety for your data and transactions.",
+    },
   },
 ];
 
 export const gallery: { image: string; caption: T; hd?: boolean }[] = [
   {
     image: "/assets/aistudio/IMG-20261210-WA0006_fca6aea9.jpg",
-    caption: { mr: "ब्रूडरमधील उबदार वातावरणातील गावरान पिल्ले", en: "Desi chicks in our warm, well-lit brooder" },
+    caption: {
+      mr: "ब्रूडरमधील उबदार वातावरणातील गावरान पिल्ले",
+      en: "Desi chicks in our warm, well-lit brooder",
+    },
     hd: true,
   },
   {
     image: "/assets/aistudio/IMG-20261210-WA0007_7221f5fa.jpg",
-    caption: { mr: "काठीवर बसलेली चपळ सोनेरी व काळी पिल्ले", en: "Alert golden and black chicks perched on wood" },
+    caption: {
+      mr: "काठीवर बसलेली चपळ सोनेरी व काळी पिल्ले",
+      en: "Alert golden and black chicks perched on wood",
+    },
     hd: true,
   },
   {
     image: "/assets/aistudio/IMG-20261210-WA0017_4b3726b4.jpg",
-    caption: { mr: "हॅचरीमधील नवजात गावरान पिल्ले व अंडी", en: "Newly hatched desi chicks in the hatcher" },
+    caption: {
+      mr: "हॅचरीमधील नवजात गावरान पिल्ले व अंडी",
+      en: "Newly hatched desi chicks in the hatcher",
+    },
     hd: true,
   },
   {
     image: "/assets/aistudio/IMG-20261210-WA0009_6431b42e.jpg",
-    caption: { mr: "स्वच्छ बेडिंग, खाद्य व पाण्यासह पिल्लांची काळजी", en: "Clean litter, starter feed and water care" },
+    caption: {
+      mr: "स्वच्छ बेडिंग, खाद्य व पाण्यासह पिल्लांची काळजी",
+      en: "Clean litter, starter feed and water care",
+    },
     hd: true,
   },
   {
     image: "/assets/aistudio/IMG-20261207-WA0012_0efaf0da.jpg",
-    caption: { mr: "घरगुती इनक्युबेटरमधील पिल्लांची जोडी (प्रत्यक्ष फोटो)", en: "Newly hatched desi chick pair from our incubator" },
+    caption: {
+      mr: "घरगुती इनक्युबेटरमधील पिल्लांची जोडी (प्रत्यक्ष फोटो)",
+      en: "Newly hatched desi chick pair from our incubator",
+    },
     hd: true,
   },
   {
@@ -196,11 +221,9 @@ export const gallery: { image: string; caption: T; hd?: boolean }[] = [
     hd: true,
   },
   {
-    image: "/assets/aistudio/IMG-20261207-WA0015_e4ab1950.jpg",
-    caption: { mr: "वाडीकोतावडे फार्मवरील 1 दिवसाचे अस्सल पिल्लू", en: "Day-old authentic chick at Wadikotawade farm" },
-    hd: true,
+    image: heroPhoto,
+    caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" },
   },
-  { image: heroPhoto, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
 ];
 
 export const smartApp = {
@@ -213,13 +236,37 @@ export const smartApp = {
     en: "All your farm records in one place — simple, and in Marathi.",
   },
   features: [
-    { icon: "batch", title: { mr: "बॅच व्यवस्थापन", en: "Batch Management" }, desc: { mr: "प्रत्येक बॅचची वाढ व नोंदी.", en: "Growth and records for every batch." } },
-    { icon: "ledger", title: { mr: "अंडी व खाद्य हिशोब", en: "Egg & Feed Accounts" }, desc: { mr: "रोजचे उत्पादन व खाद्य खर्च.", en: "Daily production and feed costs." } },
-    { icon: "vaccine", title: { mr: "लसीकरण आठवण", en: "Vaccination Reminders" }, desc: { mr: "वेळेवर लसीकरणाची सूचना.", en: "Timely reminders for every vaccine." } },
-    { icon: "report", title: { mr: "नफा-तोटा रिपोर्ट", en: "Profit & Loss Report" }, desc: { mr: "महिन्याचा स्पष्ट हिशोब.", en: "A clear monthly picture." } },
+    {
+      icon: "batch",
+      title: { mr: "बॅच व्यवस्थापन", en: "Batch Management" },
+      desc: { mr: "प्रत्येक बॅचची वाढ व नोंदी.", en: "Growth and records for every batch." },
+    },
+    {
+      icon: "ledger",
+      title: { mr: "अंडी व खाद्य हिशोब", en: "Egg & Feed Accounts" },
+      desc: { mr: "रोजचे उत्पादन व खाद्य खर्च.", en: "Daily production and feed costs." },
+    },
+    {
+      icon: "vaccine",
+      title: { mr: "लसीकरण आठवण", en: "Vaccination Reminders" },
+      desc: { mr: "वेळेवर लसीकरणाची सूचना.", en: "Timely reminders for every vaccine." },
+    },
+    {
+      icon: "report",
+      title: { mr: "नफा-तोटा रिपोर्ट", en: "Profit & Loss Report" },
+      desc: { mr: "महिन्याचा स्पष्ट हिशोब.", en: "A clear monthly picture." },
+    },
   ] as { icon: "batch" | "ledger" | "vaccine" | "report"; title: T; desc: T }[],
-  plansTitle: { mr: "ग्रँड लाँच — 1 जानेवारी 2027", hi: "ग्रैंड लॉन्च — 1 जनवरी 2027", en: "Grand launch — 1 January 2027" },
-  plansBadge: { mr: "15 दिवस मोफत चाचणी", hi: "15 दिन मुफ़्त ट्रायल", en: "15-day free trial" },
+  plansTitle: {
+    mr: "मोफत बेसिक प्लॅन कायमस्वरूपी उपलब्ध",
+    hi: "मुफ़्त बेसिक प्लान हमेशा उपलब्ध",
+    en: "Free basic plan available forever",
+  },
+  plansBadge: {
+    mr: "मोफत बेसिक प्लॅन उपलब्ध",
+    hi: "मुफ़्त बेसिक प्लान उपलब्ध",
+    en: "Free basic plan available",
+  },
   plansBody: {
     mr: `₹${FARM_OFFER.monthly}/महिना किंवा ₹${FARM_OFFER.yearly}/वर्ष — स्पष्ट, परवडणारे प्लॅन्स.`,
     hi: `₹${FARM_OFFER.monthly}/महीना या ₹${FARM_OFFER.yearly}/वर्ष।`,

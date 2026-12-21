@@ -1,8 +1,20 @@
-import { BookOpen, Headphones, Leaf, MonitorSmartphone, ShieldCheck, Sprout, TrendingUp } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Headphones,
+  Leaf,
+  MonitorSmartphone,
+  ShieldCheck,
+  Sprout,
+  TrendingUp,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { text } from "@/lib/agri-content";
 import { useLang, useT } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink, whatsappSupportMessage } from "@/lib/site";
 import farmPhoto from "@/assets/hero-desi-poultry.jpg";
 
 type HeroSlide = {
@@ -22,17 +34,6 @@ const heroSlides: readonly HeroSlide[] = [
       "GavRan Farm च्या लाकडी पाटीसमोर मोकळ्या शेतात चरणाऱ्या अस्सल देशी कोंबड्या आणि हवेशीर शेड",
       "GavRan Farm के लकड़ी के बोर्ड के सामने खुले मैदान में देशी मुर्गियाँ और हवादार शेड",
       "Free-range desi hens and ventilated shed beside the GavRan Farm wooden sign",
-    ),
-  },
-  {
-    id: "son-holding-chicks",
-    src: "/assets/aistudio/IMG-20261210-WA0000_94f3d0b5.jpg",
-    containBackdrop: true,
-    imgClass: "object-cover object-[50%_26%] md:object-contain md:object-[78%_center]",
-    alt: text(
-      "GavRan Farm च्या लाकडी पाटीजवळ हातात निरोगी गावरान पिल्ले घेतलेले छायाचित्र",
-      "GavRan Farm के लकड़ी के बोर्ड के पास हाथ में स्वस्थ देशी चूज़े लिए तस्वीर",
-      "Holding healthy desi chicks gently in front of the GavRan Farm wooden sign",
     ),
   },
   {
@@ -59,11 +60,23 @@ const heroSlides: readonly HeroSlide[] = [
 ];
 
 const trustItems = [
-  { icon: ShieldCheck, label: text("सुरक्षित डेटा व्यवस्थापन", "सुरक्षित डेटा प्रबंधन", "Secure data management") },
+  {
+    icon: ShieldCheck,
+    label: text("सुरक्षित डेटा व्यवस्थापन", "सुरक्षित डेटा प्रबंधन", "Secure data management"),
+  },
   { icon: TrendingUp, label: text("वाढती प्रगती", "व्यापार में बढ़ती प्रगति", "Growing farm progress") },
-  { icon: Headphones, label: text("24x7 WhatsApp सपोर्ट", "24x7 WhatsApp सपोर्ट", "24x7 WhatsApp support") },
-  { icon: MonitorSmartphone, label: text("मोबाईल व डेस्कटॉप", "मोबाइल व डेस्कटॉप", "Mobile & desktop ready") },
-  { icon: BookOpen, label: text("सोप्या मराठीत मार्गदर्शन", "सरल भाषा में मार्गदर्शन", "Simple local guidance") },
+  {
+    icon: Headphones,
+    label: text("24x7 WhatsApp सपोर्ट", "24x7 WhatsApp सपोर्ट", "24x7 WhatsApp support"),
+  },
+  {
+    icon: MonitorSmartphone,
+    label: text("मोबाईल व डेस्कटॉप", "मोबाइल व डेस्कटॉप", "Mobile & desktop ready"),
+  },
+  {
+    icon: BookOpen,
+    label: text("सोप्या मराठीत मार्गदर्शन", "सरल भाषा में मार्गदर्शन", "Simple local guidance"),
+  },
   { icon: Leaf, label: text("नैसर्गिक पालन", "प्राकृतिक पालन", "Natural poultry care") },
 ];
 
@@ -128,36 +141,56 @@ export function HeroShowcase() {
           <div className="living-sunlight-wash absolute inset-0 z-[2]" aria-hidden="true" />
           <div className="farm-hero-visual-shade z-[3]" aria-hidden="true" />
 
-          <button
-            type="button"
-            onClick={() => setPaused((prev) => !prev)}
-            aria-pressed={paused}
-            aria-label={
-              paused
-                ? t(text("स्लाईडशो सुरू करा", "स्लाइडशो चलाएं", "Play slideshow"))
-                : t(text("स्लाईडशो थांबवा", "स्लाइडशो रोकें", "Pause slideshow"))
-            }
-            className="absolute top-4 right-4 z-20 inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/55 bg-forest-deep/80 px-3.5 text-xs font-bold text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:top-5 sm:right-6"
-          >
-            <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
-            <span className="sr-only">
-              {paused
-                ? t(text("सुरू करा", "चलाएं", "Play"))
-                : t(text("थांबवा", "रोकें", "Pause"))}
-            </span>
-          </button>
+          <div className="absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-5 sm:right-6">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
+              }
+              aria-label={t(text("मागील फोटो", "पिछली तस्वीर", "Previous slide"))}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
+              aria-label={t(text("पुढील फोटो", "अगली तस्वीर", "Next slide"))}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaused((prev) => !prev)}
+              aria-pressed={paused}
+              aria-label={
+                paused
+                  ? t(text("स्लाईडशो सुरू करा", "स्लाइडशो चलाएं", "Play slideshow"))
+                  : t(text("स्लाईडशो थांबवा", "स्लाइडशो रोकें", "Pause slideshow"))
+              }
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/55 bg-forest-deep/80 px-3.5 text-xs font-bold text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
+              <span className="sr-only">
+                {paused ? t(text("सुरू करा", "चलाएं", "Play")) : t(text("थांबवा", "रोकें", "Pause"))}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Bottom-Left Overlaid Copy over Dark Forest Green Gradient */}
         <div className="agri-wrap farm-hero-copy">
           <div className="animate-rise max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-forest-deep/70 px-3 py-1 text-xs font-semibold text-gold backdrop-blur-xs sm:text-sm">
-              <Sprout className="size-4" /> GavRan Farm · {t(text("स्मार्ट कुक्कुटपालन", "स्मार्ट पोल्ट्री", "Smart poultry"))}
+              <Sprout className="size-4" /> GavRan Farm ·{" "}
+              {t(text("स्मार्ट कुक्कुटपालन", "स्मार्ट पोल्ट्री", "Smart poultry"))}
             </p>
-            <h1 className="mt-4 max-w-3xl text-[#FAF7F2] drop-shadow-sm [text-wrap:balance]">
+            <h1 className="mt-4 max-w-3xl text-[#FAF7F0] drop-shadow-sm [text-wrap:balance]">
               {lang === "mr" ? (
                 <>
-                  गावरान कुक्कुटपालनाचा <em className="not-italic text-gold">आधुनिक आणि पारदर्शक प्रवास.</em>
+                  गावरान कुक्कुटपालनाचा{" "}
+                  <em className="not-italic text-gold">आधुनिक आणि पारदर्शक प्रवास.</em>
                 </>
               ) : lang === "hi" ? (
                 <>
@@ -165,11 +198,12 @@ export function HeroShowcase() {
                 </>
               ) : (
                 <>
-                  An honest, <em className="font-accent not-italic text-gold">modern</em> journey in desi poultry.
+                  An honest, <em className="font-accent not-italic text-gold">modern</em> journey in
+                  desi poultry.
                 </>
               )}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#FAF7F2]/90 sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#FAF7F0]/90 sm:text-lg">
               {t(
                 text(
                   "प्रगत तंत्रज्ञानाच्या मदतीने आपल्या गावरान फार्मचे स्मार्ट व्यवस्थापन करा आणि शुद्ध गावरान उत्पादने थेट ग्राहकांपर्यंत पोहोचवा.",
@@ -178,38 +212,82 @@ export function HeroShowcase() {
                 ),
               )}
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link
+                to="/plans"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#FAF7F0]/50 bg-[#0D2B1D]/55 px-5 text-sm font-bold text-[#FAF7F0] backdrop-blur-xs transition-colors hover:border-[#F4C95D] hover:bg-[#0D2B1D]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <span>{t(text("PRO प्लॅन्स पहा", "PRO प्लान देखें", "Explore PRO Plans"))}</span>
+                <ArrowRight className="size-4" />
+              </Link>
+
+              <div
+                className="flex items-center gap-2"
+                role="tablist"
+                aria-label={t(text("स्लाईड निवडा", "स्लाइड चुनें", "Select slide"))}
+              >
+                {heroSlides.map((slide, index) => {
+                  const isActive = index === activeSlide;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={t(
+                        text(`स्लाईड ${index + 1}`, `स्लाइड ${index + 1}`, `Slide ${index + 1}`),
+                      )}
+                      onClick={() => setActiveSlide(index)}
+                      className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                        isActive
+                          ? "w-8 bg-[#F4C95D]"
+                          : "w-2.5 bg-[#FAF7F0]/45 hover:bg-[#FAF7F0]/80"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section
-        className="border-b border-[#E5DEC9] bg-[#FAF7F2] py-3.5 sm:py-4"
-        aria-label={t(text("GavRan Farm विश्वास वैशिष्ट्ये", "GavRan Farm विश्वास विशेषताएं", "GavRan Farm trust features"))}
+        className="border-b border-[#E6DFD3] bg-[#FAF7F0] py-3.5 sm:py-4"
+        aria-label={t(
+          text(
+            "GavRan Farm विश्वास वैशिष्ट्ये",
+            "GavRan Farm विश्वास विशेषताएं",
+            "GavRan Farm trust features",
+          ),
+        )}
       >
         <div className="agri-wrap grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2.5">
           {trustItems.map((item, index) => {
             const content = (
               <>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#E5DEC9] bg-[#FAF7F2] text-primary">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#E6DFD3] bg-[#FAF7F0] text-primary">
                   <item.icon className="size-4" />
                 </span>
-                <span className="text-xs font-semibold leading-tight text-primary sm:text-[13px]">{t(item.label)}</span>
+                <span className="text-xs font-semibold leading-tight text-primary sm:text-[13px]">
+                  {t(item.label)}
+                </span>
               </>
             );
             return index === 2 ? (
               <a
                 key={item.label.en}
-                href={whatsappLink()}
+                href={whatsappLink(whatsappSupportMessage(lang))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-lift-glow flex items-center gap-2 rounded-xl border border-[#E5DEC9] bg-card px-2.5 py-2 shadow-soft transition-colors hover:border-gold/60 sm:px-3"
+                className="card-lift-glow flex items-center gap-2 rounded-xl border border-[#E6DFD3] bg-card px-2.5 py-2 shadow-soft transition-colors hover:border-gold/60 sm:px-3"
               >
                 {content}
               </a>
             ) : (
               <div
                 key={item.label.en}
-                className="flex items-center gap-2 rounded-xl border border-[#E5DEC9] bg-card px-2.5 py-2 shadow-soft sm:px-3"
+                className="flex items-center gap-2 rounded-xl border border-[#E6DFD3] bg-card px-2.5 py-2 shadow-soft sm:px-3"
               >
                 {content}
               </div>

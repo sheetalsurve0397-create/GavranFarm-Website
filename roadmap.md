@@ -1,4 +1,5 @@
 # Final homepage and e-book updates
+
 - [x] Change the e-book to ₹99 (was ₹199), with 15 chapters and 50 pages everywhere
 - [x] Move plans below the dashboard and add one unified #ebook showcase with preview modal
 - [x] Remove homepage reviews and the redundant demo banner

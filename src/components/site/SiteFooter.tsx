@@ -1,19 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Instagram, MapPin, MessageCircle } from "lucide-react";
 import { text } from "@/lib/agri-content";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import {
-  EBOOK_SITE_URL,
+  APP_SITE_URL,
   FACEBOOK_URL,
   FARM_ADDRESS,
   INSTAGRAM_URL,
   SUPPORT_EMAIL,
   WHATSAPP_DISPLAY,
   whatsappLink,
+  whatsappSupportMessage,
 } from "@/lib/site";
 
 export function SiteFooter() {
   const t = useT();
+  const { lang } = useLang();
 
   return (
     <footer className="bg-forest text-forest-foreground">
@@ -37,9 +39,7 @@ export function SiteFooter() {
                   ),
                 )}
               </p>
-              <p className="mt-1 text-sm text-forest-foreground/70">
-                Desi • Fresh • Healthy
-              </p>
+              <p className="mt-1 text-sm text-forest-foreground/70">Desi • Fresh • Healthy</p>
             </div>
           </div>
 
@@ -56,37 +56,41 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-forest-foreground/85">
               <li>
-                <Link to="/tracker" className="hover:text-gold hover:underline">
-                  {t(text("स्मार्ट ट्रॅकर ॲप", "स्मार्ट ट्रैकर ऐप", "Smart Tracker App"))}
-                </Link>
-              </li>
-              <li>
                 <a
-                  href={EBOOK_SITE_URL}
+                  href={APP_SITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-gold hover:underline"
                 >
-                  <span>
-                    {t(
-                      text(
-                        "मराठी ई-बुक (ebook.gavranfarm.in)",
-                        "मराठी ई-बुक (ebook.gavranfarm.in)",
-                        "Marathi E-book (ebook.gavranfarm.in)",
-                      ),
-                    )}
-                  </span>
+                  <span>{t(text("स्मार्ट ट्रॅकर ॲप", "स्मार्ट ट्रैकर ऐप", "Smart Tracker App"))}</span>
                   <ArrowUpRight className="size-3.5 shrink-0" />
                 </a>
               </li>
               <li>
-                <a href="/#plans" className="hover:text-gold hover:underline">
-                  {t(text("PRO प्लॅन्स (₹99 / ₹799)", "PRO प्लान (₹99 / ₹799)", "PRO Plans (₹99 / ₹799)"))}
-                </a>
+                <Link to="/ebook" className="hover:text-gold hover:underline">
+                  {t(text("ई-बुक (₹99)", "ई-बुक (₹99)", "E-book (₹99)"))}
+                </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-gold hover:underline">
-                  {t(text("आगामी फार्म उत्पादने", "आगामी फार्म उत्पाद", "Upcoming Farm Products"))}
+                <Link to="/plans" className="hover:text-gold hover:underline">
+                  {t(
+                    text(
+                      "PRO प्लॅन्स (₹99 / ₹799)",
+                      "PRO प्लान (₹99 / ₹799)",
+                      "PRO Plans (₹99 / ₹799)",
+                    ),
+                  )}
+                </Link>
+              </li>
+              <li>
+                <Link to="/lab" className="hover:text-gold hover:underline">
+                  {t(
+                    text(
+                      "फार्म लॅब व आगामी उत्पादने",
+                      "फार्म लैब व आगामी उत्पाद",
+                      "Farm Lab & Upcoming Products",
+                    ),
+                  )}
                 </Link>
               </li>
             </ul>
@@ -98,8 +102,8 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-forest-foreground/85">
               <li>
-                <Link to="/demo" className="hover:text-gold hover:underline">
-                  {t(text("मोफत इंटरॲक्टिव्ह डेमो", "मुफ़्त इंटरैक्टिव डेमो", "Free Interactive Demo"))}
+                <Link to="/" className="hover:text-gold hover:underline">
+                  {t(text("मुख्य पान", "मुख्य पृष्ठ", "Home"))}
                 </Link>
               </li>
               <li>
@@ -108,13 +112,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-gold hover:underline">
-                  {t(text("सामान्य प्रश्न (FAQ)", "सामान्य प्रश्न (FAQ)", "Frequently Asked Questions (FAQ)"))}
+                <Link to="/about" className="hover:text-gold hover:underline">
+                  {t(text("आमच्याबद्दल व FAQ", "हमारे बारे में व FAQ", "About Us & FAQ"))}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-gold hover:underline">
-                  {t(text("आमच्याबद्दल", "हमारे बारे में", "About Us"))}
+                <Link to="/contact" className="hover:text-gold hover:underline">
+                  {t(text("संपर्क", "संपर्क", "Contact"))}
                 </Link>
               </li>
             </ul>
@@ -127,7 +131,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-forest-foreground/85">
               <li>
                 <a
-                  href={whatsappLink()}
+                  href={whatsappLink(whatsappSupportMessage(lang))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-gold hover:underline"
@@ -137,10 +141,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
-                  className="hover:text-gold hover:underline"
-                >
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-gold hover:underline">
                   {SUPPORT_EMAIL}
                 </a>
               </li>
@@ -154,6 +155,11 @@ export function SiteFooter() {
                   {t(text("अटी व शर्ती", "नियम व शर्तें", "Terms & Conditions"))}
                 </Link>
               </li>
+              <li>
+                <Link to="/refund" className="hover:text-gold hover:underline">
+                  {t(text("परतावा व रद्दीकरण धोरण", "रिफंड व रद्दीकरण नीति", "Refund Policy"))}
+                </Link>
+              </li>
             </ul>
             <div className="mt-5 flex flex-row flex-nowrap items-center gap-3">
               <a
@@ -162,9 +168,9 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 aria-label="Instagram — GavRan Farm"
                 title="Instagram — GavRan Farm"
-                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#122B22] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F2] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#122B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#0D2B1D] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F0] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#0D2B1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <Instagram className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#122B22]" />
+                <Instagram className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#0D2B1D]" />
                 <span>Instagram</span>
               </a>
               <a
@@ -173,9 +179,9 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 aria-label="Facebook — GavRan Farm"
                 title="Facebook — GavRan Farm"
-                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#122B22] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F2] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#122B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-[#0D2B1D] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#FAF7F0] shadow-soft transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#0D2B1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <Facebook className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#122B22]" />
+                <Facebook className="size-4 shrink-0 text-gold transition-colors group-hover:text-[#0D2B1D]" />
                 <span>Facebook</span>
               </a>
             </div>

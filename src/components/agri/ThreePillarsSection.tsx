@@ -1,18 +1,31 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Bell, CalendarCheck2, Home, Layers3, PlusCircle, Search, TrendingUp } from "lucide-react";
+import {
+  ArrowRight,
+  Bell,
+  CalendarCheck2,
+  Home,
+  Layers3,
+  PlusCircle,
+  Search,
+  TrendingUp,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
-import { EBOOK_SITE_URL } from "@/lib/site";
-import pillarProducePhoto from "@/assets/images/pillar_farm_produce_1796891792877.jpg";
+import { APP_SITE_URL } from "@/lib/site";
+import pillarProducePhoto from "@/assets/images/pillar_farm_produce_1796891792877.webp";
 
 const trackerScenes = [
   {
     id: "eggs",
     sidebarId: "home",
     tabLabel: text("अंडी", "अंडे", "Eggs"),
-    reportLabel: text("आजचा अहवाल · अंडी उत्पादन", "आज की रिपोर्ट · अंडा उत्पादन", "Today's Report · Eggs"),
+    reportLabel: text(
+      "आजचा अहवाल · अंडी उत्पादन",
+      "आज की रिपोर्ट · अंडा उत्पादन",
+      "Today's Report · Eggs",
+    ),
     stats: [
       { label: text("एकूण कोंबड्या", "कुल मुर्गियाँ", "Total Birds"), value: "250", highlight: false },
       { label: text("आजची अंडी", "आज के अंडे", "Today's Eggs"), value: "148", highlight: true },
@@ -28,7 +41,11 @@ const trackerScenes = [
     id: "hens",
     sidebarId: "overview",
     tabLabel: text("कोंबड्या", "मुर्गियाँ", "Hens"),
-    reportLabel: text("बॅच आढावा · पक्षी आरोग्य", "बैच अवलोकन · स्वास्थ्य", "Batch Overview · Flock Health"),
+    reportLabel: text(
+      "बॅच आढावा · पक्षी आरोग्य",
+      "बैच अवलोकन · स्वास्थ्य",
+      "Batch Overview · Flock Health",
+    ),
     stats: [
       { label: text("सक्रिय बॅचेस", "सक्रिय बैच", "Active Batches"), value: "03", highlight: false },
       { label: text("निरोगी पक्षी", "स्वस्थ पक्षी", "Healthy Birds"), value: "98%", highlight: true },
@@ -46,7 +63,11 @@ const trackerScenes = [
     tabLabel: text("हॅचरी", "हैचरी", "Hatchery"),
     reportLabel: text("इनक्युबेटर नोंद · बॅच 01", "इनक्यूबेटर रिकॉर्ड · बैच 01", "Incubator Log · Batch 01"),
     stats: [
-      { label: text("इनक्युबेटर अंडी", "इनक्यूबेटर अंडे", "Incubator Eggs"), value: "100", highlight: false },
+      {
+        label: text("इनक्युबेटर अंडी", "इनक्यूबेटर अंडे", "Incubator Eggs"),
+        value: "100",
+        highlight: false,
+      },
       { label: text("उबवण दिवस", "हैचिंग दिन", "Hatch Day"), value: "18/21", highlight: true },
       { label: text("निघालेली पिल्ले", "निकले चूज़े", "Hatched Chicks"), value: "90", highlight: true },
     ],
@@ -82,7 +103,7 @@ export function ThreePillarsSection() {
   return (
     <section
       id="pillars"
-      className="scroll-mt-24 border-b border-[#E5DEC9] bg-[#FAF7F2] py-7 sm:py-9 lg:py-11"
+      className="scroll-mt-24 border-b border-[#E6DFD3] bg-[#FAF7F0] py-7 sm:py-9 lg:py-11"
     >
       <RevealOnScroll className="agri-wrap">
         <div className="mx-auto mb-5 max-w-2xl text-center sm:mb-6">
@@ -96,7 +117,13 @@ export function ThreePillarsSection() {
             )}
           </p>
           <h2 className="agri-title mt-1.5 [text-wrap:balance]">
-            {t(text("एक ब्रँड · तीन आधारस्तंभ", "एक ब्रांड · तीन आधारस्तंभ", "One Brand · Three Core Pillars"))}
+            {t(
+              text(
+                "एक ब्रँड · तीन आधारस्तंभ",
+                "एक ब्रांड · तीन आधारस्तंभ",
+                "One Brand · Three Core Pillars",
+              ),
+            )}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">
             {t(
@@ -111,14 +138,14 @@ export function ThreePillarsSection() {
 
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
           {/* Card 1: मराठी ई-बुक — Continuous right-to-left floating 3D E-Book Cover */}
-          <article className="card-lift-glow pillar-card-ebook-bg group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 p-5 text-[#FAF7F2] sm:min-h-[395px] sm:p-6">
+          <article className="card-lift-glow pillar-card-ebook-bg group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 p-5 text-[#FAF7F0] sm:min-h-[395px] sm:p-6">
             <div
               className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 pt-4 pb-14"
               aria-hidden="true"
             >
               <div className="pillar-ebook-3d relative h-[296px] w-[218px] overflow-hidden rounded-xl border border-gold/35 bg-[#163628]">
                 <img
-                  src="/assets/aistudio/file_0000000086908211a64ccbcdb0f72060_68984535.png"
+                  src="/assets/aistudio/ebook-cover.webp"
                   alt=""
                   loading="lazy"
                   className="h-full w-full scale-[1.32] object-cover object-[51%_49%] transition-transform duration-700 group-hover:scale-[1.36]"
@@ -129,17 +156,17 @@ export function ThreePillarsSection() {
 
             {/* Top-left badge */}
             <div className="relative z-10 flex items-start justify-between gap-2">
-              <span className="inline-block rounded-full border border-gold/55 bg-[#122B22]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
+              <span className="inline-block rounded-full border border-gold/55 bg-[#0D2B1D]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
                 {t(text("₹99 (50% OFF)", "₹99 (50% OFF)", "₹99 (50% OFF)"))}
               </span>
             </div>
 
             {/* Bottom-left overlay */}
             <div className="relative z-10 mt-auto max-w-[94%] pt-24">
-              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F2] drop-shadow-sm">
+              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F0] drop-shadow-sm">
                 {t(text("मराठी ई-बुक", "मराठी ई-बुक", "Marathi E-book"))}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F2]/88">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F0]/88">
                 {t(
                   text(
                     "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत — 15 धड्यांची संपूर्ण मार्गदर्शिका फक्त ₹99 मध्ये.",
@@ -150,21 +177,19 @@ export function ThreePillarsSection() {
               </p>
 
               <div className="mt-3.5">
-                <a
-                  href={EBOOK_SITE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                <Link
+                  to="/ebook"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <span>{t(text("अधिक पाहा", "अधिक देखें", "Explore more"))}</span>
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
           </article>
 
           {/* Card 2: फार्म स्मार्ट ट्रॅकर — Interactive Auto-Play Demo */}
-          <article className="card-lift-glow pillar-card-tab-bg group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/45 p-5 text-[#FAF7F2] sm:min-h-[395px] sm:p-6">
+          <article className="card-lift-glow pillar-card-tab-bg group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/45 p-5 text-[#FAF7F0] sm:min-h-[395px] sm:p-6">
             <div
               className="pointer-events-none absolute inset-0 flex items-center justify-center px-3 pt-8 pb-10"
               aria-hidden="true"
@@ -172,7 +197,7 @@ export function ThreePillarsSection() {
               {/* Centered Farm App Tablet View (Sidebar + Main Dashboard Tab) */}
               <div className="pillar-tabview-3d relative grid h-[290px] w-full max-w-[385px] grid-cols-[94px_1fr] overflow-hidden rounded-xl border border-gold/40 bg-[#0D211A]">
                 {/* Left Sidebar inside App Tab View */}
-                <div className="flex flex-col justify-between border-r border-[#FAF7F2]/10 bg-[#102920] p-2.5">
+                <div className="flex flex-col justify-between border-r border-[#FAF7F0]/10 bg-[#102920] p-2.5">
                   <div>
                     <div className="flex items-center gap-1.5 pb-2">
                       <img
@@ -183,21 +208,21 @@ export function ThreePillarsSection() {
                       />
                       <div className="min-w-0 leading-none">
                         <p className="truncate text-[9px] font-bold text-gold">GavRan Farm</p>
-                        <p className="mt-0.5 text-[7px] tracking-wider text-[#FAF7F2]/60 uppercase">
+                        <p className="mt-0.5 text-[7px] tracking-wider text-[#FAF7F0]/60 uppercase">
                           FARM SMART
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-1 text-[7px] font-semibold text-[#FAF7F2]/45">
+                    <p className="mt-1 text-[7px] font-semibold text-[#FAF7F0]/45">
                       {t(text("मुख्य", "मुख्य", "MAIN"))}
                     </p>
                     <div className="mt-1 space-y-1">
                       <div
                         className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-[9px] transition-colors duration-300 ${
                           currentScene.sidebarId === "home"
-                            ? "bg-gradient-to-r from-[#E4B85B] to-[#C8963E] font-bold text-[#122B22] shadow-sm"
-                            : "text-[#FAF7F2]/70"
+                            ? "bg-gradient-to-r from-[#F4C95D] to-[#D99B26] font-bold text-[#0D2B1D] shadow-sm"
+                            : "text-[#FAF7F0]/70"
                         }`}
                       >
                         <Home className="size-2.5 shrink-0" />
@@ -206,8 +231,8 @@ export function ThreePillarsSection() {
                       <div
                         className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[8.5px] transition-colors duration-300 ${
                           currentScene.sidebarId === "overview"
-                            ? "bg-gradient-to-r from-[#E4B85B] to-[#C8963E] py-1 font-bold text-[#122B22] shadow-sm"
-                            : "text-[#FAF7F2]/70"
+                            ? "bg-gradient-to-r from-[#F4C95D] to-[#D99B26] py-1 font-bold text-[#0D2B1D] shadow-sm"
+                            : "text-[#FAF7F0]/70"
                         }`}
                       >
                         <Layers3 className="size-2.5 shrink-0" />
@@ -216,24 +241,24 @@ export function ThreePillarsSection() {
                       <div
                         className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[8.5px] transition-colors duration-300 ${
                           currentScene.sidebarId === "log"
-                            ? "bg-gradient-to-r from-[#E4B85B] to-[#C8963E] py-1 font-bold text-[#122B22] shadow-sm"
-                            : "text-[#FAF7F2]/70"
+                            ? "bg-gradient-to-r from-[#F4C95D] to-[#D99B26] py-1 font-bold text-[#0D2B1D] shadow-sm"
+                            : "text-[#FAF7F0]/70"
                         }`}
                       >
                         <PlusCircle className="size-2.5 shrink-0" />
                         <span>{t(text("नोंद भरा", "रिकॉर्ड", "Add Log"))}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 px-2 py-0.5 text-[8.5px] text-[#FAF7F2]/70">
+                      <div className="flex items-center gap-1.5 px-2 py-0.5 text-[8.5px] text-[#FAF7F0]/70">
                         <Bell className="size-2.5 shrink-0" />
                         <span>{t(text("आठवणी", "रिमाइंडर", "Reminders"))}</span>
                       </div>
                     </div>
 
-                    <p className="mt-2 text-[7px] font-semibold text-[#FAF7F2]/45">
+                    <p className="mt-2 text-[7px] font-semibold text-[#FAF7F0]/45">
                       {t(text("फार्म", "फार्म", "FARM"))}
                     </p>
                     <div className="mt-1 space-y-1">
-                      <div className="flex items-center gap-1.5 px-2 py-0.5 text-[8.5px] text-[#FAF7F2]/70">
+                      <div className="flex items-center gap-1.5 px-2 py-0.5 text-[8.5px] text-[#FAF7F0]/70">
                         <CalendarCheck2 className="size-2.5 shrink-0" />
                         <span>{t(text("बॅचेस", "बैच", "Batches"))}</span>
                       </div>
@@ -245,17 +270,23 @@ export function ThreePillarsSection() {
                 <div className="flex flex-col justify-between bg-[#143327] p-2.5">
                   <div>
                     {/* Top Search Input */}
-                    <div className="flex items-center gap-1.5 rounded-md border border-[#FAF7F2]/12 bg-[#0E241C] px-2 py-1 text-[8px] text-[#FAF7F2]/55">
+                    <div className="flex items-center gap-1.5 rounded-md border border-[#FAF7F0]/12 bg-[#0E241C] px-2 py-1 text-[8px] text-[#FAF7F0]/55">
                       <Search className="size-2.5 text-gold/80" />
                       <span className="truncate">
-                        {t(text("शोधा: बॅच, ग्राहक, नोंदी...", "खोजें: बैच, ग्राहक...", "Search: batch, logs..."))}
+                        {t(
+                          text(
+                            "शोधा: बॅच, ग्राहक, नोंदी...",
+                            "खोजें: बैच, ग्राहक...",
+                            "Search: batch, logs...",
+                          ),
+                        )}
                       </span>
                     </div>
 
                     {/* Hero Welcome & Auto-Playing Interactive Tabs */}
-                    <div className="mt-2 rounded-lg border border-gold/25 bg-[#1B4332]/85 p-2.5">
+                    <div className="mt-2 rounded-lg border border-gold/25 bg-[#0D2B1D]/85 p-2.5">
                       <p className="text-[7.5px] text-gold/90">{t(currentScene.reportLabel)}</p>
-                      <p className="mt-0.5 text-[11px] font-bold text-[#FAF7F2]">
+                      <p className="mt-0.5 text-[11px] font-bold text-[#FAF7F0]">
                         {t(text("नमस्कार, ", "नमस्ते, ", "Hello, "))}
                         <span className="text-gold">
                           {t(text("माझा पोल्ट्री फार्म", "मेरा पोल्ट्री फार्म", "My Poultry Farm"))}
@@ -271,8 +302,8 @@ export function ThreePillarsSection() {
                               key={scene.id}
                               className={`rounded-full px-1.5 py-0.5 text-center text-[8px] transition-all duration-300 ${
                                 isActive
-                                  ? "bg-[#FAF7F2] font-bold text-[#122B22] shadow-sm"
-                                  : "border border-[#FAF7F2]/18 bg-[#0E241C]/65 text-[#FAF7F2]/80"
+                                  ? "bg-[#FAF7F0] font-bold text-[#0D2B1D] shadow-sm"
+                                  : "border border-[#FAF7F0]/18 bg-[#0E241C]/65 text-[#FAF7F0]/80"
                               }`}
                             >
                               {t(scene.tabLabel)}
@@ -297,8 +328,8 @@ export function ThreePillarsSection() {
                           >
                             <path
                               d="M4.5 3.5L19 11.2L12.6 13.4L9.8 19.8L4.5 3.5Z"
-                              fill="#FAF7F2"
-                              stroke="#122B22"
+                              fill="#FAF7F0"
+                              stroke="#0D2B1D"
                               strokeWidth="1.6"
                               strokeLinejoin="round"
                             />
@@ -307,7 +338,10 @@ export function ThreePillarsSection() {
                       </div>
 
                       {/* 3 Bold Live Figures switching smoothly per tab */}
-                      <div key={`stats-${currentScene.id}`} className="tracker-panel-fade mt-2.5 grid grid-cols-3 gap-1.5">
+                      <div
+                        key={`stats-${currentScene.id}`}
+                        className="tracker-panel-fade mt-2.5 grid grid-cols-3 gap-1.5"
+                      >
                         {currentScene.stats.map((stat) => (
                           <div
                             key={stat.label.en}
@@ -317,10 +351,10 @@ export function ThreePillarsSection() {
                                 : "bg-[#0E241C]/75"
                             }`}
                           >
-                            <p className="truncate text-[7px] text-[#FAF7F2]/70">{t(stat.label)}</p>
+                            <p className="truncate text-[7px] text-[#FAF7F0]/70">{t(stat.label)}</p>
                             <p
                               className={`text-sm font-extrabold tabular-nums ${
-                                stat.highlight ? "text-gold" : "text-[#FAF7F2]"
+                                stat.highlight ? "text-gold" : "text-[#FAF7F0]"
                               }`}
                             >
                               {stat.value}
@@ -334,15 +368,15 @@ export function ThreePillarsSection() {
                   {/* Subtle Today Tasks strip switching per tab */}
                   <div
                     key={`task-${currentScene.id}`}
-                    className="tracker-panel-fade mt-1.5 rounded-md border border-[#FAF7F2]/10 bg-[#0E241C]/75 p-2"
+                    className="tracker-panel-fade mt-1.5 rounded-md border border-[#FAF7F0]/10 bg-[#0E241C]/75 p-2"
                   >
                     <div className="flex items-center justify-between text-[8px]">
-                      <span className="font-bold text-[#FAF7F2]/80">
+                      <span className="font-bold text-[#FAF7F0]/80">
                         {t(text("आजची कामे", "आज के कार्य", "Today's Tasks"))}
                       </span>
                       <TrendingUp className="size-2.5 text-gold" />
                     </div>
-                    <p className="mt-0.5 truncate text-[7.5px] text-[#FAF7F2]/65">
+                    <p className="mt-0.5 truncate text-[7.5px] text-[#FAF7F0]/65">
                       {t(currentScene.taskText)}
                     </p>
                   </div>
@@ -355,17 +389,17 @@ export function ThreePillarsSection() {
 
             {/* Top-left badge */}
             <div className="relative z-10 flex items-start justify-between gap-2">
-              <span className="inline-block rounded-full border border-gold/55 bg-[#122B22]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
+              <span className="inline-block rounded-full border border-gold/55 bg-[#0D2B1D]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
                 {t(text("Free · PRO ₹99 / ₹799", "Free · PRO ₹99 / ₹799", "Free · PRO ₹99 / ₹799"))}
               </span>
             </div>
 
             {/* Bottom-left overlay */}
             <div className="relative z-10 mt-auto max-w-[94%] pt-24">
-              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F2] drop-shadow-sm">
+              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F0] drop-shadow-sm">
                 {t(text("फार्म स्मार्ट ट्रॅकर", "फार्म स्मार्ट ट्रैकर", "Farm Smart Tracker"))}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F2]/88">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F0]/88">
                 {t(
                   text(
                     "रोजच्या फार्म नोंदी, लसीकरण आणि नफा-तोटा मोबाईल व लॅपटॉपवर सोप्या मराठीत — मोफत सुरू करा.",
@@ -376,20 +410,25 @@ export function ThreePillarsSection() {
               </p>
 
               <div className="mt-3.5">
-                <Link
-                  to="/demo"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                <a
+                  href={APP_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <span>{t(text("मोफत डेमो पहा", "मुफ़्त डेमो देखें", "Watch Free Demo"))}</span>
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                </a>
               </div>
             </div>
           </article>
 
           {/* Card 3: देशी कोंबड्या, पिल्ले व अंडी — Full-bleed farm photo + bottom-left overlay */}
-          <article className="card-lift-glow pillar-glass-card group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/45 p-5 text-[#FAF7F2] sm:min-h-[395px] sm:p-6">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <article className="card-lift-glow pillar-glass-card group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/45 p-5 text-[#FAF7F0] sm:min-h-[395px] sm:p-6">
+            <div
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
               <img
                 src={pillarProducePhoto}
                 alt=""
@@ -401,7 +440,7 @@ export function ThreePillarsSection() {
 
             {/* Top-left badge */}
             <div className="relative z-10 flex items-start justify-between gap-2">
-              <span className="inline-block max-w-full rounded-full border border-gold/55 bg-[#122B22]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
+              <span className="inline-block max-w-full rounded-full border border-gold/55 bg-[#0D2B1D]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
                 {t(
                   text(
                     "वाडीकोतावडे · सातारा (लवकरच येत आहे)",
@@ -414,16 +453,12 @@ export function ThreePillarsSection() {
 
             {/* Bottom-left overlay */}
             <div className="relative z-10 mt-auto max-w-[94%] pt-24">
-              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F2] drop-shadow-sm">
+              <h3 className="text-2xl font-bold leading-snug text-[#FAF7F0] drop-shadow-sm">
                 {t(
-                  text(
-                    "देशी कोंबड्या, पिल्ले व अंडी",
-                    "देशी मुर्गियाँ, चूज़े व अंडे",
-                    "Desi Hens, Chicks & Eggs",
-                  ),
+                  text("देशी कोंबड्या, पिल्ले व अंडी", "देशी मुर्गियाँ, चूज़े व अंडे", "Desi Hens, Chicks & Eggs"),
                 )}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F2]/88">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F0]/88">
                 {t(
                   text(
                     "अस्सल गावरान पिल्ले, कोंबड्या आणि शुद्ध अंड्यांच्या आगाऊ चौकशीसाठी WhatsApp वर संपर्क करा.",
@@ -434,26 +469,13 @@ export function ThreePillarsSection() {
               </p>
 
               <div className="mt-3.5">
-                <a
-                  href="#upcoming-products"
-                  onClick={(e) => {
-                    const target = document.getElementById("upcoming-products");
-                    if (target) {
-                      e.preventDefault();
-                      const prefersReduced = window.matchMedia?.(
-                        "(prefers-reduced-motion: reduce)",
-                      )?.matches;
-                      target.scrollIntoView({
-                        behavior: prefersReduced ? "auto" : "smooth",
-                        block: "start",
-                      });
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                <Link
+                  to="/lab"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-gold transition-colors hover:text-[#FAF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <span>{t(text("अधिक पाहा", "अधिक देखें", "Explore more"))}</span>
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
           </article>

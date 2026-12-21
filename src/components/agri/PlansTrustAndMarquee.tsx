@@ -1,9 +1,10 @@
 import { text } from "@/lib/agri-content";
-import { useT } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site";
+import { useLang, useT } from "@/lib/i18n";
+import { whatsappLink, whatsappSupportMessage } from "@/lib/site";
 
 export function PlansTrustAndMarquee() {
   const t = useT();
+  const { lang } = useLang();
 
   const trustBadges = [
     {
@@ -23,12 +24,8 @@ export function PlansTrustAndMarquee() {
       ),
     },
     {
-      id: "trial",
-      label: text(
-        "✓ 15 दिवस मोफत चाचणी",
-        "✓ 15 दिन मुफ़्त ट्रायल",
-        "✓ 15-Day Free Trial",
-      ),
+      id: "free-plan",
+      label: text("✓ मोफत बेसिक प्लॅन उपलब्ध", "✓ मुफ़्त बेसिक प्लान उपलब्ध", "✓ Free Basic Plan Available"),
     },
     {
       id: "support",
@@ -50,14 +47,16 @@ export function PlansTrustAndMarquee() {
   );
 
   return (
-    <div aria-label={t(text("विश्वास व प्रमुख वैशिष्ट्ये", "विश्वास और मुख्य विशेषताएं", "Trust & Highlights"))}>
-      <div className="border-y border-[#E5DEC9] bg-[#FAF7F2]">
+    <div
+      aria-label={t(text("विश्वास व प्रमुख वैशिष्ट्ये", "विश्वास और मुख्य विशेषताएं", "Trust & Highlights"))}
+    >
+      <div className="border-y border-[#E6DFD3] bg-[#FAF7F0]">
         <div className="agri-wrap flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-4 text-sm font-semibold text-primary">
           {trustBadges.map((badge) =>
             "isWhatsapp" in badge && badge.isWhatsapp ? (
               <a
                 key={badge.id}
-                href={whatsappLink()}
+                href={whatsappLink(whatsappSupportMessage(lang, "pro"))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors hover:bg-secondary"

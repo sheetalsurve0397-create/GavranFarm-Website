@@ -1,20 +1,46 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
+import { APP_SITE_URL } from "@/lib/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
 
 const navigation = [
-  { to: "/tracker" as const, label: text("स्मार्ट ट्रॅकर ॲप", "स्मार्ट ट्रैकर ऐप", "Smart Tracker App"), isHash: false },
-  { href: "/#ebook", label: text("ई-बुक (₹99)", "ई-बुक (₹99)", "E-book (₹99)"), isHash: true },
-  { href: "/#plans", label: text("PRO प्लॅन्स", "PRO प्लान", "PRO Plans"), isHash: true },
-  { to: "/lab" as const, label: text("फार्म लॅब", "फार्म लैब", "Farm Lab"), isHash: false },
-  { to: "/products" as const, label: text("आगामी उत्पादने", "आगामी उत्पाद", "Upcoming Products"), isHash: false },
-  { to: "/contact" as const, label: text("संपर्क", "संपर्क", "Contact"), isHash: false },
+  {
+    kind: "route" as const,
+    to: "/" as const,
+    label: text("मुख्य पान", "मुख्य पृष्ठ", "Home"),
+    exact: true,
+  },
+  {
+    kind: "external" as const,
+    href: APP_SITE_URL,
+    label: text("स्मार्ट ट्रॅकर ॲप ↗", "स्मार्ट ट्रैकर ऐप ↗", "Smart Tracker App ↗"),
+  },
+  {
+    kind: "route" as const,
+    to: "/plans" as const,
+    label: text("PRO प्लॅन्स", "PRO प्लान", "PRO Plans"),
+  },
+  {
+    kind: "route" as const,
+    to: "/ebook" as const,
+    label: text("ई-बुक (₹99)", "ई-बुक (₹99)", "E-book (₹99)"),
+  },
+  {
+    kind: "route" as const,
+    to: "/lab" as const,
+    label: text("फार्म लॅब", "फार्म लैब", "Farm Lab"),
+  },
+  {
+    kind: "route" as const,
+    to: "/about" as const,
+    label: text("आमच्याबद्दल", "हमारे बारे में", "About Us"),
+  },
 ] as const;
 
 export function SiteHeader() {
@@ -22,10 +48,12 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   const navLinks = navigation.map((item) =>
-    item.isHash ? (
+    item.kind === "external" ? (
       <a
         key={item.href}
         href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
         onClick={() => setOpen(false)}
         className="header-nav-link shrink-0 whitespace-nowrap transition-colors"
       >
@@ -35,6 +63,7 @@ export function SiteHeader() {
       <Link
         key={item.to}
         to={item.to}
+        {...("exact" in item && item.exact ? { activeOptions: { exact: true } } : {})}
         onClick={() => setOpen(false)}
         className="header-nav-link shrink-0 whitespace-nowrap transition-colors"
         activeProps={{
@@ -48,7 +77,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="agri-header sticky top-0 z-40 border-b border-border/80 bg-[#FAF7F2]/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-[#FAF7F2]/75">
+    <header className="agri-header sticky top-0 z-40 border-b border-border/80 bg-[#FAF7F0]/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-[#FAF7F0]/75">
       <div className="agri-header-inner mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 lg:gap-6 xl:px-6">
         <Logo />
 
@@ -58,9 +87,21 @@ export function SiteHeader() {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageToggle />
+          <Button asChild variant="gold" size="sm" className="font-bold shadow-soft">
+            <a href={APP_SITE_URL} target="_blank" rel="noopener noreferrer">
+              <span>{t(text("ॲप उघडा", "ऐप खोलें", "Open App"))}</span>
+              <ArrowUpRight className="size-4" />
+            </a>
+          </Button>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 xl:hidden">
+          <Button asChild variant="gold" size="sm" className="font-bold shadow-soft">
+            <a href={APP_SITE_URL} target="_blank" rel="noopener noreferrer">
+              <span>{t(text("ॲप उघडा", "ऐप खोलें", "Open App"))}</span>
+              <ArrowUpRight className="size-3.5" />
+            </a>
+          </Button>
           <div className="hidden sm:block">
             <LanguageToggle />
           </div>
@@ -70,7 +111,7 @@ export function SiteHeader() {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-[min(360px,90vw)] bg-[#FAF7F2]">
+            <SheetContent className="w-[min(360px,90vw)] bg-[#FAF7F0]">
               <SheetTitle className="text-primary">GavRan Farm</SheetTitle>
               <div className="mt-6">
                 <LanguageToggle />
@@ -78,6 +119,19 @@ export function SiteHeader() {
               <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile">
                 {navLinks}
               </nav>
+              <div className="mt-6">
+                <Button asChild variant="gold" size="lg" className="w-full font-bold shadow-soft">
+                  <a
+                    href={APP_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                  >
+                    <span>{t(text("ॲप उघडा", "ऐप खोलें", "Open App"))}</span>
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </Button>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

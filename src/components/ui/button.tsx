@@ -19,7 +19,8 @@ const buttonVariants = cva(
         whatsapp:
           "bg-whatsapp text-whatsapp-foreground font-semibold shadow-soft hover:brightness-110 rounded-xl",
         gold: "bg-gold text-gold-foreground font-bold shadow-soft hover:brightness-105 rounded-lg",
-        pineOutline: "border border-forest-foreground bg-forest text-forest-foreground font-semibold hover:bg-forest-deep rounded-lg",
+        pineOutline:
+          "border border-forest-foreground bg-forest text-forest-foreground font-semibold hover:bg-forest-deep rounded-lg",
         farm: "bg-primary text-primary-foreground font-semibold shadow-soft hover:bg-primary/90 rounded-xl",
         soil: "bg-forest text-forest-foreground font-semibold shadow-soft hover:bg-forest-deep rounded-xl",
         cream:

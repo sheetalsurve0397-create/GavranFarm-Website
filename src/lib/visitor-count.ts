@@ -23,7 +23,11 @@ export function browserName(ua: string): string {
 export function referrerSource(referrer: string, ownHost: string): string {
   if (!referrer) return "Direct";
   let host: string;
-  try { host = new URL(referrer).hostname.replace(/^www\./, ""); } catch { return "Direct"; }
+  try {
+    host = new URL(referrer).hostname.replace(/^www\./, "");
+  } catch {
+    return "Direct";
+  }
   if (host === ownHost.replace(/^www\./, "")) return "Direct";
   if (/google\./.test(host)) return "Google";
   if (/whatsapp|wa\.me/.test(host)) return "WhatsApp";

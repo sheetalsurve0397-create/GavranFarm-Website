@@ -2,10 +2,12 @@
   "id": "/",
   "name": "GavRan Farm",
   "short_name": "GavRan Farm",
-  "description": "Desi • Fresh • Healthy",
+  "description": "Desi • Fresh • Healthy — गावरान कुक्कुटपालन मार्गदर्शन, मराठी ई-बुक आणि स्मार्ट फार्म ट्रॅकर ॲप.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "theme_color": "#0D2B1D",
+  "background_color": "#FAF7F0",
   "lang": "mr",
   "icons": [
     {
@@ -19,6 +21,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

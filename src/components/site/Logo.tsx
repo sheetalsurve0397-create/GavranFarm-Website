@@ -4,10 +4,20 @@ import { useT } from "@/lib/i18n";
 import { text } from "@/lib/agri-content";
 import { cn } from "@/lib/utils";
 
-export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
+export function Logo({
+  tone = "dark",
+  className,
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+}) {
   const t = useT();
   return (
-    <Link to="/" className={cn("flex shrink-0 items-center gap-2.5", className)} aria-label="GavRan Farm">
+    <Link
+      to="/"
+      className={cn("flex shrink-0 items-center gap-2.5", className)}
+      aria-label="GavRan Farm"
+    >
       <img
         src={logoAsset.url}
         alt="GavRan Farm logo"
@@ -19,17 +29,11 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
         <span
           className={cn(
             "whitespace-nowrap font-['Poppins','Mukta',sans-serif] text-xl font-extrabold tracking-tight sm:text-[22px]",
-            tone === "dark" ? "text-[#1B4332]" : "text-cream",
+            tone === "dark" ? "text-[#0D2B1D]" : "text-cream",
           )}
         >
           GavRan{" "}
-          <span
-            className={cn(
-              tone === "dark" ? "text-[#C57D14]" : "text-[#E5B85C]",
-            )}
-          >
-            Farm
-          </span>
+          <span className={cn(tone === "dark" ? "text-[#C57D14]" : "text-[#E5B85C]")}>Farm</span>
         </span>
         <span
           className={cn(
@@ -37,7 +41,13 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
             tone === "dark" ? "text-[#4D5D53]" : "text-gold",
           )}
         >
-          {t(text("मातीचा सुगंध · तंत्रज्ञानाची साथ", "मिट्टी की खुशबू · तकनीक का साथ", "Scent of the soil · Backed by tech"))}
+          {t(
+            text(
+              "मातीचा सुगंध · तंत्रज्ञानाची साथ",
+              "मिट्टी की खुशबू · तकनीक का साथ",
+              "Scent of the soil · Backed by tech",
+            ),
+          )}
         </span>
       </span>
     </Link>
