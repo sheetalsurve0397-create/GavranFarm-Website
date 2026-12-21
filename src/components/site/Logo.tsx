@@ -23,12 +23,12 @@ export function Logo({
         alt="GavRan Farm logo"
         width={56}
         height={56}
-        className="h-12 w-12 rounded-full bg-card shadow-soft md:h-12 md:w-12"
+        className="size-9 rounded-full bg-card shadow-soft sm:size-11 md:size-12"
       />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "whitespace-nowrap font-['Poppins','Mukta',sans-serif] text-xl font-extrabold tracking-tight sm:text-[22px]",
+            "whitespace-nowrap font-['Poppins','Mukta',sans-serif] text-[17px] font-extrabold tracking-tight sm:text-xl md:text-[22px]",
             tone === "dark" ? "text-[#0D2B1D]" : "text-cream",
           )}
         >
@@ -37,7 +37,7 @@ export function Logo({
         </span>
         <span
           className={cn(
-            "mt-1 whitespace-nowrap text-[11px] font-semibold tracking-normal",
+            "mt-0.5 hidden whitespace-nowrap text-[10px] font-semibold tracking-normal min-[380px]:block sm:mt-1 sm:text-[11px]",
             tone === "dark" ? "text-[#4D5D53]" : "text-gold",
           )}
         >

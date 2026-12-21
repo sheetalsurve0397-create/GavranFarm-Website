@@ -337,9 +337,9 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
       </div>
 
       {/* Sleek Tablet Device Mockup */}
-      <div className="mx-auto max-w-5xl rounded-[28px] border border-slate-700/80 bg-[#182124] px-2.5 pt-2.5 pb-3 shadow-[0_26px_60px_-16px_rgba(12,30,23,0.48)] ring-1 ring-gold/25 sm:rounded-[34px] sm:px-3.5 sm:pt-3 sm:pb-3.5">
+      <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-700/80 bg-[#182124] px-2 pt-2 pb-2 shadow-[0_26px_60px_-16px_rgba(12,30,23,0.48)] ring-1 ring-gold/25 sm:rounded-[34px] sm:px-3.5 sm:pt-3 sm:pb-3.5">
         {/* Top Tablet Camera Bezel */}
-        <div className="mb-2 flex items-center justify-center gap-2" aria-hidden="true">
+        <div className="mb-1.5 flex items-center justify-center gap-2 sm:mb-2" aria-hidden="true">
           <span className="h-1 w-8 rounded-full bg-slate-700/80" />
           <span className="flex size-2.5 items-center justify-center rounded-full bg-slate-900 ring-1 ring-slate-600/80">
             <span className="size-1 rounded-full bg-emerald-400/50" />
@@ -347,28 +347,28 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
           <span className="h-1 w-8 rounded-full bg-slate-700/80" />
         </div>
 
-        {/* Tablet Screen Viewport (max-h 420px mobile / 480px desktop) */}
-        <div className="flex h-[420px] max-h-[420px] flex-col overflow-hidden rounded-[18px] border border-slate-700/60 bg-card md:h-[480px] md:max-h-[480px]">
+        {/* Tablet Screen Viewport (natural height on mobile, fixed compact tablet height on md+) */}
+        <div className="flex h-auto flex-col overflow-hidden rounded-[14px] border border-slate-700/60 bg-card sm:rounded-[18px] md:h-[480px] md:max-h-[480px]">
           {/* App Top Bar inside Tablet */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/80 px-3 py-1.5 sm:px-4 sm:py-2">
-            <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/80 px-2.5 py-1.5 sm:px-4 sm:py-2">
+            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
               <img
                 src="/gavranfarm-logo.jpg"
                 alt=""
                 width="20"
                 height="20"
-                className="size-5 rounded-full md:hidden"
+                className="size-5 shrink-0 rounded-full md:hidden"
               />
-              <span className="text-[11px] font-bold text-primary sm:text-xs">
+              <span className="truncate text-[11px] font-bold text-primary sm:text-xs">
                 GavRan Farm · Smart Tracker
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+            <div className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
               <button
                 type="button"
                 onClick={() => setAutoPlay((prev) => !prev)}
                 aria-pressed={autoPlay}
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[10px] font-bold text-primary transition-colors hover:border-gold/60 hover:bg-secondary"
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-primary transition-colors hover:border-gold/60 hover:bg-secondary"
               >
                 {autoPlay ? (
                   <Pause className="size-2.5 text-gold" />
@@ -385,7 +385,7 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
                 <span className="size-1.5 rounded-full bg-emerald-600" />
                 {t(text("नमुना डेटा", "नमूना डेटा", "Sample data"))}
               </span>
-              <TrendingUp className="size-3.5 text-primary" />
+              <TrendingUp className="hidden size-3.5 text-primary sm:block" />
             </div>
           </div>
 
@@ -421,7 +421,7 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
                         setActive(item.id);
                         setAutoPlay(false);
                       }}
-                      className={`relative h-auto shrink-0 justify-start gap-1.5 rounded-full px-2.5 py-1 text-[11px] whitespace-nowrap transition-all duration-300 md:w-full md:rounded-lg md:px-2.5 md:py-1.5 md:text-xs md:whitespace-normal ${
+                      className={`relative h-auto shrink-0 justify-start gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] whitespace-nowrap transition-all duration-300 md:w-full md:rounded-lg md:px-2.5 md:py-1.5 md:text-xs md:whitespace-normal ${
                         isActive
                           ? "bg-gold font-bold text-gold-foreground shadow-sm ring-2 ring-[#FAF7F0]/40"
                           : "text-forest-foreground/80 hover:bg-forest-foreground/10 hover:text-forest-foreground"
@@ -445,25 +445,25 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
             {/* Tablet Main Dashboard Content */}
             <div
               key={`panel-${active}`}
-              className="tracker-panel-fade flex min-h-0 min-w-0 flex-col justify-between overflow-y-auto p-2.5 sm:p-3.5"
+              className="tracker-panel-fade flex min-h-0 min-w-0 flex-col justify-between p-2.5 sm:p-3.5 md:overflow-y-auto"
             >
               {/* Compact Header Row inside Main Panel */}
               <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="flex items-baseline gap-2">
-                  <h3 className="text-sm font-bold text-primary sm:text-base">
+                <div className="flex min-w-0 items-baseline gap-2">
+                  <h3 className="truncate text-sm font-bold text-primary sm:text-base">
                     {activeItem ? t(activeItem.label) : ""}
                   </h3>
-                  <span className="hidden text-[11px] text-muted-foreground sm:inline">
+                  <span className="hidden truncate text-[11px] text-muted-foreground sm:inline">
                     · {t(view.subtitle)}
                   </span>
                 </div>
-                <span className="rounded-md bg-gold/20 px-2 py-0.5 text-[11px] font-bold text-primary tabular-nums md:hidden">
+                <span className="shrink-0 rounded-md bg-gold/20 px-2 py-0.5 text-[11px] font-bold text-primary tabular-nums md:hidden">
                   {t(view.mobileBadge)}
                 </span>
               </div>
 
-              {/* 3-Column Compact Stats Grid (6 cards in 2 tight rows) */}
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              {/* 2-Column Mobile / 3-Column Tablet+ Stats Grid */}
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2">
                 {view.stats.map((stat) => (
                   <article
                     key={stat.label.en}
@@ -475,7 +475,7 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
                       </span>
                       <ArrowUpRight className="size-3 text-gold" />
                     </div>
-                    <p className="mt-1 truncate text-[10px] leading-tight text-muted-foreground sm:text-[11px]">
+                    <p className="mt-1 text-[11px] leading-tight text-muted-foreground">
                       {t(stat.label)}
                     </p>
                     <p className="mt-0.5 text-sm font-extrabold text-primary tabular-nums sm:text-base md:text-lg">
@@ -485,7 +485,7 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
                 ))}
               </div>
 
-              {/* Compact Chart + Contextual Summary fitting inside tablet height */}
+              {/* Compact Chart + Contextual Summary */}
               <div className="mt-2 grid min-h-0 flex-1 gap-2 md:grid-cols-[1.55fr_0.75fr] md:gap-2.5">
                 <div className="flex min-w-0 flex-col justify-between rounded-lg border border-[#E6DFD3] bg-background p-2.5 sm:p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -564,6 +564,24 @@ export function DashboardPreview({ embedded = false }: { embedded?: boolean } = 
                     <strong className="text-primary tabular-nums">
                       {values[selected]} {t(view.chartUnit)}
                     </strong>
+                  </p>
+                </div>
+
+                {/* Mobile Compact Highlight Bar */}
+                <div className="flex items-center justify-between gap-3 rounded-lg bg-forest px-3 py-2.5 text-forest-foreground md:hidden">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <SummaryIcon className="size-4 shrink-0 text-gold" />
+                    <div className="min-w-0">
+                      <p className="truncate text-[11px] font-semibold text-gold">
+                        {t(view.highlightLabel)}
+                      </p>
+                      <p className="text-[10px] text-forest-foreground/65">
+                        {t(text("नमुना आकडे · हमी नाही", "नमूना आंकड़े", "Sample figures only"))}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="shrink-0 text-lg font-extrabold text-gold tabular-nums">
+                    {view.highlightValue}
                   </p>
                 </div>
 

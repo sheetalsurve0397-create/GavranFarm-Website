@@ -141,14 +141,14 @@ export function HeroShowcase() {
           <div className="living-sunlight-wash absolute inset-0 z-[2]" aria-hidden="true" />
           <div className="farm-hero-visual-shade z-[3]" aria-hidden="true" />
 
-          <div className="absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-5 sm:right-6">
+          <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 sm:top-5 sm:right-6 sm:gap-2">
             <button
               type="button"
               onClick={() =>
                 setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
               }
               aria-label={t(text("मागील फोटो", "पिछली तस्वीर", "Previous slide"))}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex size-8 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:size-9"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -156,7 +156,7 @@ export function HeroShowcase() {
               type="button"
               onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
               aria-label={t(text("पुढील फोटो", "अगली तस्वीर", "Next slide"))}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex size-8 items-center justify-center rounded-full border border-gold/45 bg-forest-deep/75 text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:size-9"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -169,7 +169,7 @@ export function HeroShowcase() {
                   ? t(text("स्लाईडशो सुरू करा", "स्लाइडशो चलाएं", "Play slideshow"))
                   : t(text("स्लाईडशो थांबवा", "स्लाइडशो रोकें", "Pause slideshow"))
               }
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/55 bg-forest-deep/80 px-3.5 text-xs font-bold text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/55 bg-forest-deep/80 px-2.5 text-[11px] font-bold text-gold shadow-soft backdrop-blur-sm transition-colors hover:bg-forest-deep hover:text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-9 sm:px-3.5 sm:text-xs"
             >
               <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
               <span className="sr-only">
@@ -182,11 +182,11 @@ export function HeroShowcase() {
         {/* Bottom-Left Overlaid Copy over Dark Forest Green Gradient */}
         <div className="agri-wrap farm-hero-copy">
           <div className="animate-rise max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-forest-deep/70 px-3 py-1 text-xs font-semibold text-gold backdrop-blur-xs sm:text-sm">
-              <Sprout className="size-4" /> GavRan Farm ·{" "}
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-forest-deep/70 px-2.5 py-0.5 text-[11px] font-semibold text-gold backdrop-blur-xs sm:gap-2 sm:px-3 sm:py-1 sm:text-sm">
+              <Sprout className="size-3.5 sm:size-4" /> GavRan Farm ·{" "}
               {t(text("स्मार्ट कुक्कुटपालन", "स्मार्ट पोल्ट्री", "Smart poultry"))}
             </p>
-            <h1 className="mt-4 max-w-3xl text-[#FAF7F0] drop-shadow-sm [text-wrap:balance]">
+            <h1 className="mt-2.5 max-w-3xl text-[#FAF7F0] drop-shadow-sm [text-wrap:balance] sm:mt-4">
               {lang === "mr" ? (
                 <>
                   गावरान कुक्कुटपालनाचा{" "}
@@ -203,7 +203,7 @@ export function HeroShowcase() {
                 </>
               )}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#FAF7F0]/90 sm:text-lg">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#FAF7F0]/90 sm:mt-4 sm:text-lg">
               {t(
                 text(
                   "प्रगत तंत्रज्ञानाच्या मदतीने आपल्या गावरान फार्मचे स्मार्ट व्यवस्थापन करा आणि शुद्ध गावरान उत्पादने थेट ग्राहकांपर्यंत पोहोचवा.",
@@ -212,10 +212,10 @@ export function HeroShowcase() {
                 ),
               )}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
               <Link
                 to="/plans"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#FAF7F0]/50 bg-[#0D2B1D]/55 px-5 text-sm font-bold text-[#FAF7F0] backdrop-blur-xs transition-colors hover:border-[#F4C95D] hover:bg-[#0D2B1D]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#FAF7F0]/50 bg-[#0D2B1D]/60 px-4 text-xs font-bold text-[#FAF7F0] backdrop-blur-xs transition-colors hover:border-[#F4C95D] hover:bg-[#0D2B1D]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-11 sm:px-5 sm:text-sm"
               >
                 <span>{t(text("PRO प्लॅन्स पहा", "PRO प्लान देखें", "Explore PRO Plans"))}</span>
                 <ArrowRight className="size-4" />

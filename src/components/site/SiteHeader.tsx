@@ -95,8 +95,13 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 xl:hidden">
-          <Button asChild variant="gold" size="sm" className="font-bold shadow-soft">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
+          <Button
+            asChild
+            variant="gold"
+            size="sm"
+            className="h-8 px-2.5 text-xs font-bold shadow-soft sm:h-9 sm:px-3 sm:text-sm"
+          >
             <a href={APP_SITE_URL} target="_blank" rel="noopener noreferrer">
               <span>{t(text("ॲप उघडा", "ऐप खोलें", "Open App"))}</span>
               <ArrowUpRight className="size-3.5" />
@@ -107,8 +112,13 @@ export function SiteHeader() {
           </div>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" aria-label="Menu" className="bg-card/80">
-                <Menu />
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Menu"
+                className="size-9 bg-card/80 sm:size-10"
+              >
+                <Menu className="size-4 sm:size-5" />
               </Button>
             </SheetTrigger>
             <SheetContent className="w-[min(360px,90vw)] bg-[#FAF7F0]">

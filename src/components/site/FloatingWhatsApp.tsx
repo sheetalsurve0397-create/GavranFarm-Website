@@ -29,7 +29,7 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-[#F4C95D]/80 bg-[#1B8A4B] px-4 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-6px_rgba(13,43,29,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15733D] hover:shadow-[0_16px_34px_-6px_rgba(13,43,29,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C95D] focus-visible:ring-offset-2 sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-[#F4C95D]/80 bg-[#1B8A4B] p-3 text-sm font-bold text-white shadow-[0_12px_28px_-6px_rgba(13,43,29,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15733D] hover:shadow-[0_16px_34px_-6px_rgba(13,43,29,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C95D] focus-visible:ring-offset-2 sm:right-6 sm:bottom-6 sm:px-4 sm:py-3"
     >
       <WhatsAppIcon className="size-5 shrink-0" />
       <span className="hidden sm:inline">{label}</span>

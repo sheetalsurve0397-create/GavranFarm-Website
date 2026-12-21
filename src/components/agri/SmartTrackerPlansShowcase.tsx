@@ -138,10 +138,10 @@ export function SmartTrackerPlansShowcase() {
       id="pro-plans"
       className="scroll-mt-20 border-b border-[#E6DFD3] bg-[#FAF7F0] py-10 sm:py-14"
     >
-      <div className="agri-wrap space-y-12 sm:space-y-16">
+      <div className="agri-wrap space-y-9 sm:space-y-14">
         {/* 1. PRO Hero Banner Card */}
         <RevealOnScroll>
-          <div className="relative overflow-hidden rounded-3xl border border-[#D99B26]/40 bg-gradient-to-br from-[#0D2B1D] via-[#113524] to-[#16422D] p-7 text-[#FAF7F0] shadow-[0_24px_56px_-18px_rgba(13,43,29,0.45)] sm:p-10 lg:p-12">
+          <div className="relative overflow-hidden rounded-2xl border border-[#D99B26]/40 bg-gradient-to-br from-[#0D2B1D] via-[#113524] to-[#16422D] p-5 text-[#FAF7F0] shadow-[0_24px_56px_-18px_rgba(13,43,29,0.45)] sm:rounded-3xl sm:p-9 lg:p-11">
             <div
               className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-[#D99B26]/20 blur-3xl"
               aria-hidden="true"
@@ -159,7 +159,7 @@ export function SmartTrackerPlansShowcase() {
                   )}
                 </span>
               </p>
-              <h2 className="mt-3 text-3xl leading-[1.24] font-bold text-[#FAF7F0] sm:text-4xl lg:text-[2.75rem] [text-wrap:balance]">
+              <h2 className="mt-2.5 text-2xl leading-[1.26] font-bold text-[#FAF7F0] sm:mt-3 sm:text-4xl lg:text-[2.65rem] [text-wrap:balance]">
                 {t(
                   text(
                     "तुमच्या फार्मची संपूर्ण नोंद, एका सुंदर मराठी डॅशबोर्डवर",
@@ -168,7 +168,7 @@ export function SmartTrackerPlansShowcase() {
                   ),
                 )}
               </h2>
-              <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-[#FAF7F0]/88 sm:text-lg">
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#FAF7F0]/88 sm:mt-3.5 sm:text-lg">
                 {t(
                   text(
                     "इंटरनेट नसतानाही चालणारे, शेतकऱ्यांसाठी सोपे व अचूक हिशोब ठेवणारे PRO ॲप.",
@@ -177,7 +177,7 @@ export function SmartTrackerPlansShowcase() {
                   ),
                 )}
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3.5">
                 <a
                   href="#pro-pricing"
                   onClick={scrollToPricing}

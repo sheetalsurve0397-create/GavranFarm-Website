@@ -161,9 +161,11 @@
   html {
     scroll-behavior: smooth;
     background-color: #FAF7F0;
+    overflow-x: clip;
   }
 
   body {
+    overflow-x: clip;
     background-color: #FAF7F0;
     background-image:
       radial-gradient(ellipse 90% 55% at 50% 0%, rgba(200, 150, 62, 0.06), transparent 65%),
@@ -424,7 +426,7 @@
   color: #0d2b1d;
 }
 .agri-header {
-  height: 80px;
+  height: 76px;
 }
 .agri-chart {
   display: grid;
@@ -465,19 +467,19 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 85vh;
+  min-height: clamp(390px, 56svh, 480px);
   overflow: hidden;
   background-color: #0d2219;
 }
 .farm-hero-copy {
   position: relative;
   z-index: 10;
-  padding-top: 7.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 4.5rem;
+  padding-bottom: 1.5rem;
 }
 .farm-hero-copy h1 {
   max-width: 680px;
-  font-size: 32px;
+  font-size: 27px;
   line-height: 1.2;
 }
 .farm-hero-copy > p {
@@ -511,22 +513,27 @@
     linear-gradient(90deg, rgba(9, 25, 18, 0.72) 0%, rgba(12, 33, 24, 0.34) 48%, transparent 80%);
 }
 @media (min-width: 640px) {
+  .farm-hero {
+    min-height: clamp(470px, 64svh, 580px);
+  }
   .farm-hero-copy {
-    padding-bottom: 3.25rem;
+    padding-top: 6rem;
+    padding-bottom: 2.5rem;
   }
   .farm-hero-copy h1 {
-    font-size: 42px;
+    font-size: 38px;
   }
 }
 @media (min-width: 1024px) {
   .farm-hero {
-    min-height: 86vh;
+    min-height: 78vh;
   }
   .farm-hero-copy {
-    padding-bottom: 4rem;
+    padding-top: 7.5rem;
+    padding-bottom: 3.5rem;
   }
   .farm-hero-copy h1 {
-    font-size: 52px;
+    font-size: 50px;
   }
   .farm-hero-visual video {
     object-position: 62% 35%;
@@ -543,19 +550,19 @@
 }
 @media (max-width: 767px) {
   .agri-wrap {
-    width: calc(100% - 32px);
+    width: calc(100% - 28px);
   }
   .agri-section {
-    padding-block: 32px;
+    padding-block: 28px;
   }
   .agri-title {
-    font-size: 29px;
+    font-size: 25px;
   }
   .agri-hero h1 {
-    font-size: 34px;
+    font-size: 30px;
   }
   .agri-header {
-    height: 78px;
+    height: 64px;
   }
 }
 
