@@ -213,6 +213,18 @@ export function HeroShowcase() {
               )}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
+              <a
+                href="#chicks-prebooking"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#F4C95D] px-4 text-xs font-extrabold text-[#0D2B1D] shadow-[0_12px_28px_-8px_rgba(244,201,93,0.45)] transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-11 sm:px-5 sm:text-sm"
+              >
+                <span>
+                  {t(
+                    text("पिल्ली व इंक्युबेटर बुक करा", "चूज़े व इनक्यूबेटर बुक करें", "Book Chicks & Incubators"),
+                  )}
+                </span>
+                <ArrowRight className="size-4" />
+              </a>
+
               <Link
                 to="/plans"
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#FAF7F0]/50 bg-[#0D2B1D]/60 px-4 text-xs font-bold text-[#FAF7F0] backdrop-blur-xs transition-colors hover:border-[#F4C95D] hover:bg-[#0D2B1D]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-11 sm:px-5 sm:text-sm"

@@ -64,8 +64,9 @@ export const termsSections: LegalSection[] = [
   {
     title: { mr: "उत्पादने आणि चौकशी", hi: "उत्पाद और पूछताछ", en: "Products and enquiries" },
     body: {
-      mr: "उत्पादने सध्या लवकरच उपलब्ध होणार आहेत. WhatsApp चौकशी ही निश्चित ऑर्डर नाही. किंमत, उपलब्धता, वितरण आणि लागू अटी खरेदीपूर्वी थेट आमच्याकडून निश्चित करा. E-Book खरेदीसाठी बाहेरील Razorpay लिंक उघडते; पेमेंटपूर्वी उत्पादन व रक्कम तपासा. मराठी E-Book (PDF) हे डिजिटल उत्पादन असल्याने पेमेंट पूर्ण होऊन फाईल मिळाल्यानंतर पैसे परत (Refund) दिले जाणार नाहीत. तांत्रिक मदतीसाठी WhatsApp +91 9185266472 वर संपर्क साधा. ई-बुकमधील सर्व मजकूर GavRan Farm च्या मालकीचा असून त्याची PDF फॉरवर्ड करणे, कॉपी करणे किंवा पुनर्विक्री करणे कायदेशीर गुन्हा असेल.",
-      en: "Products are currently coming soon. A WhatsApp enquiry is not a confirmed order. Confirm prices, availability, delivery and applicable purchase terms directly with us before buying. E-book purchases open an external Razorpay link; confirm the product and amount before paying. Since the Marathi E-Book (PDF) is a digital product, no refunds will be given once payment is completed and the file has been delivered. For technical support, contact WhatsApp +91 9185266472. All content in the e-book is owned by GavRan Farm; forwarding, copying or reselling the PDF is a legal offence.",
+      mr: "पिल्ली प्री-बुकिंग (सोनाली, कावेरी, प्युअर गावरान) आणि थर्माकोल अंडी उबवणी यंत्र (६० व १२० अंडी क्षमता) यांची ऑर्डर / चौकशी सुरू आहे; देशी कोंबड्या व शुद्ध देशी अंडी लवकरच उपलब्ध होणार आहेत. WhatsApp चौकशी किंवा प्री-बुकिंग नोंदणी ही आमच्या टीमकडून पुष्टी मिळेपर्यंत अंतिम ऑर्डर मानली जात नाही. किंमत, उपलब्धता व वितरण खरेदीपूर्वी थेट आमच्याकडून निश्चित करा. E-Book खरेदीसाठी बाहेरील Razorpay लिंक उघडते; पेमेंटपूर्वी उत्पादन व रक्कम तपासा. मराठी E-Book (PDF) हे डिजिटल उत्पादन असल्याने पेमेंट पूर्ण होऊन फाईल मिळाल्यानंतर पैसे परत (Refund) दिले जाणार नाहीत. तांत्रिक मदतीसाठी WhatsApp +91 9185266472 वर संपर्क साधा. ई-बुकमधील सर्व मजकूर GavRan Farm च्या मालकीचा असून त्याची PDF फॉरवर्ड करणे, कॉपी करणे किंवा पुनर्विक्री करणे कायदेशीर गुन्हा असेल.",
+      hi: "चूज़े प्री-बुकिंग (सोनाली, कावेरी, प्योर गावरान) और थर्माकोल अंडा इनक्यूबेटर (६० व १२० अंडा क्षमता) के ऑर्डर / पूछताछ शुरू हैं; देशी मुर्गियाँ और शुद्ध देशी अंडे जल्द उपलब्ध होंगे। WhatsApp पूछताछ या प्री-बुकिंग पंजीकरण हमारी टीम की पुष्टि तक अंतिम ऑर्डर नहीं माना जाता। कीमत, उपलब्धता व डिलीवरी खरीद से पहले सीधे हमसे निश्चित करें।",
+      en: "Chicks pre-booking (Sonali, Kaveri, Pure Gavran) and Thermocol Egg Incubators (60 & 120 egg capacity) are open for booking and enquiry; desi chickens and pure desi eggs are coming soon. A WhatsApp enquiry or pre-booking submission is not a final order until confirmed by our team. Confirm prices, availability, and delivery terms directly with us before buying. E-book purchases open an external Razorpay link; confirm the product and amount before paying. Since the Marathi E-Book (PDF) is a digital product, no refunds will be given once payment is completed and the file has been delivered. For technical support, contact WhatsApp +91 9185266472. All content in the e-book is owned by GavRan Farm; forwarding, copying or reselling the PDF is a legal offence.",
     },
   },
   {
@@ -150,14 +151,14 @@ export const refundSections: LegalSection[] = [
   },
   {
     title: {
-      mr: "आगामी फार्म उत्पादने व चौकशी",
-      hi: "आगामी फार्म उत्पाद और पूछताछ",
-      en: "Upcoming farm products & enquiries",
+      mr: "फार्म उत्पादने, पिल्ली प्री-बुकिंग व चौकशी",
+      hi: "फार्म उत्पाद, चूज़े प्री-बुकिंग और पूछताछ",
+      en: "Farm products, chicks pre-booking & enquiries",
     },
     body: {
-      mr: `देशी कोंबड्या, अंडी आणि पिल्ले ही आगामी उत्पादने आहेत; WhatsApp वरील चौकशी ही निश्चित ऑर्डर मानली जात नाही. पत्ता: ${FARM_ADDRESS.mr}.`,
-      hi: `देशी मुर्गियाँ, अंडे और चूज़े आगामी उत्पाद हैं; WhatsApp पूछताछ को पक्का ऑर्डर नहीं माना जाता। पता: ${FARM_ADDRESS.hi}.`,
-      en: `Desi chickens, eggs and chicks are upcoming farm products; a WhatsApp enquiry is not a confirmed order. Address: ${FARM_ADDRESS.en}.`,
+      mr: `पिल्ली प्री-बुकिंग व थर्माकोल इंक्युबेटर (६० / १२० अंडी क्षमता) साठी ऑर्डर व चौकशी सुरू आहे; देशी कोंबड्या व शुद्ध देशी अंडी लवकरच उपलब्ध होतील. WhatsApp वरील चौकशी किंवा प्री-बुकिंग ही आमच्या टीमकडून पुष्टी मिळेपर्यंत निश्चित ऑर्डर मानली जात नाही. पत्ता: ${FARM_ADDRESS.mr}.`,
+      hi: `चूज़े प्री-बुकिंग व थर्माकोल इनक्यूबेटर (६० / १२० अंडा क्षमता) के लिए ऑर्डर और पूछताछ शुरू है; देशी मुर्गियाँ व शुद्ध देशी अंडे जल्द उपलब्ध होंगे। WhatsApp पूछताछ या प्री-बुकिंग हमारी टीम की पुष्टि तक पक्का ऑर्डर नहीं माना जाता। पता: ${FARM_ADDRESS.hi}.`,
+      en: `Chicks pre-booking and Thermocol Egg Incubator (60 / 120 egg capacity) enquiries are open; desi chickens and pure desi eggs are coming soon. A WhatsApp enquiry or pre-booking is not a confirmed order until verified by our team. Address: ${FARM_ADDRESS.en}.`,
     },
   },
 ];

@@ -443,9 +443,9 @@ export function ThreePillarsSection() {
               <span className="inline-block max-w-full rounded-full border border-gold/55 bg-[#0D2B1D]/90 px-3 py-1 text-[11px] font-bold leading-tight tracking-wide text-gold shadow-soft backdrop-blur-sm">
                 {t(
                   text(
-                    "वाडीकोतावडे · सातारा (लवकरच येत आहे)",
-                    "वाडीकोतावडे · सातारा (जल्द आ रहा है)",
-                    "Wadikotawade · Satara (Coming Soon)",
+                    "वाडीकोतावडे · सातारा (प्री-बुकिंग सुरू)",
+                    "वाडीकोतावडे · सातारा (प्री-बुकिंग शुरू)",
+                    "Wadikotawade · Satara (Pre-Booking Open)",
                   ),
                 )}
               </span>

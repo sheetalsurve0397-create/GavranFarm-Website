@@ -96,14 +96,14 @@ export function FiveStepTimeline() {
   return (
     <section
       id="timeline"
-      className="agri-section scroll-mt-24 border-b border-[#E6DFD3] bg-[#FAF7F0]"
+      className="farm-emerald-canvas agri-section scroll-mt-24 border-y border-[#F4C95D]/30 text-[#FAF7F0]"
     >
       <div className="agri-wrap" ref={containerRef}>
         <div className="mx-auto mb-6 max-w-2xl text-center sm:mb-7">
-          <p className="agri-kicker">
+          <p className="agri-kicker text-[#F4C95D]">
             {t(text("टप्प्याटप्प्याने प्रगती", "चरण-दर-चरण प्रगति", "STEP-BY-STEP ROADMAP"))}
           </p>
-          <h2 className="agri-title mt-1.5 [text-wrap:balance]">
+          <h2 className="agri-title mt-1.5 text-[#FAF7F0] [text-wrap:balance]">
             {t(
               text(
                 "शून्यापासून यशस्वी फार्मपर्यंत — 5 टप्पे",
@@ -112,7 +112,7 @@ export function FiveStepTimeline() {
               ),
             )}
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-2 text-sm text-[#FAF7F0]/80 sm:text-base">
             {t(
               text(
                 "योग्य ज्ञानापासून थेट नफ्यापर्यंतचा व्यावहारिक आणि पारदर्शक प्रवास.",
@@ -127,11 +127,11 @@ export function FiveStepTimeline() {
           {/* Connecting progress line on desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-[#E6DFD3] lg:block"
+            className="pointer-events-none absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-[#FAF7F0]/15 lg:block"
           >
             <div
               className={cn(
-                "h-full origin-left bg-[#D99B26] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "h-full origin-left bg-[#F4C95D] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 illuminated ? "scale-x-100" : "scale-x-0",
               )}
             />
@@ -144,10 +144,10 @@ export function FiveStepTimeline() {
                 <li
                   key={step.no}
                   className={cn(
-                    "card-lift-glow relative flex flex-col rounded-2xl border bg-[#0D2B1D] p-4 shadow-lift transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
+                    "card-lift-glow relative flex flex-col rounded-2xl border bg-[#FAF7F0]/[0.06] p-4 backdrop-blur-xs shadow-[0_18px_38px_-14px_rgba(4,12,9,0.55)] transition-[opacity,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-5",
                     illuminated
-                      ? `translate-y-0 border-[#D99B26] opacity-100 ${STEP_DELAYS[index] ?? "delay-0"}`
-                      : "translate-y-4 border-[#D99B26]/60 opacity-90 delay-0",
+                      ? `translate-y-0 border-[#F4C95D]/45 opacity-100 ${STEP_DELAYS[index] ?? "delay-0"}`
+                      : "translate-y-4 border-[#F4C95D]/25 opacity-90 delay-0",
                     isFifth &&
                       "col-span-2 text-center sm:items-center lg:col-span-1 lg:items-stretch lg:text-left",
                   )}
@@ -158,7 +158,7 @@ export function FiveStepTimeline() {
                       isFifth && "w-full justify-center gap-3 lg:justify-between",
                     )}
                   >
-                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#F4C95D] bg-[#D99B26] font-display text-sm font-extrabold text-[#0D2B1D] shadow-sm tabular-nums sm:size-11">
+                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#F4C95D] bg-[#F4C95D] font-display text-sm font-extrabold text-[#0D2B1D] shadow-sm tabular-nums sm:size-11">
                       {step.no}
                     </span>
                     <span className="text-xs font-bold text-[#F4C95D] tabular-nums">
@@ -169,7 +169,7 @@ export function FiveStepTimeline() {
                   <h3 className="mt-4 text-base font-bold leading-snug text-[#FFFFFF] sm:text-lg">
                     {t(step.title)}
                   </h3>
-                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#E8E4D9] sm:text-sm">
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#E8E4D9]/90 sm:text-sm">
                     {t(step.desc)}
                   </p>
                 </li>

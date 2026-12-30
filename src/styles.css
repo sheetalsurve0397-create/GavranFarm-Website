@@ -798,6 +798,45 @@ progress::-moz-progress-bar {
     12px 18px;
 }
 
+.mobile-menu-canvas,
+.farm-emerald-canvas {
+  background-color: #0d2b1d;
+  background-image:
+    radial-gradient(ellipse 90% 42% at 96% 4%, rgba(244, 201, 93, 0.2), transparent 68%),
+    radial-gradient(ellipse 85% 48% at 4% 96%, rgba(44, 118, 86, 0.28), transparent 70%),
+    radial-gradient(rgba(244, 201, 93, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(250, 247, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(162deg, #143b29 0%, #0d2b1d 48%, #071911 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    24px 24px,
+    38px 38px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    12px 18px,
+    0 0;
+}
+
+.warm-sand-canvas {
+  background-color: #f6efe1;
+  background-image:
+    radial-gradient(ellipse 85% 50% at 15% 10%, rgba(244, 201, 93, 0.16), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 88% 85%, rgba(22, 66, 45, 0.07), transparent 65%),
+    radial-gradient(rgba(140, 97, 18, 0.05) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    26px 26px;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
+}
+
 .pillar-glass-card {
   background: linear-gradient(155deg, #16382b 0%, #0c2118 100%);
   box-shadow:

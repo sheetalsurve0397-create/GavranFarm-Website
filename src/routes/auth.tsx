@@ -111,13 +111,19 @@ function AuthPage() {
               type="tel"
               inputMode="numeric"
               autoComplete="tel-national"
-              placeholder="9876543210"
+              placeholder={t(
+                text(
+                  "10 अंकी मोबाईल नंबर टाका",
+                  "10 अंकों का मोबाइल नंबर डालें",
+                  "Enter 10-digit mobile number",
+                ),
+              )}
               value={cleanMobile}
               onChange={(e) => {
                 setMobile(normalizeIndianMobile(e.target.value));
                 if (error) setError(null);
               }}
-              className="h-11 border-0 bg-transparent text-base font-bold tracking-wider tabular-nums shadow-none focus-visible:ring-0"
+              className="h-11 border-0 bg-transparent text-base font-bold tracking-wider tabular-nums shadow-none placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:text-muted-foreground/80 focus-visible:ring-0"
             />
           </div>
           {error && <p className="text-xs font-semibold text-destructive">{error}</p>}

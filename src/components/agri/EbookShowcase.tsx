@@ -29,7 +29,7 @@ export function EbookShowcase() {
   return (
     <section
       id="ebook"
-      className="agri-section scroll-mt-24 overflow-x-clip border-b border-border bg-background"
+      className="warm-sand-canvas agri-section scroll-mt-24 overflow-x-clip border-b border-border"
     >
       <RevealOnScroll className="agri-wrap">
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">

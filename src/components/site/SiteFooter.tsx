@@ -18,7 +18,7 @@ export function SiteFooter() {
   const { lang } = useLang();
 
   return (
-    <footer className="bg-forest text-forest-foreground">
+    <footer className="farm-emerald-canvas border-t-2 border-[#F4C95D]/40 text-forest-foreground">
       <div className="agri-wrap py-8 sm:py-11">
         <div className="flex flex-col gap-3 border-b border-forest-foreground/15 pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pb-6">
           <div className="flex items-center gap-3">
@@ -78,6 +78,17 @@ export function SiteFooter() {
                       "PRO प्लॅन्स (₹99 / ₹799)",
                       "PRO प्लान (₹99 / ₹799)",
                       "PRO Plans (₹99 / ₹799)",
+                    ),
+                  )}
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="hover:text-gold hover:underline">
+                  {t(
+                    text(
+                      "पिल्ली व इंक्युबेटर (प्री-बुकिंग)",
+                      "चूज़े व इनक्यूबेटर (प्री-बुकिंग)",
+                      "Chicks & Incubators (Pre-Booking)",
                     ),
                   )}
                 </Link>

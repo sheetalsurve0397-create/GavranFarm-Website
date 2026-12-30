@@ -1,7 +1,9 @@
 import { ContactLinks } from "@/components/agri/ContactLinks";
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, MapPin, MessageCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { THERMOCOL_INCUBATOR_MODELS } from "@/components/agri/IncubatorOrderDialog";
+import { CHICK_BREEDS } from "@/components/agri/UpcomingChicksPreBooking";
 import { PageBanner } from "@/components/site/PageBanner";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
@@ -44,29 +46,41 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+const enquiryProducts = [
+  ...CHICK_BREEDS.map((b) => ({ id: b.id, name: b.title })),
+  ...THERMOCOL_INCUBATOR_MODELS.map((m) => ({ id: m.id, name: m.title })),
+  ...products
+    .filter((item) => item.id === "desi-hens" || item.id === "desi-eggs")
+    .map((item) => ({
+      id: item.id,
+      name: {
+        mr: `${item.name.mr} (लवकरच येत आहे)`,
+        hi: `${item.name.hi ?? item.name.mr} (जल्द आ रहा है)`,
+        en: `${item.name.en} (Coming Soon)`,
+      },
+    })),
+];
+
 function ContactPage() {
   const t = useT();
   const { lang } = useLang();
   const [name, setName] = useState("");
   const [village, setVillage] = useState("");
-  const [product, setProduct] = useState(products[0]?.id ?? "");
+  const [product, setProduct] = useState(enquiryProducts[0]?.id ?? "");
   const [message, setMessage] = useState("");
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const p = products.find((x) => x.id === product);
-    const text = [
-      "नमस्कार GavRan Farm,",
-      `फार्म पत्ता: ${FARM_ADDRESS.mr}`,
-      name && `नाव: ${name}`,
-      village && `गाव: ${village}`,
-      p && `उत्पादन: ${p.name.mr} (${p.name.en})`,
-      message && `संदेश: ${message}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
-  };
+  const selectedProduct = enquiryProducts.find((x) => x.id === product);
+  const enquiryText = [
+    "नमस्कार GavRan Farm,",
+    `फार्म पत्ता: ${FARM_ADDRESS.mr}`,
+    name.trim() && `नाव: ${name.trim()}`,
+    village.trim() && `गाव: ${village.trim()}`,
+    selectedProduct && `उत्पादन: ${selectedProduct.name.mr} (${selectedProduct.name.en})`,
+    message.trim() && `संदेश: ${message.trim()}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const enquiryWhatsappUrl = whatsappLink(enquiryText);
 
   return (
     <>
@@ -78,7 +92,7 @@ function ContactPage() {
           en: "We look forward to hearing from you!",
         })}
       />
-      <section className="bg-[#FAF7F0] py-16 md:py-20">
+      <section className="warm-sand-canvas py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_1.3fr] lg:px-6">
           <div className="space-y-4">
             <div className="rounded-3xl border border-[#D99B26] bg-[#F3EDE2] p-6 shadow-soft">
@@ -130,10 +144,7 @@ function ContactPage() {
             </div>
           </div>
 
-          <form
-            onSubmit={onSubmit}
-            className="space-y-5 rounded-[2rem] border border-[#D99B26] bg-[#0D2B1D] p-7 text-[#FAF7F0] shadow-lift md:p-9"
-          >
+          <div className="space-y-5 rounded-[2rem] border border-[#D99B26] bg-[#0D2B1D] p-7 text-[#FAF7F0] shadow-lift md:p-9">
             <div>
               <h2 className="text-3xl font-bold text-white">
                 {t({ mr: "चौकशी पाठवा", hi: "पूछताछ भेजें", en: "Send an Enquiry" })}
@@ -186,7 +197,7 @@ function ContactPage() {
                 onChange={(e) => setProduct(e.target.value)}
                 className="h-11 w-full rounded-md border border-[#D99B26]/60 bg-[#FAF7F0] px-3 text-base text-[#0D2B1D] shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D99B26]"
               >
-                {products.map((p) => (
+                {enquiryProducts.map((p) => (
                   <option key={p.id} value={p.id}>
                     {t(p.name)}
                   </option>
@@ -207,14 +218,16 @@ function ContactPage() {
               />
             </div>
             <Button
-              type="submit"
+              asChild
               size="xl"
-              className="w-full rounded-xl border border-[#E8C57B]/70 bg-[#D99B26] font-bold text-[#0D2B1D] shadow-[0_12px_28px_-10px_rgba(200,150,62,0.55)] transition-all hover:bg-[#D99B26]"
+              className="w-full rounded-xl border border-[#E8C57B]/70 bg-[#D99B26] font-bold text-[#0D2B1D] shadow-[0_12px_28px_-10px_rgba(200,150,62,0.55)] transition-all hover:bg-[#F4C95D]"
             >
-              <WhatsAppIcon className="size-5" />{" "}
-              {t({ mr: "WhatsApp वर पाठवा", hi: "WhatsApp पर भेजें", en: "Send on WhatsApp" })}
+              <a href={enquiryWhatsappUrl} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="size-5" />{" "}
+                {t({ mr: "WhatsApp वर पाठवा", hi: "WhatsApp पर भेजें", en: "Send on WhatsApp" })}
+              </a>
             </Button>
-          </form>
+          </div>
         </div>
       </section>
     </>

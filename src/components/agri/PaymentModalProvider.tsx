@@ -199,9 +199,9 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
       setError(
         t(
           text(
-            "कृपया योग्य 10-अंकी मोबाईल नंबर टाका (उदा. 9876543210).",
-            "कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें (उदा. 9876543210)।",
-            "Please enter a valid 10-digit mobile number (e.g. 9876543210).",
+            "कृपया योग्य 10-अंकी मोबाईल नंबर टाका.",
+            "कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।",
+            "Please enter a valid 10-digit mobile number.",
           ),
         ),
       );
@@ -284,14 +284,20 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
                       autoComplete="tel-national"
                       autoFocus
                       maxLength={14}
-                      placeholder="9876543210"
+                      placeholder={t(
+                        text(
+                          "10 अंकी मोबाईल नंबर टाका",
+                          "10 अंकों का मोबाइल नंबर डालें",
+                          "Enter 10-digit mobile number",
+                        ),
+                      )}
                       value={cleanMobile}
                       onChange={(e) => {
                         const next = normalizeIndianMobile(e.target.value);
                         setMobile(next);
                         if (error) setError(null);
                       }}
-                      className="h-12 border-0 bg-transparent px-3.5 text-lg font-bold tracking-wider text-[#0D2B1D] tabular-nums shadow-none focus-visible:ring-0"
+                      className="h-12 border-0 bg-transparent px-3.5 text-lg font-bold tracking-wider text-[#0D2B1D] tabular-nums shadow-none placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:text-[#465B50]/70 focus-visible:ring-0"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 text-xs">

@@ -117,3 +117,49 @@ export function productInquiryMessage(name: T, lang: Lang): string {
       return `Hello GavRan Farm, I would like to enquire about "${productName}". Could you please share its price, details, and current availability? Thank you!`;
   }
 }
+
+export type ChickPreBookingPayload = {
+  fullName: string;
+  mobile: string;
+  breedLabel: string;
+  ageLabel: string;
+  quantity: number;
+  location: string;
+};
+
+export function chicksPreBookingMessage(booking: ChickPreBookingPayload): string {
+  return [
+    "नमस्कार GavRan Farm! मला पिल्लांची प्री-बुकिंग नोंदणी करायची आहे.",
+    "",
+    `👤 शेतकऱ्याचे नाव: ${booking.fullName}`,
+    `📱 मोबाईल नंबर: +91 ${booking.mobile}`,
+    `🐣 पिल्लांची जात: ${booking.breedLabel}`,
+    `📅 पिल्लांचे वय: ${booking.ageLabel}`,
+    `🔢 पिल्लांची संख्या: ${booking.quantity} पिल्ले`,
+    `📍 गाव / तालुका / जिल्हा: ${booking.location}`,
+    "",
+    "कृपया पुढील बॅच उपलब्धता व दर कळवावेत. धन्यवाद!",
+  ].join("\n");
+}
+
+export type IncubatorOrderPayload = {
+  fullName: string;
+  mobile: string;
+  modelLabel: string;
+  quantity: number;
+  location: string;
+};
+
+export function incubatorOrderMessage(order: IncubatorOrderPayload): string {
+  return [
+    "नमस्कार GavRan Farm! मला थर्माकोल अंडी उबवणी यंत्र (Thermocol Egg Incubator) ऑर्डर / चौकशी करायची आहे.",
+    "",
+    `👤 ग्राहकाचे नाव: ${order.fullName}`,
+    `📱 मोबाईल नंबर: +91 ${order.mobile}`,
+    `📦 इंक्युबेटर मॉडेल: ${order.modelLabel}`,
+    `🔢 नग संख्या: ${order.quantity} नग`,
+    `📍 गाव / तालुका / जिल्हा: ${order.location}`,
+    "",
+    "कृपया किंमत, डिलिव्हरी आणि उपलब्धता कळवावी. धन्यवाद!",
+  ].join("\n");
+}

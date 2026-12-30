@@ -1,9 +1,13 @@
+import { Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { HeroShowcase } from "@/components/agri/HeroShowcase";
 import { FiveStepTimeline } from "@/components/agri/FiveStepTimeline";
+import { FaqList, SectionTitle } from "@/components/agri/Sections";
 import { ThreePillarsSection } from "@/components/agri/ThreePillarsSection";
+import { UpcomingChicksPreBooking } from "@/components/agri/UpcomingChicksPreBooking";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
+import { Reviews } from "@/components/site/Reviews";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/site";
@@ -46,8 +50,31 @@ function Home() {
     <>
       <HeroShowcase />
       <ThreePillarsSection />
+      <UpcomingChicksPreBooking />
       <FiveStepTimeline />
-      <section className="agri-section border-t border-[#E6DFD3] bg-[#FAF7F0]">
+      <section className="warm-sand-canvas agri-section border-b border-[#E6DFD3]">
+        <RevealOnScroll className="agri-wrap">
+          <Suspense fallback={null}>
+            <Reviews />
+          </Suspense>
+        </RevealOnScroll>
+      </section>
+      <section className="agri-section border-b border-[#E6DFD3] bg-[#FAF7F0]">
+        <RevealOnScroll className="agri-wrap max-w-4xl">
+          <SectionTitle
+            kicker={t(text("मदत व मार्गदर्शन", "मदद व मार्गदर्शन", "HELP & GUIDANCE"))}
+            title={t(
+              text(
+                "तुमचे प्रश्न. स्पष्ट उत्तरे.",
+                "आपके सवाल। स्पष्ट जवाब।",
+                "Your questions. Clear answers.",
+              ),
+            )}
+          />
+          <FaqList />
+        </RevealOnScroll>
+      </section>
+      <section className="agri-section bg-[#FAF7F0]">
         <RevealOnScroll className="agri-wrap">
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#F4C95D]/45 bg-[#0D2B1D] p-6 text-[#FAF7F0] shadow-lift sm:p-9 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
