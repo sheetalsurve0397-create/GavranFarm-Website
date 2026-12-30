@@ -52,7 +52,7 @@ function Home() {
       <ThreePillarsSection />
       <UpcomingChicksPreBooking />
       <FiveStepTimeline />
-      <section className="warm-sand-canvas agri-section border-b border-[#E6DFD3]">
+      <section className="border-b border-[#E6DFD3] bg-white py-9 sm:py-11">
         <RevealOnScroll className="agri-wrap">
           <Suspense fallback={null}>
             <Reviews />

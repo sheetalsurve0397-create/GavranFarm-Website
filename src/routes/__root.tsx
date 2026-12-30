@@ -22,6 +22,7 @@ import { FloatingWhatsApp } from "../components/site/FloatingWhatsApp";
 import { WhatsAppIcon } from "../components/site/WhatsAppIcon";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PaymentModalProvider } from "../components/agri/PaymentModalProvider";
+import { FirebaseAuthProvider } from "../lib/firebase-auth";
 
 function NotFoundComponent() {
   return (
@@ -207,18 +208,20 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LanguageProvider>
-        <PaymentModalProvider>
-          <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
-            <SiteHeader />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <SiteFooter />
-            <FloatingWhatsApp />
-          </div>
-        </PaymentModalProvider>
-      </LanguageProvider>
+      <FirebaseAuthProvider>
+        <LanguageProvider>
+          <PaymentModalProvider>
+            <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
+              <SiteHeader />
+              <main className="flex-1">
+                <Outlet />
+              </main>
+              <SiteFooter />
+              <FloatingWhatsApp />
+            </div>
+          </PaymentModalProvider>
+        </LanguageProvider>
+      </FirebaseAuthProvider>
     </QueryClientProvider>
   );
 }

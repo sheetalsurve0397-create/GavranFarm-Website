@@ -44,7 +44,7 @@ function AboutPage() {
       <AboutShowcase id="about-page" />
       <section
         id="reviews"
-        className="scroll-mt-24 agri-section border-t border-[#E6DFD3] bg-[#F3EDE2]/60"
+        className="scroll-mt-24 border-t border-[#E6DFD3] bg-white py-9 sm:py-11"
       >
         <RevealOnScroll className="agri-wrap">
           <Suspense fallback={null}>

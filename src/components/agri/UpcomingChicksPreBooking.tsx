@@ -3,6 +3,8 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   MapPin,
   Phone,
   ShieldCheck,
@@ -20,6 +22,12 @@ import {
   type IncubatorModelId,
 } from "@/components/agri/IncubatorOrderDialog";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import {
   Dialog,
   DialogContent,
@@ -515,6 +523,20 @@ export function UpcomingChicksPreBooking() {
   const [incubatorOpen, setIncubatorOpen] = useState(false);
   const [selectedBreed, setSelectedBreed] = useState<ChickBreedId>("sonali");
   const [selectedIncubatorModel, setSelectedIncubatorModel] = useState<IncubatorModelId>("60_eggs");
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const onSelect = () => setActiveSlide(carouselApi.selectedScrollSnap());
+    onSelect();
+    carouselApi.on("select", onSelect);
+    carouselApi.on("reInit", onSelect);
+    return () => {
+      carouselApi.off("select", onSelect);
+      carouselApi.off("reInit", onSelect);
+    };
+  }, [carouselApi]);
 
   const openModalForBreed = (breedId: ChickBreedId) => {
     setSelectedBreed(breedId);
@@ -525,6 +547,35 @@ export function UpcomingChicksPreBooking() {
     setSelectedIncubatorModel(modelId);
     setIncubatorOpen(true);
   };
+
+  const sliderItems = [
+    ...CHICK_BREEDS.map((breed) => ({
+      kind: "breed" as const,
+      id: breed.id,
+      image: breed.image,
+      imageAlt: breed.imageAlt,
+      badge: text("प्री-बुकिंग सुरू", "प्री-बुकिंग शुरू", "Pre-Booking Open"),
+      tag: breed.tag,
+      title: breed.title,
+      description: breed.description,
+      metaNote: breed.availability,
+      cta: text("प्री-बुकिंग करा →", "प्री-बुकिंग करें →", "Pre-Book Now →"),
+      onAction: () => openModalForBreed(breed.id),
+    })),
+    ...THERMOCOL_INCUBATOR_MODELS.map((model) => ({
+      kind: "incubator" as const,
+      id: model.id,
+      image: model.image,
+      imageAlt: model.imageAlt,
+      badge: model.badge,
+      tag: model.tag,
+      title: model.title,
+      description: model.description,
+      metaNote: model.metaNote,
+      cta: text("ऑर्डर / चौकशी करा →", "ऑर्डर / पूछताछ करें →", "Order / Enquire →"),
+      onAction: () => openIncubatorModal(model.modelId),
+    })),
+  ];
 
   return (
     <section
@@ -572,115 +623,142 @@ export function UpcomingChicksPreBooking() {
           </p>
         </div>
 
-        {/* Row 1: 3 Chick Breed Cards */}
-        <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-3 lg:gap-6">
-          {CHICK_BREEDS.map((breed) => (
-            <article
-              key={breed.id}
-              className="card-lift-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2D9C8] bg-white shadow-soft"
+        {/* Slider Controls Bar (Count + Swipe Hint + Arrow Buttons) */}
+        <div className="mt-7 flex items-center justify-between gap-3 sm:mt-9">
+          <p className="text-xs font-bold text-[#465B50] sm:text-sm">
+            {t(
+              text(
+                `सर्व ${sliderItems.length} उत्पादने — डावीकडे-उजवीकडे सरकवा`,
+                `सभी ${sliderItems.length} उत्पाद — बाएं-दाएं स्वाइप करें`,
+                `All ${sliderItems.length} products — swipe left or right`,
+              ),
+            )}
+          </p>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => carouselApi?.scrollPrev()}
+              aria-label={t(text("मागील उत्पादन", "पिछला उत्पाद", "Previous product"))}
+              className="size-10 rounded-full border-[#D8CEBC] bg-white text-[#0D2B1D] shadow-soft transition-colors hover:border-[#145C36] hover:bg-[#145C36] hover:text-[#FAF7F0] focus-visible:ring-2 focus-visible:ring-[#D99B26]"
             >
-              {/* Photo Frame with Fallback Surface */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#16422D] to-[#0D2B1D]">
-                <img
-                  src={breed.image}
-                  alt={breed.imageAlt}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-                <span className="absolute top-3 left-3 z-10 rounded-full bg-[#145C36] px-3 py-1 text-xs font-bold text-[#FAF7F0] shadow-soft ring-1 ring-[#F4C95D]/40">
-                  {t(text("प्री-बुकिंग सुरू", "प्री-बुकिंग शुरू", "Pre-Booking Open"))}
-                </span>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D2B1D]/70 via-[#0D2B1D]/20 to-transparent"
-                />
-                <p className="pointer-events-none absolute bottom-3 left-4 text-xs font-semibold text-[#FAF7F0]">
-                  {t(breed.tag)}
-                </p>
-              </div>
-
-              {/* Card Content */}
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg leading-snug font-extrabold text-[#0D2B1D]">
-                  {t(breed.title)}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#465B50]">
-                  {t(breed.description)}
-                </p>
-
-                <div className="mt-4 border-t border-[#EAE2D3] pt-3.5">
-                  <p className="text-xs leading-relaxed font-semibold text-[#8C6112]">
-                    {t(breed.availability)}
-                  </p>
-                </div>
-
-                <Button
-                  type="button"
-                  onClick={() => openModalForBreed(breed.id)}
-                  className="mt-4 h-12 w-full rounded-xl bg-[#145C36] text-sm font-bold text-[#FAF7F0] shadow-soft transition-all duration-150 hover:bg-[#0D2B1D] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#D99B26] focus-visible:ring-offset-2"
-                >
-                  <span>{t(text("प्री-बुकिंग करा →", "प्री-बुकिंग करें →", "Pre-Book Now →"))}</span>
-                </Button>
-              </div>
-            </article>
-          ))}
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => carouselApi?.scrollNext()}
+              aria-label={t(text("पुढील उत्पादन", "अगला उत्पाद", "Next product"))}
+              className="size-10 rounded-full border-[#D8CEBC] bg-white text-[#0D2B1D] shadow-soft transition-colors hover:border-[#145C36] hover:bg-[#145C36] hover:text-[#FAF7F0] focus-visible:ring-2 focus-visible:ring-[#D99B26]"
+            >
+              <ChevronRight className="size-5" aria-hidden="true" />
+            </Button>
+          </div>
         </div>
 
-        {/* Row 2: 2 Thermocol Egg Incubator Cards (60-egg & 120-egg) */}
-        <div className="mx-auto mt-6 grid max-w-4xl gap-5 sm:grid-cols-2 lg:gap-6">
-          {THERMOCOL_INCUBATOR_MODELS.map((model) => (
-            <article
-              key={model.id}
-              className="card-lift-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2D9C8] bg-white shadow-soft"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#16422D] to-[#0D2B1D]">
-                <img
-                  src={model.image}
-                  alt={model.imageAlt}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-                <span className="absolute top-3 left-3 z-10 rounded-full bg-[#145C36] px-3 py-1 text-xs font-bold text-[#FAF7F0] shadow-soft ring-1 ring-[#F4C95D]/40">
-                  {t(model.badge)}
-                </span>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D2B1D]/70 via-[#0D2B1D]/20 to-transparent"
-                />
-                <p className="pointer-events-none absolute bottom-3 left-4 text-xs font-semibold text-[#FAF7F0]">
-                  {t(model.tag)}
-                </p>
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg leading-snug font-extrabold text-[#0D2B1D]">
-                  {t(model.title)}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#465B50]">
-                  {t(model.description)}
-                </p>
-
-                <div className="mt-4 border-t border-[#EAE2D3] pt-3.5">
-                  <p className="text-xs leading-relaxed font-semibold text-[#8C6112]">
-                    {t(model.metaNote)}
-                  </p>
-                </div>
-
-                <Button
-                  type="button"
-                  onClick={() => openIncubatorModal(model.modelId)}
-                  className="mt-4 h-12 w-full rounded-xl bg-[#145C36] text-sm font-bold text-[#FAF7F0] shadow-soft transition-all duration-150 hover:bg-[#0D2B1D] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#D99B26] focus-visible:ring-offset-2"
+        {/* Horizontal Movable Embla Carousel (1 + peek on mobile, 2 on tablet, 3 on desktop) */}
+        <Carousel
+          setApi={setCarouselApi}
+          opts={{ align: "start", loop: true }}
+          className="mt-4 w-full"
+          aria-label={t(
+            text(
+              "प्रत्यक्ष फार्म उत्पादने व पिल्ली प्री-बुकिंग स्लायडर",
+              "प्रत्यक्ष फार्म उत्पाद व चूज़े प्री-बुकिंग स्लाइडर",
+              "Live farm products and chicks pre-booking carousel",
+            ),
+          )}
+        >
+          <CarouselContent className="-ml-4 py-1 sm:-ml-5">
+            {sliderItems.map((item) => (
+              <CarouselItem
+                key={item.id}
+                className="basis-[84%] pl-4 sm:basis-1/2 sm:pl-5 lg:basis-1/3"
+              >
+                <article
+                  tabIndex={0}
+                  className="card-lift-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2D9C8] bg-white shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B26]"
                 >
-                  <span>
-                    {t(text("ऑर्डर / चौकशी करा →", "ऑर्डर / पूछताछ करें →", "Order / Enquire →"))}
-                  </span>
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#16422D] to-[#0D2B1D]">
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 group-active:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 z-10 rounded-full bg-[#145C36] px-3 py-1 text-xs font-bold text-[#FAF7F0] shadow-soft ring-1 ring-[#F4C95D]/40">
+                      {t(item.badge)}
+                    </span>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D2B1D]/70 via-[#0D2B1D]/20 to-transparent"
+                    />
+                    <p className="pointer-events-none absolute bottom-3 left-4 text-xs font-semibold text-[#FAF7F0]">
+                      {t(item.tag)}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-lg leading-snug font-extrabold text-[#0D2B1D]">
+                      {t(item.title)}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#465B50]">
+                      {t(item.description)}
+                    </p>
+
+                    <div className="mt-4 border-t border-[#EAE2D3] pt-3.5">
+                      <p className="text-xs leading-relaxed font-semibold text-[#8C6112]">
+                        {t(item.metaNote)}
+                      </p>
+                    </div>
+
+                    <Button
+                      type="button"
+                      onClick={item.onAction}
+                      className="mt-4 h-12 w-full rounded-xl bg-[#145C36] text-sm font-bold text-[#FAF7F0] shadow-soft transition-all duration-150 hover:bg-[#0D2B1D] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#D99B26] focus-visible:ring-offset-2"
+                    >
+                      <span>{t(item.cta)}</span>
+                    </Button>
+                  </div>
+                </article>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+
+          {/* Pagination Dots + Slide Counter */}
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <div
+              className="flex items-center gap-2"
+              role="tablist"
+              aria-label={t(text("उत्पादन निवडा", "उत्पाद चुनें", "Select product slide"))}
+            >
+              {sliderItems.map((item, index) => {
+                const isActive = index === activeSlide;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={t(item.title)}
+                    onClick={() => carouselApi?.scrollTo(index)}
+                    className={
+                      isActive
+                        ? "h-2.5 w-8 cursor-pointer rounded-full bg-[#145C36] ring-2 ring-[#F4C95D]/60 transition-all duration-300"
+                        : "size-2.5 cursor-pointer rounded-full bg-[#C9BFA9] transition-all duration-300 hover:bg-[#145C36]/60"
+                    }
+                  />
+                );
+              })}
+            </div>
+            <span className="text-xs font-bold text-[#465B50] tabular-nums">
+              {activeSlide + 1} / {sliderItems.length}
+            </span>
+          </div>
+        </Carousel>
       </RevealOnScroll>
 
       <ChickPreBookingDialog open={open} onOpenChange={setOpen} initialBreed={selectedBreed} />

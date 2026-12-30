@@ -103,9 +103,9 @@ export const faqs = [
       "Can I buy farm products now?",
     ),
     text(
-      "अद्याप नाही. देशी कोंबड्या, अंडी आणि पिल्ले हे आगामी प्रकल्प आहेत. उपलब्धतेबद्दल WhatsApp वर चौकशी करा.",
-      "अभी नहीं। देशी मुर्गियाँ, अंडे और चूज़े आगामी उत्पाद हैं। उपलब्धता के लिए WhatsApp पर पूछें।",
-      "Not yet. Desi chickens, eggs and chicks are upcoming products. Ask about availability on WhatsApp.",
+      "होय! सोनाली, कावेरी व प्युअर गावरान पिल्लांची (१ दिवस, १५ दिवस व १ महिना) प्री-बुकिंग (किमान ५० पिल्ले) तसेच थर्माकोल इंक्युबेटर (६० व १२० अंडी क्षमता) यांची ऑर्डर सुरू आहे. देशी कोंबड्या व शुद्ध देशी अंडी लवकरच उपलब्ध होतील. अधिक माहिती व नोंदणीसाठी 'पिल्ली व उत्पादने' पान पहा किंवा थेट WhatsApp वर संपर्क साधा.",
+      "हाँ! सोनाली, कावेरी और प्योर गावरान चूज़ों (१ दिन, १५ दिन व १ महीना) की प्री-बुकिंग (न्यूनतम ५० चूज़े) तथा थर्माकोल इनक्यूबेटर (६० व १२० अंडा क्षमता) के ऑर्डर शुरू हैं। देशी मुर्गियाँ और शुद्ध देशी अंडे जल्द उपलब्ध होंगे। अधिक जानकारी और बुकिंग के लिए 'चूज़े व उत्पाद' पेज देखें या सीधे WhatsApp पर संपर्क करें।",
+      "Yes! Pre-booking is open for Sonali, Kaveri, and Pure Gavran chicks (1 day, 15 days, and 1 month old; min. 50 chicks), and orders are open for 60 & 120 egg thermocol incubators. Desi chickens and pure desi eggs are coming soon. Visit the Products page or contact us directly on WhatsApp.",
     ),
   ],
   [

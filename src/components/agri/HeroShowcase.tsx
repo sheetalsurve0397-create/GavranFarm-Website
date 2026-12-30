@@ -16,6 +16,7 @@ import { text } from "@/lib/agri-content";
 import { useLang, useT } from "@/lib/i18n";
 import { whatsappLink, whatsappSupportMessage } from "@/lib/site";
 import farmPhoto from "@/assets/hero-desi-poultry.jpg";
+import chicksOneMonthPhoto from "@/assets/product-chicks-1month.jpg";
 
 type HeroSlide = {
   id: string;
@@ -37,14 +38,13 @@ const heroSlides: readonly HeroSlide[] = [
     ),
   },
   {
-    id: "chicks-near-wooden-sign",
-    src: "/assets/aistudio/IMG-20261210-WA0013_395d08dc.jpg",
-    containBackdrop: true,
-    imgClass: "object-cover object-center md:object-contain md:object-[78%_center]",
+    id: "chicks-one-month",
+    src: chicksOneMonthPhoto,
+    imgClass: "object-cover object-[center_58%]",
     alt: text(
-      "GavRan Farm च्या लाकडी पाटीजवळ दाणे खाणारी निरोगी गावरान पिल्ले",
-      "GavRan Farm के लकड़ी के बोर्ड के पास दाना चुगते स्वस्थ देशी चूज़े",
-      "Healthy desi chicks beside the GavRan Farm wooden sign",
+      "सकाळच्या कोवळ्या उन्हात मोकळ्या हिरव्यागार शेतात चरणारी १ महिन्याची निरोगी गावरान पिल्ले",
+      "सुबह की धूप में खुले हरे-भरे खेत में चरते १ महीने के स्वस्थ देशी चूज़े",
+      "Healthy 1-month-old desi chicks free-ranging in a sunlit green field",
     ),
   },
   {

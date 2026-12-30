@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Customer Review",
+      "description": "A customer review submitted publicly on the GavRan Farm website. Starts as pending and is visible publicly only after the owner approves it.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Reviewer display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "place": {
+          "type": "string",
+          "description": "Reviewer village or city.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number",
+          "description": "Integer star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Review feedback text.",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation status. Public submissions are always pending; only the owner can approve or hide.",
+          "enum": ["pending", "approved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore server timestamp recorded when the review was submitted."
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp recorded when the owner approved the review."
+        }
+      },
+      "required": ["name", "place", "rating", "comment", "status", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin Record",
+      "description": "Explicit owner/admin authorization record keyed by Firebase Auth UID. Managed strictly outside the client SDK.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Permanent customer reviews collection with public create (pending only), public read (approved only), and owner-only moderation (read all, approve/hide, delete)."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/Admin"
+      },
+      "description": "Read-restricted admin membership lookup documents. Client writes are always forbidden."
+    }
+  }
+}

@@ -192,7 +192,15 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-forest-foreground/15 pt-4 text-[11px] text-forest-foreground/65 sm:text-xs">
-          <p>© {new Date().getFullYear()} GavRan Farm · Desi • Fresh • Healthy</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>© {new Date().getFullYear()} GavRan Farm · Desi • Fresh • Healthy</p>
+            <Link
+              to="/manage"
+              className="text-forest-foreground/35 transition-colors hover:text-forest-foreground/75"
+            >
+              {t(text("फार्म कार्यालय", "फार्म कार्यालय", "Desk"))}
+            </Link>
+          </div>
           <Link to="/contact" className="underline underline-offset-4 hover:text-forest-foreground">
             {t(text("आमच्याशी संपर्क साधा", "हमसे संपर्क करें", "Contact us"))}
           </Link>
