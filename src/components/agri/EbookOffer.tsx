@@ -2,10 +2,12 @@ import { BookOpen, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
-import { EBOOK_PAYMENT_URL, FARM_OFFER } from "@/lib/site";
+import { FARM_OFFER } from "@/lib/site";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 
 export function EbookOffer() {
   const t = useT();
+  const { openPayment } = usePaymentModal();
   return (
     <div className="my-8 flex flex-wrap items-center justify-between gap-5 border-y border-border bg-secondary/40 px-5 py-6">
       <div>
@@ -28,12 +30,10 @@ export function EbookOffer() {
           </span>
         </p>
       </div>
-      <Button asChild variant="gold" size="xl">
-        <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">
-          <BookOpen />
-          {t(text("E-Book खरेदी करा — ₹99", "E-Book खरीदें — ₹99", "Buy E-Book — ₹99"))}
-          <ArrowUpRight />
-        </a>
+      <Button type="button" variant="gold" size="xl" onClick={() => openPayment("ebook")}>
+        <BookOpen />
+        {t(text("E-Book खरेदी करा — ₹99", "E-Book खरीदें — ₹99", "Buy E-Book — ₹99"))}
+        <ArrowUpRight />
       </Button>
     </div>
   );

@@ -2,12 +2,13 @@ import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Pause, Play } f
 import { useEffect, useRef, useState } from "react";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
-import { EBOOK_PAYMENT_URL } from "@/lib/site";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 
 const TOTAL_STATES = 5; // 0 = Cover, 1 = Index, 2 = Chapter 1, 3 = Key Guides, 4 = Final Offer Page
 
 export function Interactive3DEbook() {
   const t = useT();
+  const { openPayment } = usePaymentModal();
   const stageRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const [page, setPage] = useState(0);
@@ -186,12 +187,13 @@ export function Interactive3DEbook() {
                   ₹99
                 </span>
               </div>
-              <a
-                href={EBOOK_PAYMENT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E8C57B]/70 bg-[#D99B26] px-3 py-2.5 text-center text-xs font-extrabold text-[#0D2B1D] shadow-sm transition-all hover:bg-[#D99B26] sm:text-[13px]"
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openPayment("ebook");
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#E8C57B]/70 bg-[#D99B26] px-3 py-2.5 text-center text-xs font-extrabold text-[#0D2B1D] shadow-sm transition-all hover:bg-[#D99B26] sm:text-[13px]"
               >
                 <span>
                   {t(
@@ -203,7 +205,7 @@ export function Interactive3DEbook() {
                   )}
                 </span>
                 <ArrowRight className="size-3.5 shrink-0" />
-              </a>
+              </button>
             </div>
           </div>
 

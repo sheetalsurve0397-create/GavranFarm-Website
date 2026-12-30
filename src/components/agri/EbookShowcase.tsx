@@ -4,7 +4,8 @@ import { Interactive3DEbook } from "@/components/agri/Interactive3DEbook";
 import { text } from "@/lib/agri-content";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 import { useT } from "@/lib/i18n";
-import { EBOOK_PAYMENT_URL, EBOOK_SITE_URL, FARM_OFFER } from "@/lib/site";
+import { EBOOK_SITE_URL, FARM_OFFER } from "@/lib/site";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 
 const modules = [
   {
@@ -23,6 +24,7 @@ const modules = [
 
 export function EbookShowcase() {
   const t = useT();
+  const { openPayment } = usePaymentModal();
 
   return (
     <section
@@ -101,11 +103,9 @@ export function EbookShowcase() {
                   )}
                 </a>
               </Button>
-              <Button asChild variant="gold" size="xl">
-                <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">
-                  {t(text("ई-बुक खरेदी करा — ₹99", "ई-बुक खरीदें — ₹99", "Buy E-book — ₹99"))}
-                  <ArrowRight />
-                </a>
+              <Button type="button" variant="gold" size="xl" onClick={() => openPayment("ebook")}>
+                {t(text("ई-बुक खरेदी करा — ₹99", "ई-बुक खरीदें — ₹99", "Buy E-book — ₹99"))}
+                <ArrowRight />
               </Button>
             </div>
           </div>

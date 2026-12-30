@@ -21,6 +21,7 @@ import { SiteFooter } from "../components/site/SiteFooter";
 import { FloatingWhatsApp } from "../components/site/FloatingWhatsApp";
 import { WhatsAppIcon } from "../components/site/WhatsAppIcon";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { PaymentModalProvider } from "../components/agri/PaymentModalProvider";
 
 function NotFoundComponent() {
   return (
@@ -207,14 +208,16 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LanguageProvider>
-        <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
-          <SiteHeader />
-          <main className="flex-1">
-            <Outlet />
-          </main>
-          <SiteFooter />
-          <FloatingWhatsApp />
-        </div>
+        <PaymentModalProvider>
+          <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
+            <SiteHeader />
+            <main className="flex-1">
+              <Outlet />
+            </main>
+            <SiteFooter />
+            <FloatingWhatsApp />
+          </div>
+        </PaymentModalProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

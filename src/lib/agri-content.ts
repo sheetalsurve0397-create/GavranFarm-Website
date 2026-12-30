@@ -440,9 +440,9 @@ export const chapters: { title: T; intro: T; points: T[]; task: T }[] = [
         "When export is available, save dated copies in a secure location.",
       ),
       text(
-        "पासवर्ड शेअर करू नका; साझा फोनवर काम झाल्यावर लॉगआउट करा.",
-        "पासवर्ड न दें; साझा फोन पर काम के बाद लॉगआउट करें।",
-        "Do not share passwords; sign out on shared phones.",
+        "तुमचा नोंदणीकृत 10-अंकी मोबाईल नंबर सुरक्षित ठेवा; Single Device Lock मुळे एका वेळी एकाच डिव्हाइसवर खाते चालते.",
+        "अपना पंजीकृत 10-अंकों का मोबाइल नंबर सुरक्षित रखें; Single Device Lock से एक समय में एक ही डिवाइस पर खाता चलता है।",
+        "Keep your registered 10-digit mobile number private; Single Device Lock keeps your account on one device at a time.",
       ),
       text(
         "नवीन फोन वापरण्यापूर्वी जुने रेकॉर्ड उपलब्ध आहेत का तपासा; डेमो डेटा हा बॅकअप नाही.",

@@ -19,16 +19,16 @@ import {
   APP_SITE_URL,
   EBOOK_SITE_URL,
   FARM_OFFER,
-  MONTHLY_PLAN_PAYMENT_URL,
   WHATSAPP_DISPLAY,
-  YEARLY_PLAN_PAYMENT_URL,
   whatsappLink,
   whatsappSupportMessage,
 } from "@/lib/site";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 
 export function SmartTrackerPlansShowcase() {
   const t = useT();
   const { lang } = useLang();
+  const { openPayment } = usePaymentModal();
 
   const scrollToPricing = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const el = document.getElementById("pro-pricing");
@@ -186,23 +186,18 @@ export function SmartTrackerPlansShowcase() {
                   <span>{t(text("PRO प्लॅन्स पाहा", "PRO प्लान देखें", "View PRO Plans"))}</span>
                   <ArrowDown className="size-4" />
                 </a>
-                <a
-                  href={YEARLY_PLAN_PAYMENT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#F4C95D]/65 bg-[#0D2B1D]/50 px-6 text-sm font-bold text-[#FAF7F0] transition-colors hover:bg-[#16422D] sm:text-base"
+                <button
+                  type="button"
+                  onClick={() => openPayment("yearly")}
+                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#F4C95D]/65 bg-[#0D2B1D]/50 px-6 text-sm font-bold text-[#FAF7F0] transition-colors hover:bg-[#16422D] sm:text-base"
                 >
                   <Crown className="size-4 text-[#F4C95D]" />
                   <span>
                     {t(
-                      text(
-                        "वार्षिक PRO घ्या (₹799) ↗",
-                        "वार्षिक PRO लें (₹799) ↗",
-                        "Get Annual PRO (₹799) ↗",
-                      ),
+                      text("वार्षिक PRO घ्या (₹799)", "वार्षिक PRO लें (₹799)", "Get Annual PRO (₹799)"),
                     )}
                   </span>
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -302,17 +297,16 @@ export function SmartTrackerPlansShowcase() {
                   </ul>
                 </div>
 
-                <a
-                  href={MONTHLY_PLAN_PAYMENT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0D2B1D] px-6 text-sm font-bold text-[#FAF7F0] shadow-soft transition-colors duration-200 hover:bg-[#16422D] sm:text-base"
+                <button
+                  type="button"
+                  onClick={() => openPayment("monthly")}
+                  className="mt-8 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0D2B1D] px-6 text-sm font-bold text-[#FAF7F0] shadow-soft transition-colors duration-200 hover:bg-[#16422D] sm:text-base"
                 >
                   <span>
                     {t(text("मासिक PRO घ्या (₹99)", "मासिक PRO लें (₹99)", "Get Monthly PRO (₹99)"))}
                   </span>
                   <ArrowUpRight className="size-4" />
-                </a>
+                </button>
               </article>
 
               {/* Right Card: वार्षिक PRO (Deep Emerald + Rich Marigold Gold) */}
@@ -369,23 +363,22 @@ export function SmartTrackerPlansShowcase() {
                 </div>
 
                 <div className="relative mt-8 space-y-3">
-                  <a
-                    href={YEARLY_PLAN_PAYMENT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D99B26] to-[#F4C95D] px-6 text-sm font-extrabold text-[#0D2B1D] shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 sm:text-base"
+                  <button
+                    type="button"
+                    onClick={() => openPayment("yearly")}
+                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D99B26] to-[#F4C95D] px-6 text-sm font-extrabold text-[#0D2B1D] shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 sm:text-base"
                   >
                     <Crown className="size-4" />
                     <span>
                       {t(
                         text(
-                          "वार्षिक PRO घ्या (₹799) ↗",
-                          "वार्षिक PRO लें (₹799) ↗",
-                          "Get Annual PRO (₹799) ↗",
+                          "वार्षिक PRO घ्या (₹799)",
+                          "वार्षिक PRO लें (₹799)",
+                          "Get Annual PRO (₹799)",
                         ),
                       )}
                     </span>
-                  </a>
+                  </button>
                   <a
                     href={EBOOK_SITE_URL}
                     target="_blank"
@@ -421,9 +414,9 @@ export function SmartTrackerPlansShowcase() {
             <p className="mt-2 text-sm leading-relaxed text-[#11291E]/90 sm:text-base">
               {t(
                 text(
-                  "Razorpay वर पेमेंट पूर्ण होताच तुमचे पेज आपोआप PRO अनलॉक लिंकवर (",
-                  "Razorpay पर भुगतान पूरा होते ही आपका पेज अपने आप PRO अनलॉक लिंक (",
-                  "As soon as payment completes on Razorpay, your page automatically opens the PRO unlock link (",
+                  "प्लॅन निवडून तुमचा 10-अंकी मोबाईल नंबर टाका आणि Razorpay वर पेमेंट पूर्ण करा. पेमेंट होताच तुमचे पेज ",
+                  "प्लान चुनकर अपना 10-अंकों का मोबाइल नंबर डालें और Razorpay पर भुगतान पूरा करें। भुगतान होते ही आपका पेज ",
+                  "Pick a plan, enter your 10-digit mobile number, and pay on Razorpay. After payment, you are redirected to ",
                 ),
               )}
               <a
@@ -436,9 +429,9 @@ export function SmartTrackerPlansShowcase() {
               </a>
               {t(
                 text(
-                  ") उघडेल आणि तुमचे सर्व PRO फीचर्स लगेच सुरू होतील. (वार्षिक ₹799 प्लॅन घेतल्यास ई-बुकची अनलॉक लिंकही लगेच उपलब्ध होईल. काही तांत्रिक अडचण आल्यास WhatsApp मदत: ",
-                  ") पर खुल जाएगा और आपके सभी PRO फीचर्स तुरंत शुरू हो जाएंगे। (वार्षिक ₹799 प्लान लेने पर ई-बुक का अनलॉक लिंक भी तुरंत उपलब्ध होगा। किसी तकनीकी समस्या पर WhatsApp मदद: ",
-                  ") and all your PRO features start instantly. (With the annual ₹799 plan, your e-book unlock link is also available immediately. For any technical help, WhatsApp support: ",
+                  " (किंवा ई-बुकसाठी ebook.gavranfarm.in) वर उघडते आणि तुमचा मोबाईल नंबर व्हेरिफाय होऊन प्लॅन आपोआप अ‍ॅक्टिव्ह होतो. (वार्षिक ₹799 प्लॅनसोबत ई-बुकही आपोआप अनलॉक होते. मदत WhatsApp: ",
+                  " (या ई-बुक के लिए ebook.gavranfarm.in) पर खुलता है और आपका मोबाइल नंबर सत्यापित होकर प्लान अपने आप एक्टिव हो जाता है। (वार्षिक ₹799 प्लान के साथ ई-बुक भी अपने आप अनलॉक होती है। मदद WhatsApp: ",
+                  " (or ebook.gavranfarm.in for the e-book), where your mobile number is verified and your plan activates automatically. (Annual ₹799 also unlocks the e-book. WhatsApp help: ",
                 ),
               )}
               <a

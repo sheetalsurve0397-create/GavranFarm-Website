@@ -107,9 +107,9 @@ export const refundSections: LegalSection[] = [
       en: "Digital products & delivery",
     },
     body: {
-      mr: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) आणि GavRan Farm स्मार्ट ट्रॅकर PRO प्लॅन्स (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) ही डिजिटल उत्पादने आहेत. Razorpay वर पेमेंट पूर्ण होताच तुमची अनलॉक लिंक लगेच उघडते. कोणतीही भौतिक वस्तू कुरिअरने पाठवली जात नाही.`,
-      hi: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) और GavRan Farm स्मार्ट ट्रैकर PRO प्लान (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) डिजिटल उत्पाद हैं। Razorpay पर भुगतान पूरा होते ही आपका अनलॉक लिंक तुरंत खुल जाता है। कोई भौतिक उत्पाद कुरियर से नहीं भेजा जाता।`,
-      en: `The Marathi E-Book (PDF, ₹${FARM_OFFER.ebook}) and GavRan Farm Smart Tracker PRO plans (Monthly ₹${FARM_OFFER.monthly} / Annual ₹${FARM_OFFER.yearly}) are digital products. Your unlock link opens immediately after payment succeeds on Razorpay. No physical item is shipped.`,
+      mr: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) आणि GavRan Farm स्मार्ट ट्रॅकर PRO प्लॅन्स (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) ही डिजिटल उत्पादने आहेत. Razorpay वर पेमेंट पूर्ण होताच app.gavranfarm.in किंवा ebook.gavranfarm.in वर तुमचा 10-अंकी मोबाईल नंबर व्हेरिफाय होऊन प्लॅन आपोआप अ‍ॅक्टिव्ह होतो. कोणतीही भौतिक वस्तू कुरिअरने पाठवली जात नाही.`,
+      hi: `मराठी ई-बुक (PDF, ₹${FARM_OFFER.ebook}) और GavRan Farm स्मार्ट ट्रैकर PRO प्लान (मासिक ₹${FARM_OFFER.monthly} / वार्षिक ₹${FARM_OFFER.yearly}) डिजिटल उत्पाद हैं। Razorpay पर भुगतान पूरा होते ही app.gavranfarm.in या ebook.gavranfarm.in पर आपका 10-अंकों का मोबाइल नंबर सत्यापित होकर प्लान अपने आप एक्टिव हो जाता है। कोई भौतिक उत्पाद कुरियर से नहीं भेजा जाता।`,
+      en: `The Marathi E-Book (PDF, ₹${FARM_OFFER.ebook}) and GavRan Farm Smart Tracker PRO plans (Monthly ₹${FARM_OFFER.monthly} / Annual ₹${FARM_OFFER.yearly}) are digital products. After Razorpay payment completes, your 10-digit mobile number is verified on app.gavranfarm.in or ebook.gavranfarm.in and access activates automatically. No physical item is shipped.`,
     },
   },
   {

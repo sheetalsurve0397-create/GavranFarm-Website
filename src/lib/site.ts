@@ -29,6 +29,57 @@ export const FARM_OFFER = {
   yearlyIncludesEbook: true,
 } as const;
 
+export type PaymentPlanId = "ebook" | "monthly" | "yearly";
+
+export function normalizeIndianMobile(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length >= 12 && digits.startsWith("91")) {
+    return digits.slice(2, 12);
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return digits.slice(1, 11);
+  }
+  return digits.slice(0, 10);
+}
+
+export function isValidIndianMobile(raw: string): boolean {
+  return /^[6-9]\d{9}$/.test(normalizeIndianMobile(raw));
+}
+
+export function getPlanPaymentBaseUrl(plan: PaymentPlanId): string {
+  switch (plan) {
+    case "ebook":
+      return EBOOK_PAYMENT_URL;
+    case "monthly":
+      return MONTHLY_PLAN_PAYMENT_URL;
+    case "yearly":
+      return YEARLY_PLAN_PAYMENT_URL;
+  }
+}
+
+export function getPlanRedirectBaseUrl(plan: PaymentPlanId): string {
+  return plan === "ebook" ? EBOOK_SITE_URL : APP_SITE_URL;
+}
+
+export function buildRazorpayPaymentUrl(plan: PaymentPlanId, mobile: string): string {
+  const clean = normalizeIndianMobile(mobile);
+  const base = getPlanPaymentBaseUrl(plan);
+  if (!isValidIndianMobile(clean)) return base;
+  const url = new URL(base);
+  url.searchParams.set("phone", clean);
+  return url.toString();
+}
+
+export function getPlanRedirectUrl(plan: PaymentPlanId, mobile: string): string {
+  const clean = normalizeIndianMobile(mobile);
+  const url = new URL(getPlanRedirectBaseUrl(plan));
+  if (isValidIndianMobile(clean)) {
+    url.searchParams.set("phone", clean);
+    url.searchParams.set("plan", plan);
+  }
+  return url.toString();
+}
+
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;

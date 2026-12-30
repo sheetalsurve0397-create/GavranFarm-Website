@@ -2,29 +2,24 @@ import { ArrowUpRight, BookOpen, Check, CreditCard, LogIn, ShieldCheck } from "l
 import { Button } from "@/components/ui/button";
 import { text } from "@/lib/agri-content";
 import { useT } from "@/lib/i18n";
-import {
-  APP_SITE_URL,
-  FARM_OFFER,
-  MONTHLY_PLAN_PAYMENT_URL,
-  YEARLY_PLAN_PAYMENT_URL,
-  WHATSAPP_DISPLAY,
-  whatsappLink,
-} from "@/lib/site";
+import { APP_SITE_URL, FARM_OFFER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import { FreeVsProComparison } from "./FreeVsProComparison";
+import { usePaymentModal } from "./PaymentModalProvider";
 
 export function ComboPlans() {
   const t = useT();
+  const { openPayment } = usePaymentModal();
   const steps = [
     {
       icon: CreditCard,
-      title: text("प्लॅन निवडा व पेमेंट करा", "प्लान चुनें व भुगतान करें", "Choose plan & pay"),
+      title: text("मोबाईल नंबर टाकून पेमेंट करा", "मोबाइल नंबर डालकर भुगतान करें", "Enter mobile & pay"),
       description: (
         <>
           {t(
             text(
-              "मासिक (₹99) किंवा वार्षिक (₹799) प्लॅन निवडून Razorpay वर सुरक्षित पेमेंट पूर्ण करा.",
-              "मासिक (₹99) या वार्षिक (₹799) प्लान चुनकर Razorpay पर सुरक्षित भुगतान पूरा करें।",
-              "Choose Monthly (₹99) or Annual (₹799) and complete secure payment on Razorpay.",
+              "मासिक (₹99) किंवा वार्षिक (₹799) प्लॅन निवडून तुमचा 10-अंकी मोबाईल नंबर टाका आणि Razorpay वर सुरक्षित पेमेंट करा.",
+              "मासिक (₹99) या वार्षिक (₹799) प्लान चुनकर अपना 10-अंकों का मोबाइल नंबर डालें और Razorpay पर सुरक्षित भुगतान करें।",
+              "Choose Monthly (₹99) or Annual (₹799), enter your 10-digit mobile number, and pay securely on Razorpay.",
             ),
           )}
         </>
@@ -32,14 +27,14 @@ export function ComboPlans() {
     },
     {
       icon: LogIn,
-      title: text("आपोआप अनलॉक होते", "अपने आप अनलॉक होता है", "Unlocks automatically"),
+      title: text("मोबाईल व्हेरिफिकेशन", "मोबाइल सत्यापन", "Mobile verification"),
       description: (
         <>
           {t(
             text(
-              "Razorpay वर पेमेंट पूर्ण होताच तुमचे पेज आपोआप ",
-              "Razorpay पर भुगतान पूरा होते ही आपका पेज अपने आप ",
-              "As soon as payment completes on Razorpay, your page automatically opens ",
+              "Razorpay वर पेमेंट पूर्ण होताच तुमचे पेज ",
+              "Razorpay पर भुगतान पूरा होते ही आपका पेज ",
+              "As soon as payment completes on Razorpay, you are redirected to ",
             ),
           )}
           <a
@@ -52,9 +47,9 @@ export function ComboPlans() {
           </a>
           {t(
             text(
-              " वरील PRO अनलॉक लिंकवर उघडते (अडचण आल्यास WhatsApp मदत: +91 9185266472).",
-              " के PRO अनलॉक लिंक पर खुल जाता है (मदद के लिए WhatsApp: +91 9185266472)।",
-              " PRO unlock link (for help, WhatsApp: +91 9185266472).",
+              " वर उघडते, जिथे तुमचा मोबाईल नंबर आपोआप व्हेरिफाय होतो (मदत WhatsApp: +91 9185266472).",
+              " पर खुलता है, जहाँ आपका मोबाइल नंबर अपने आप सत्यापित होता है (मदद WhatsApp: +91 9185266472)।",
+              " where your mobile number is verified automatically (WhatsApp help: +91 9185266472).",
             ),
           )}
         </>
@@ -62,14 +57,14 @@ export function ComboPlans() {
     },
     {
       icon: BookOpen,
-      title: text("PRO लगेच सुरू करा", "PRO तुरंत शुरू करें", "Activate PRO instantly"),
+      title: text("प्लॅन आपोआप अ‍ॅक्टिव्ह", "प्लान अपने आप एक्टिव", "Plan activates instantly"),
       description: (
         <>
           {t(
             text(
-              "तुमचा PRO प्लॅन लगेच सुरू होईल (वार्षिक प्लॅनसोबत ₹99 चे ई-बुक WhatsApp वर मोफत मिळेल).",
-              "आपका PRO प्लान तुरंत शुरू हो जाएगा (वार्षिक प्लान के साथ ₹99 की ई-बुक WhatsApp पर मुफ़्त मिलेगी)।",
-              "Your PRO plan activates right away (Annual plan includes the ₹99 e-book free on WhatsApp).",
+              "ईमेल किंवा पासवर्डशिवाय तुमचा PRO प्लॅन लगेच सुरू होतो (वार्षिक प्लॅनसोबत ₹99 चे ई-बुकही आपोआप अनलॉक होते).",
+              "ईमेल या पासवर्ड के बिना आपका PRO प्लान तुरंत शुरू हो जाता है (वार्षिक प्लान के साथ ₹99 की ई-बुक भी अपने आप अनलॉक होती है)।",
+              "Your PRO plan starts right away without email or password (Annual plan also unlocks the ₹99 e-book automatically).",
             ),
           )}
         </>
@@ -204,35 +199,30 @@ export function ComboPlans() {
                 </div>
 
                 <Button
-                  asChild
+                  type="button"
                   variant={isYearly ? "gold" : "farm"}
                   size="lg"
                   className="mt-5 w-full font-bold shadow-soft"
+                  onClick={() => openPayment(plan)}
                 >
-                  <a
-                    href={isYearly ? YEARLY_PLAN_PAYMENT_URL : MONTHLY_PLAN_PAYMENT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>
-                      {isYearly
-                        ? t(
-                            text(
-                              "वार्षिक PRO निवडा (₹799 / वर्ष)",
-                              "वार्षिक PRO चुनें (₹799 / वर्ष)",
-                              "Choose Annual PRO (₹799 / yr)",
-                            ),
-                          )
-                        : t(
-                            text(
-                              "मासिक PRO निवडा (₹99 / महिना)",
-                              "मासिक PRO चुनें (₹99 / महीना)",
-                              "Choose Monthly PRO (₹99 / mo)",
-                            ),
-                          )}
-                    </span>
-                    <ArrowUpRight />
-                  </a>
+                  <span>
+                    {isYearly
+                      ? t(
+                          text(
+                            "वार्षिक PRO निवडा (₹799 / वर्ष)",
+                            "वार्षिक PRO चुनें (₹799 / वर्ष)",
+                            "Choose Annual PRO (₹799 / yr)",
+                          ),
+                        )
+                      : t(
+                          text(
+                            "मासिक PRO निवडा (₹99 / महिना)",
+                            "मासिक PRO चुनें (₹99 / महीना)",
+                            "Choose Monthly PRO (₹99 / mo)",
+                          ),
+                        )}
+                  </span>
+                  <ArrowUpRight />
                 </Button>
               </article>
             );

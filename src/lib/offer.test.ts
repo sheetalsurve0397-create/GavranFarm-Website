@@ -7,6 +7,10 @@ import {
   SUPPORT_EMAIL,
   WHATSAPP_DISPLAY,
   YEARLY_PLAN_PAYMENT_URL,
+  buildRazorpayPaymentUrl,
+  getPlanRedirectUrl,
+  isValidIndianMobile,
+  normalizeIndianMobile,
   whatsappLink,
 } from "./site";
 import { chapters } from "./agri-content";
@@ -46,4 +50,33 @@ describe("Official offer", () => {
     expect(whatsappLink()).toBe("https://wa.me/919185266472"));
   it("uses the new support phone", () => expect(WHATSAPP_DISPLAY).toBe("+91 9185266472"));
   it("uses the official support email", () => expect(SUPPORT_EMAIL).toBe("support@gavranfarm.in"));
+  it("normalizes and validates 10-digit Indian mobile numbers", () => {
+    expect(normalizeIndianMobile("+91 98765 43210")).toBe("9876543210");
+    expect(normalizeIndianMobile("09876543210")).toBe("9876543210");
+    expect(isValidIndianMobile("9876543210")).toBe(true);
+    expect(isValidIndianMobile("1234567890")).toBe(false);
+    expect(isValidIndianMobile("98765")).toBe(false);
+  });
+  it("prefills the mobile number in Razorpay payment URLs", () => {
+    expect(buildRazorpayPaymentUrl("ebook", "9876543210")).toBe(
+      `${EBOOK_PAYMENT_URL}?phone=9876543210`,
+    );
+    expect(buildRazorpayPaymentUrl("monthly", "+91 98765 43210")).toBe(
+      `${MONTHLY_PLAN_PAYMENT_URL}?phone=9876543210`,
+    );
+    expect(buildRazorpayPaymentUrl("yearly", "9876543210")).toBe(
+      `${YEARLY_PLAN_PAYMENT_URL}?phone=9876543210`,
+    );
+  });
+  it("builds post-payment verification redirect URLs to ebook and app domains", () => {
+    expect(getPlanRedirectUrl("ebook", "9876543210")).toBe(
+      "https://ebook.gavranfarm.in/?phone=9876543210&plan=ebook",
+    );
+    expect(getPlanRedirectUrl("monthly", "9876543210")).toBe(
+      "https://app.gavranfarm.in/?phone=9876543210&plan=monthly",
+    );
+    expect(getPlanRedirectUrl("yearly", "9876543210")).toBe(
+      "https://app.gavranfarm.in/?phone=9876543210&plan=yearly",
+    );
+  });
 });
