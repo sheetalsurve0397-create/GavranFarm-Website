@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Instagram, MapPin, MessageCircle } from "lucide-react";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 import { text } from "@/lib/agri-content";
 import { useLang, useT } from "@/lib/i18n";
 import {
@@ -16,6 +17,7 @@ import {
 export function SiteFooter() {
   const t = useT();
   const { lang } = useLang();
+  const { openCheckPurchase } = usePaymentModal();
 
   return (
     <footer className="farm-emerald-canvas border-t-2 border-[#F4C95D]/40 text-forest-foreground">
@@ -120,6 +122,15 @@ export function SiteFooter() {
                 <Link to="/about" className="hover:text-gold hover:underline">
                   {t(text("आमच्याबद्दल व FAQ", "हमारे बारे में व FAQ", "About Us & FAQ"))}
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openCheckPurchase("ebook")}
+                  className="cursor-pointer font-semibold text-gold hover:underline"
+                >
+                  {t(text("माझी खरेदी तपासा", "मेरी खरीद जाँचें", "Check My Purchase"))}
+                </button>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-gold hover:underline">

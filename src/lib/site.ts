@@ -25,7 +25,8 @@ export const FARM_OFFER = {
   yearly: 799,
   ebook: 99,
   ebookOriginal: 199,
-  ebookPages: 50,
+  ebookChapters: 50,
+  ebookPages: 150,
   yearlyIncludesEbook: true,
 } as const;
 
@@ -78,6 +79,45 @@ export function getPlanRedirectUrl(plan: PaymentPlanId, mobile: string): string 
     url.searchParams.set("plan", plan);
   }
   return url.toString();
+}
+
+export type PurchaseLookupTarget = "ebook" | "pro";
+
+export function buildPurchaseAccessUrl(target: PurchaseLookupTarget, mobile: string): string {
+  const clean = normalizeIndianMobile(mobile);
+  const base = target === "ebook" ? EBOOK_SITE_URL : APP_SITE_URL;
+  const url = new URL(base);
+  if (isValidIndianMobile(clean)) {
+    url.searchParams.set("phone", clean);
+  }
+  return url.toString();
+}
+
+export function whatsappPurchaseHelpMessage(
+  lang: Lang,
+  target: PurchaseLookupTarget,
+  mobile: string,
+): string {
+  const clean = normalizeIndianMobile(mobile);
+  const phoneText = isValidIndianMobile(clean) ? `+91 ${clean}` : "";
+  const itemMr = target === "ebook" ? "मराठी ई-बुक" : "स्मार्ट ट्रॅकर PRO प्लॅन";
+  const itemHi = target === "ebook" ? "मराठी ई-बुक" : "स्मार्ट ट्रैकर PRO प्लान";
+  const itemEn = target === "ebook" ? "Marathi E-Book" : "Smart Tracker PRO plan";
+
+  switch (lang) {
+    case "mr":
+      return phoneText
+        ? `नमस्कार GavRan Farm, मला माझ्या ${itemMr} खरेदीबद्दल मदत हवी आहे. माझा मोबाईल नंबर: ${phoneText}. कृपया तपासून अ‍ॅक्सेस द्यावा.`
+        : `नमस्कार GavRan Farm, मला माझ्या ${itemMr} खरेदीबद्दल मदत हवी आहे. कृपया तपासून अ‍ॅक्सेस द्यावा.`;
+    case "hi":
+      return phoneText
+        ? `नमस्ते GavRan Farm, मुझे मेरी ${itemHi} खरीद के बारे में मदद चाहिए। मेरा मोबाइल नंबर: ${phoneText}। कृपया जाँचकर एक्सेस दें।`
+        : `नमस्ते GavRan Farm, मुझे मेरी ${itemHi} खरीद के बारे में मदद चाहिए। कृपया जाँचकर एक्सेस दें।`;
+    case "en":
+      return phoneText
+        ? `Hello GavRan Farm, I need help accessing my ${itemEn} purchase. My mobile number is ${phoneText}. Please verify and help.`
+        : `Hello GavRan Farm, I need help accessing my ${itemEn} purchase. Please verify and help.`;
+  }
 }
 
 export function whatsappLink(message?: string): string {

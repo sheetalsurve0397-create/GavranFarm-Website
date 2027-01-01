@@ -17,9 +17,9 @@ export function EbookOffer() {
         <p className="mt-2 text-lg font-semibold text-primary">
           {t(
             text(
-              "15 धडे · 50 पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)",
-              "15 अध्याय · 50 पेज की संपूर्ण विस्तृत गाइड (PDF)",
-              "15 chapters · a complete, in-depth 50-page guide (PDF)",
+              "50 धडे · 150+ पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)",
+              "50 अध्याय · 150+ पेज की संपूर्ण विस्तृत गाइड (PDF)",
+              "50 chapters · a complete, in-depth 150+ page guide (PDF)",
             ),
           )}
         </p>

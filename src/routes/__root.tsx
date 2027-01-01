@@ -19,6 +19,7 @@ import { LanguageProvider } from "../lib/i18n";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { FloatingWhatsApp } from "../components/site/FloatingWhatsApp";
+import { MobileViewGuard } from "../components/site/MobileViewGuard";
 import { WhatsAppIcon } from "../components/site/WhatsAppIcon";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PaymentModalProvider } from "../components/agri/PaymentModalProvider";
@@ -126,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         name: "description",
@@ -134,6 +135,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "GavRan Farm" },
       { name: "theme-color", content: "#0D2B1D" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "GavRan Farm" },
       { property: "og:title", content: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         property: "og:description",
@@ -189,6 +194,11 @@ function RootComponent() {
   }, [pathname]);
 
   useEffect(() => {
+    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
@@ -212,6 +222,7 @@ function RootComponent() {
         <LanguageProvider>
           <PaymentModalProvider>
             <div className="flex min-h-screen flex-col bg-[#FAF7F0]">
+              <MobileViewGuard />
               <SiteHeader />
               <main className="flex-1">
                 <Outlet />

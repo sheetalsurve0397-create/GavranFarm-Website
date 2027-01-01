@@ -40,9 +40,9 @@ export function PlansTrustAndMarquee() {
 
   const marqueeText = t(
     text(
-      "स्मार्ट फार्म ट्रॅकर ॲप ✦ 15 व्यावहारिक धड्यांचे ई-बुक (फक्त ₹99) ✦ संपूर्ण लसीकरण वेळापत्रक ✦ 100 पिल्लांचे नफा गणित ✦ वाडीकोतावडे · सातारा ✦",
-      "स्मार्ट फार्म ट्रैकर ऐप ✦ 15 व्यावहारिक अध्यायों की ई-बुक (सिर्फ ₹99) ✦ संपूर्ण टीकाकरण कार्यक्रम ✦ 100 चूज़ों का लाभ गणित ✦ वाडीकोतावडे · सातारा ✦",
-      "Smart Farm Tracker App ✦ 15-Chapter Practical E-book (Only ₹99) ✦ Complete Vaccination Schedule ✦ 100-Chick Profit Math ✦ Wadikotawade · Satara ✦",
+      "स्मार्ट फार्म ट्रॅकर ॲप ✦ 50 व्यावहारिक धड्यांचे ई-बुक (फक्त ₹99) ✦ संपूर्ण लसीकरण वेळापत्रक ✦ 100 पिल्लांचे नफा गणित ✦ वाडीकोतावडे · सातारा ✦",
+      "स्मार्ट फार्म ट्रैकर ऐप ✦ 50 व्यावहारिक अध्यायों की ई-बुक (सिर्फ ₹99) ✦ संपूर्ण टीकाकरण कार्यक्रम ✦ 100 चूज़ों का लाभ गणित ✦ वाडीकोतावडे · सातारा ✦",
+      "Smart Farm Tracker App ✦ 50-Chapter Practical E-book (Only ₹99) ✦ Complete Vaccination Schedule ✦ 100-Chick Profit Math ✦ Wadikotawade · Satara ✦",
     ),
   );
 

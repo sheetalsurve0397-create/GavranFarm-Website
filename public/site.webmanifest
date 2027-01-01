@@ -6,6 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
   "theme_color": "#0D2B1D",
   "background_color": "#FAF7F0",
   "lang": "mr",

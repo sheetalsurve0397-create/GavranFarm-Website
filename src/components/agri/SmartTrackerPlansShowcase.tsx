@@ -8,6 +8,7 @@ import {
   Egg,
   IndianRupee,
   Package,
+  ReceiptText,
   Syringe,
 } from "lucide-react";
 import { DashboardPreview } from "@/components/agri/DashboardShowcase";
@@ -28,7 +29,7 @@ import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 export function SmartTrackerPlansShowcase() {
   const t = useT();
   const { lang } = useLang();
-  const { openPayment } = usePaymentModal();
+  const { openPayment, openCheckPurchase } = usePaymentModal();
 
   const scrollToPricing = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const el = document.getElementById("pro-pricing");
@@ -117,9 +118,9 @@ export function SmartTrackerPlansShowcase() {
       "All PRO features for a full 365 days",
     ),
     text(
-      "₹99 चे 15-धड्यांचे मराठी ई-बुक पूर्णपणे मोफत",
-      "₹99 की 15-अध्यायों वाली मराठी ई-बुक बिल्कुल मुफ़्त",
-      "₹99 15-chapter Marathi e-book completely free",
+      "₹99 चे 50-धड्यांचे मराठी ई-बुक पूर्णपणे मोफत",
+      "₹99 की 50-अध्यायों वाली मराठी ई-बुक बिल्कुल मुफ़्त",
+      "₹99 50-chapter Marathi e-book completely free",
     ),
     text(
       "अमर्यादित इतिहास व एकापेक्षा जास्त फार्म्स",
@@ -444,6 +445,24 @@ export function SmartTrackerPlansShowcase() {
               </a>
               )
             </p>
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => openCheckPurchase("pro")}
+                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0D2B1D] px-5 text-sm font-bold text-[#F4C95D] shadow-soft transition-colors hover:bg-[#16422D]"
+              >
+                <ReceiptText className="size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {t(
+                    text(
+                      "आधीच खरेदी केली? माझी खरेदी तपासा",
+                      "पहले ही खरीद चुके हैं? मेरी खरीद जाँचें",
+                      "Already paid? Check My Purchase",
+                    ),
+                  )}
+                </span>
+              </button>
+            </div>
           </div>
         </RevealOnScroll>
       </div>

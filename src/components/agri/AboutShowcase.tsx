@@ -157,9 +157,9 @@ export function AboutShowcase({ id = "about" }: { id?: string }) {
             <p>
               {t(
                 text(
-                  "प्रत्यक्ष शेडमधील अनुभव, लहान-मोठ्या शेतकऱ्यांशी संवाद आणि तंत्रज्ञानाची सोपी मांडणी एकत्र आणून आम्ही 15 धड्यांची मराठी मार्गदर्शिका व ऑफलाईन-चालणारा Smart Tracker तयार केला आहे — जेणेकरून गावातील प्रत्येक शेतकरी आत्मविश्वासाने नफ्याचा व्यवसाय उभारू शकेल.",
-                  "शेड का प्रत्यक्ष अनुभव, छोटे-बड़े किसानों से संवाद और आसान तकनीक को मिलाकर हमने 15 अध्यायों की मराठी मार्गदर्शिका और ऑफ़लाइन चलने वाला Smart Tracker बनाया है — ताकि गाँव का हर किसान आत्मविश्वास से लाभदायक व्यवसाय खड़ा कर सके।",
-                  "Combining hands-on shed experience, conversations with small and large farmers, and simple technology, we built a 15-chapter Marathi guidebook and an offline-ready Smart Tracker — so every village farmer can build a profitable business with confidence.",
+                  "प्रत्यक्ष शेडमधील अनुभव, लहान-मोठ्या शेतकऱ्यांशी संवाद आणि तंत्रज्ञानाची सोपी मांडणी एकत्र आणून आम्ही 50 धड्यांची मराठी मार्गदर्शिका व ऑफलाईन-चालणारा Smart Tracker तयार केला आहे — जेणेकरून गावातील प्रत्येक शेतकरी आत्मविश्वासाने नफ्याचा व्यवसाय उभारू शकेल.",
+                  "शेड का प्रत्यक्ष अनुभव, छोटे-बड़े किसानों से संवाद और आसान तकनीक को मिलाकर हमने 50 अध्यायों की मराठी मार्गदर्शिका और ऑफ़लाइन चलने वाला Smart Tracker बनाया है — ताकि गाँव का हर किसान आत्मविश्वास से लाभदायक व्यवसाय खड़ा कर सके।",
+                  "Combining hands-on shed experience, conversations with small and large farmers, and simple technology, we built a 50-chapter Marathi guidebook and an offline-ready Smart Tracker — so every village farmer can build a profitable business with confidence.",
                 ),
               )}
             </p>

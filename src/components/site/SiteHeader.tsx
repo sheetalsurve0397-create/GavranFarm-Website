@@ -9,6 +9,7 @@ import {
   MapPin,
   Menu,
   Package,
+  ReceiptText,
   Smartphone,
   Users,
 } from "lucide-react";
@@ -25,8 +26,10 @@ import {
   whatsappLink,
   whatsappSupportMessage,
 } from "@/lib/site";
+import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
+import { PWAInstallButton } from "./PWAInstallButton";
 
 const navigation = [
   {
@@ -84,6 +87,7 @@ const navigation = [
 export function SiteHeader() {
   const t = useT();
   const { lang } = useLang();
+  const { openCheckPurchase } = usePaymentModal();
   const [open, setOpen] = useState(false);
 
   const navLinks = navigation.map((item) =>
@@ -304,7 +308,7 @@ export function SiteHeader() {
                   {mobileNavLinks}
                 </nav>
 
-                <div className="mt-5">
+                <div className="mt-5 space-y-2.5">
                   <Button
                     asChild
                     variant="gold"
@@ -321,6 +325,21 @@ export function SiteHeader() {
                       <ArrowUpRight className="size-4" />
                     </a>
                   </Button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      openCheckPurchase("pro");
+                    }}
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#F4C95D]/45 bg-[#16422D]/75 px-4 text-sm font-bold text-[#FAF7F0] transition-colors hover:border-[#F4C95D] hover:bg-[#16422D] hover:text-[#F4C95D]"
+                  >
+                    <ReceiptText className="size-4 shrink-0 text-[#F4C95D]" aria-hidden="true" />
+                    <span>{t(text("माझी खरेदी तपासा", "मेरी खरीद जाँचें", "Check My Purchase"))}</span>
+                  </button>
+                  <PWAInstallButton
+                    variant="outline"
+                    className="h-11 w-full rounded-xl border-[#F4C95D]/55 bg-[#071911]/55 text-[#F4C95D] hover:bg-[#F4C95D] hover:text-[#0D2B1D]"
+                  />
                 </div>
 
                 {/* Bottom farm contact strip */}

@@ -220,7 +220,7 @@ const tabViews: Record<TabId, TabViewData> = {
       {
         icon: CircleHelp,
         label: text("मराठी मदत धडे", "हिंदी/मराठी गाइड", "Video guides"),
-        value: "15",
+        value: "50",
       },
       {
         icon: Syringe,

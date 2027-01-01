@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Lock } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Lock, ReceiptText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Interactive3DEbook } from "@/components/agri/Interactive3DEbook";
 import { text } from "@/lib/agri-content";
@@ -9,22 +9,26 @@ import { usePaymentModal } from "@/components/agri/PaymentModalProvider";
 
 const modules = [
   {
-    range: "01–05",
+    range: "01–15",
     title: text("सुरुवात आणि पिल्लांची काळजी", "शुरुआत और चूज़ों की देखभाल", "Getting started & chick care"),
   },
   {
-    range: "06–10",
+    range: "16–35",
     title: text("खाद्य, लसीकरण आणि बॅच", "फ़ीड, टीकाकरण और बैच", "Feed, vaccination & batches"),
   },
   {
-    range: "11–15",
-    title: text("हिशोब आणि ॲपचा वापर", "हिसाब और ऐप का इस्तेमाल", "Accounts & using the app"),
+    range: "36–50",
+    title: text(
+      "हिशोब, विक्री आणि ॲपचा वापर",
+      "हिसाब, बिक्री और ऐप का इस्तेमाल",
+      "Accounts, sales & using the app",
+    ),
   },
 ];
 
 export function EbookShowcase() {
   const t = useT();
-  const { openPayment } = usePaymentModal();
+  const { openPayment, openCheckPurchase } = usePaymentModal();
 
   return (
     <section
@@ -58,9 +62,9 @@ export function EbookShowcase() {
             <p className="mt-4 text-lg font-semibold text-primary">
               {t(
                 text(
-                  "15 धडे · 50 पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)",
-                  "15 अध्याय · 50 पेज की संपूर्ण विस्तृत गाइड (PDF)",
-                  "15 chapters · a complete, in-depth 50-page guide (PDF)",
+                  "50 धडे · 150+ पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)",
+                  "50 अध्याय · 150+ पेज की संपूर्ण विस्तृत गाइड (PDF)",
+                  "50 chapters · a complete, in-depth 150+ page guide (PDF)",
                 ),
               )}
             </p>
@@ -107,6 +111,24 @@ export function EbookShowcase() {
                 {t(text("ई-बुक खरेदी करा — ₹99", "ई-बुक खरीदें — ₹99", "Buy E-book — ₹99"))}
                 <ArrowRight />
               </Button>
+            </div>
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => openCheckPurchase("ebook")}
+                className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-primary underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:text-[#16422D]"
+              >
+                <ReceiptText className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                <span>
+                  {t(
+                    text(
+                      "आधीच खरेदी केली आहे? माझी खरेदी तपासा",
+                      "पहले ही खरीद चुके हैं? मेरी खरीद जाँचें",
+                      "Already bought? Check my purchase",
+                    ),
+                  )}
+                </span>
+              </button>
             </div>
           </div>
         </div>

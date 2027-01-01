@@ -10,7 +10,7 @@ export const Route = createFileRoute("/guide")({
   head: () =>
     pageHead(
       "Poultry & App Guide",
-      "A 15-chapter Marathi guide to desi poultry farming and using the GavRan Farm app.",
+      "A 50-chapter, 150+ page Marathi guide to desi poultry farming and using the GavRan Farm app.",
       "/guide",
     ),
   component: Guide,
@@ -34,7 +34,16 @@ function Guide() {
           />
         </div>
         <EbookOffer />
-        <div className="mb-6 flex flex-wrap gap-4 text-sm text-primary">
+        <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-primary">
+          <span className="font-semibold text-muted-foreground">
+            {t(
+              text(
+                "50 धड्यांपैकी पहिले 15 विषय झलक:",
+                "50 अध्यायों में से पहले 15 विषय झलक:",
+                "Preview of chapters 01–15 out of 50:",
+              ),
+            )}
+          </span>
           {["01–05", "06–10", "11–15"].map((label, index) => (
             <a
               href={`#chapter-${index * 5 + 1}`}
@@ -95,9 +104,9 @@ function Guide() {
                   <p className="mt-3 text-sm text-muted-foreground">
                     {t(
                       text(
-                        "हे प्रकरण वाचण्यासाठी वरील बटणावरून 15 धडे व 50 पानांचे संपूर्ण ई-बुक — ₹99 (₹199 वर 50% OFF) खरेदी करा किंवा वार्षिक PRO प्लॅन (₹799 / वर्ष) घ्या.",
-                        "यह अध्याय पढ़ने के लिए ऊपर दिए गए बटन से 15 अध्यायों और 50 पेज की संपूर्ण ई-बुक — ₹99 (₹199 पर 50% OFF) खरीदें।",
-                        "Purchase the full 15-chapter, 50-page E-book — ₹99 (50% OFF on ₹199) above to unlock and read this chapter.",
+                        "हे प्रकरण वाचण्यासाठी वरील बटणावरून 50 धडे व 150+ पानांचे संपूर्ण ई-बुक — ₹99 (₹199 वर 50% OFF) खरेदी करा किंवा वार्षिक PRO प्लॅन (₹799 / वर्ष) घ्या.",
+                        "यह अध्याय पढ़ने के लिए ऊपर दिए गए बटन से 50 अध्यायों और 150+ पेज की संपूर्ण ई-बुक — ₹99 (₹199 पर 50% OFF) खरीदें।",
+                        "Purchase the full 50-chapter, 150+ page E-book — ₹99 (50% OFF on ₹199) above to unlock and read this chapter.",
                       ),
                     )}
                   </p>

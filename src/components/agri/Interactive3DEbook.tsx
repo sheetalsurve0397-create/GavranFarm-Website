@@ -136,7 +136,7 @@ export function Interactive3DEbook() {
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#D99B26]/30 pb-2">
                 <span className="text-[11px] font-bold tracking-wide text-[#D99B26]">
-                  {t(text("पान 50 · अंतिम ऑफर", "पेज 50 · अंतिम ऑफर", "Page 50 · Full Guide"))}
+                  {t(text("पान 150+ · अंतिम ऑफर", "पेज 150+ · अंतिम ऑफर", "Page 150+ · Full Guide"))}
                 </span>
                 <span className="rounded bg-[#0D2B1D] px-2 py-0.5 text-[10px] font-bold text-[#E8C57B]">
                   50% OFF
@@ -145,9 +145,9 @@ export function Interactive3DEbook() {
               <h4 className="mt-3 text-base font-bold leading-snug text-[#0D2B1D] sm:text-lg">
                 {t(
                   text(
-                    "संपूर्ण 15 धडे आणि 50 पाने आजच मिळवा",
-                    "पूरे 15 अध्याय और 50 पेज आज ही प्राप्त करें",
-                    "Unlock all 15 chapters & 50 pages",
+                    "संपूर्ण 50 धडे आणि 150+ पाने आजच मिळवा",
+                    "पूरे 50 अध्याय और 150+ पेज आज ही प्राप्त करें",
+                    "Unlock all 50 chapters & 150+ pages",
                   ),
                 )}
               </h4>
@@ -198,9 +198,9 @@ export function Interactive3DEbook() {
                 <span>
                   {t(
                     text(
-                      "संपूर्ण 15 धडे वाचा (₹99)",
-                      "पूरे 15 अध्याय पढ़ें (₹99)",
-                      "Read All 15 Chapters (₹99)",
+                      "संपूर्ण 50 धडे वाचा (₹99)",
+                      "पूरे 50 अध्याय पढ़ें (₹99)",
+                      "Read All 50 Chapters (₹99)",
                     ),
                   )}
                 </span>
@@ -430,7 +430,7 @@ export function Interactive3DEbook() {
               <div>
                 <div className="flex items-center justify-between border-b border-[#D99B26]/30 pb-2 text-[11px] font-bold text-[#D99B26]">
                   <span>
-                    {t(text("अनुक्रमणिका · 15 धडे", "अनुक्रमणिका · 15 अध्याय", "Index · 15 Chapters"))}
+                    {t(text("अनुक्रमणिका · 50 धडे", "अनुक्रमणिका · 50 अध्याय", "Index · 50 Chapters"))}
                   </span>
                   <span className="tabular-nums">02</span>
                 </div>
@@ -479,9 +479,9 @@ export function Interactive3DEbook() {
                     +{" "}
                     {t(
                       text(
-                        "धडा 8 ते 15 (मार्केटिंग व नफा)",
-                        "अध्याय 8 से 15 (बिक्री व लाभ)",
-                        "Chapters 8–15 (Sales & Profit)",
+                        "धडा 8 ते 50 (मार्केटिंग व नफा)",
+                        "अध्याय 8 से 50 (बिक्री व लाभ)",
+                        "Chapters 8–50 (Sales & Profit)",
                       ),
                     )}
                   </li>
@@ -516,9 +516,9 @@ export function Interactive3DEbook() {
                 <p className="mt-1 text-xs text-[#11291E]/75">
                   {t(
                     text(
-                      "15 धडे · 50 पाने · व्यावहारिक मराठी मार्गदर्शन",
-                      "15 अध्याय · 50 पेज · व्यावहारिक मार्गदर्शन",
-                      "15 chapters · 50 pages · field guide",
+                      "50 धडे · 150+ पाने · व्यावहारिक मराठी मार्गदर्शन",
+                      "50 अध्याय · 150+ पेज · व्यावहारिक मार्गदर्शन",
+                      "50 chapters · 150+ pages · field guide",
                     ),
                   )}
                 </p>
@@ -570,7 +570,7 @@ export function Interactive3DEbook() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0B2017]/95 via-[#0B2017]/70 to-transparent px-3.5 py-2.5"
               >
                 <span className="text-[11px] font-bold text-[#E8C57B]">
-                  {t(text("15 धडे · 50 पाने", "15 अध्याय · 50 पेज", "15 Chapters · 50 Pages"))}
+                  {t(text("50 धडे · 150+ पाने", "50 अध्याय · 150+ पेज", "50 Chapters · 150+ Pages"))}
                 </span>
                 <span className="flex items-center gap-1 rounded-full border border-[#D99B26]/60 bg-[#0D2B1D]/90 px-2 py-0.5 text-[10px] font-bold text-[#FAF7F0]">
                   <BookOpen className="size-3 text-[#D99B26]" />

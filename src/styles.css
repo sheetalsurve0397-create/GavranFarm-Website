@@ -1093,3 +1093,9 @@ progress::-moz-progress-bar {
     opacity: 0;
   }
 }
+
+/* Keep the forced-desktop warning readable and thumb-friendly when Chrome scales a 980px page down onto a phone screen. */
+.forced-desktop-banner {
+  zoom: 1.5;
+}
+

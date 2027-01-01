@@ -169,9 +169,9 @@ export function ThreePillarsSection() {
               <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F0]/88">
                 {t(
                   text(
-                    "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत — 15 धड्यांची संपूर्ण मार्गदर्शिका फक्त ₹99 मध्ये.",
-                    "देशी पोल्ट्री: शुरुआत से बिक्री तक — 15 अध्यायों की संपूर्ण मार्गदर्शिका सिर्फ ₹99 में।",
-                    "Desi poultry from zero to sales — a complete 15-chapter practical guide for just ₹99.",
+                    "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत — 50 धड्यांची संपूर्ण मार्गदर्शिका फक्त ₹99 मध्ये.",
+                    "देशी पोल्ट्री: शुरुआत से बिक्री तक — 50 अध्यायों की संपूर्ण मार्गदर्शिका सिर्फ ₹99 में।",
+                    "Desi poultry from zero to sales — a complete 50-chapter practical guide for just ₹99.",
                   ),
                 )}
               </p>

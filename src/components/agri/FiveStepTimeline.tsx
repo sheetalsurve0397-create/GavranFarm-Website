@@ -10,9 +10,9 @@ const steps = [
     no: "01",
     title: text("अभ्यास आणि ज्ञान", "अध्ययन और ज्ञान", "Study & Knowledge"),
     desc: text(
-      "15 धड्यांच्या मराठी ई-बुकमधून अचूक माहिती",
-      "15 अध्यायों की ई-बुक से सटीक जानकारी",
-      "Accurate guidance from the 15-chapter Marathi e-book",
+      "50 धड्यांच्या मराठी ई-बुकमधून अचूक माहिती",
+      "50 अध्यायों की ई-बुक से सटीक जानकारी",
+      "Accurate guidance from the 50-chapter Marathi e-book",
     ),
   },
   {

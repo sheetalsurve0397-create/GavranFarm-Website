@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Crown,
   Lock,
+  ReceiptText,
   Smartphone,
   Sparkles,
 } from "lucide-react";
@@ -35,13 +36,16 @@ import { useLang, useT } from "@/lib/i18n";
 import {
   FARM_OFFER,
   WHATSAPP_DISPLAY,
+  buildPurchaseAccessUrl,
   buildRazorpayPaymentUrl,
   getPlanRedirectUrl,
   isValidIndianMobile,
   normalizeIndianMobile,
   whatsappLink,
+  whatsappPurchaseHelpMessage,
   whatsappSupportMessage,
   type PaymentPlanId,
+  type PurchaseLookupTarget,
 } from "@/lib/site";
 
 const PENDING_STORAGE_KEY = "gavranfarm_pending_mobile_payment";
@@ -55,6 +59,7 @@ type PendingPaymentState = {
 type PaymentModalContextValue = {
   openPayment: (plan: PaymentPlanId) => void;
   closePayment: () => void;
+  openCheckPurchase: (target?: PurchaseLookupTarget) => void;
 };
 
 const PaymentModalContext = createContext<PaymentModalContextValue | null>(null);
@@ -157,11 +162,15 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
   const t = useT();
   const { lang } = useLang();
   const inputRef = useRef<HTMLInputElement>(null);
+  const lookupInputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [plan, setPlan] = useState<PaymentPlanId>("yearly");
   const [mobile, setMobile] = useState("");
   const [step, setStep] = useState<"enter" | "verify">("enter");
   const [error, setError] = useState<string | null>(null);
+  const [lookupOpen, setLookupOpen] = useState(false);
+  const [lookupTarget, setLookupTarget] = useState<PurchaseLookupTarget>("ebook");
+  const [lookupError, setLookupError] = useState<string | null>(null);
 
   useEffect(() => {
     const saved = readPendingPayment();
@@ -176,6 +185,7 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
     if (saved?.mobile && isValidIndianMobile(saved.mobile)) {
       setMobile(saved.mobile);
     }
+    setLookupOpen(false);
     setStep("enter");
     setError(null);
     setOpen(true);
@@ -186,12 +196,24 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
     setError(null);
   }, []);
 
+  const openCheckPurchase = useCallback((nextTarget: PurchaseLookupTarget = "ebook") => {
+    const saved = readPendingPayment();
+    if (saved?.mobile && isValidIndianMobile(saved.mobile)) {
+      setMobile(saved.mobile);
+    }
+    setOpen(false);
+    setLookupTarget(nextTarget);
+    setLookupError(null);
+    setLookupOpen(true);
+  }, []);
+
   const cleanMobile = normalizeIndianMobile(mobile);
   const mobileValid = isValidIndianMobile(cleanMobile);
   const meta = PLAN_META[plan];
   const PlanIcon = meta.icon;
   const paymentUrl = buildRazorpayPaymentUrl(plan, cleanMobile);
   const redirectUrl = getPlanRedirectUrl(plan, cleanMobile);
+  const lookupUrl = buildPurchaseAccessUrl(lookupTarget, cleanMobile);
 
   const handleInvalidSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -209,6 +231,22 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const handleLookupInvalidSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!mobileValid) {
+      setLookupError(
+        t(
+          text(
+            "कृपया पेमेंटवेळी वापरलेला योग्य 10-अंकी मोबाईल नंबर टाका.",
+            "कृपया भुगतान के समय इस्तेमाल किया गया सही 10-अंकों का मोबाइल नंबर डालें।",
+            "Please enter the valid 10-digit mobile number used during payment.",
+          ),
+        ),
+      );
+      lookupInputRef.current?.focus();
+    }
+  };
+
   const handleStartPayment = () => {
     setError(null);
     savePendingPayment({
@@ -219,7 +257,19 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
     setStep("verify");
   };
 
-  const value = useMemo(() => ({ openPayment, closePayment }), [openPayment, closePayment]);
+  const handleLookupOpen = () => {
+    setLookupError(null);
+    savePendingPayment({
+      plan: lookupTarget === "ebook" ? "ebook" : "yearly",
+      mobile: cleanMobile,
+      startedAt: Date.now(),
+    });
+  };
+
+  const value = useMemo(
+    () => ({ openPayment, closePayment, openCheckPurchase }),
+    [openPayment, closePayment, openCheckPurchase],
+  );
 
   return (
     <PaymentModalContext.Provider value={value}>
@@ -493,6 +543,173 @@ export function PaymentModalProvider({ children }: { children: ReactNode }) {
               </div>
             )}
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Check My Purchase Dialog */}
+      <Dialog open={lookupOpen} onOpenChange={setLookupOpen}>
+        <DialogContent className="max-w-md overflow-hidden rounded-3xl border-2 border-[#D99B26]/65 bg-[#FAF7F0] p-0 text-[#0D2B1D] shadow-lift">
+          <div className="bg-gradient-to-br from-[#0D2B1D] via-[#113524] to-[#16422D] px-6 pt-6 pb-5 text-[#FAF7F0]">
+            <div className="flex items-center gap-2 pr-6">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#F4C95D]/50 bg-[#F4C95D]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#F4C95D]">
+                <ReceiptText className="size-3.5" aria-hidden="true" />
+                {t(text("आधीच खरेदी केली?", "पहले ही खरीद चुके हैं?", "Already Purchased?"))}
+              </span>
+            </div>
+            <DialogHeader className="mt-3 text-left">
+              <DialogTitle className="text-xl font-extrabold text-[#FAF7F0] sm:text-2xl">
+                {t(text("माझी खरेदी तपासा", "मेरी खरीद जाँचें", "Check My Purchase"))}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-[#FAF7F0]/80 sm:text-sm">
+                {t(
+                  text(
+                    "पेमेंटवेळी वापरलेला 10-अंकी मोबाईल नंबर टाका आणि तुमचे ई-बुक किंवा PRO ॲप लगेच उघडा.",
+                    "भुगतान के समय दिया गया 10-अंकों का मोबाइल नंबर डालें और अपनी ई-बुक या PRO ऐप तुरंत खोलें।",
+                    "Enter the 10-digit mobile number used at payment to open your e-book or PRO app.",
+                  ),
+                )}
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+
+          <form onSubmit={handleLookupInvalidSubmit} className="space-y-4 px-6 py-5 sm:py-6">
+            <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E6DFD3] bg-[#F3EDE2] p-1">
+              <button
+                type="button"
+                onClick={() => setLookupTarget("ebook")}
+                className={
+                  lookupTarget === "ebook"
+                    ? "flex items-center justify-center gap-1.5 rounded-lg bg-[#0D2B1D] px-3 py-2 text-xs font-bold text-[#F4C95D] shadow-xs transition-colors sm:text-sm"
+                    : "flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#0D2B1D]/80 transition-colors hover:bg-white/60 sm:text-sm"
+                }
+              >
+                <BookOpen className="size-4 shrink-0" aria-hidden="true" />
+                <span>{t(text("मराठी ई-बुक", "मराठी ई-बुक", "E-Book"))}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLookupTarget("pro")}
+                className={
+                  lookupTarget === "pro"
+                    ? "flex items-center justify-center gap-1.5 rounded-lg bg-[#0D2B1D] px-3 py-2 text-xs font-bold text-[#F4C95D] shadow-xs transition-colors sm:text-sm"
+                    : "flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#0D2B1D]/80 transition-colors hover:bg-white/60 sm:text-sm"
+                }
+              >
+                <Crown className="size-4 shrink-0" aria-hidden="true" />
+                <span>{t(text("PRO ॲप", "PRO ऐप", "PRO App"))}</span>
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="gavran-check-purchase-input"
+                className="flex items-center gap-1.5 text-sm font-bold text-[#0D2B1D]"
+              >
+                <Smartphone className="size-4 text-[#8C6112]" aria-hidden="true" />
+                {t(
+                  text(
+                    "तुमचा नोंदणीकृत 10-अंकी मोबाईल नंबर",
+                    "आपका पंजीकृत 10-अंकों का मोबाइल नंबर",
+                    "Your registered 10-digit mobile number",
+                  ),
+                )}
+              </Label>
+              <div className="flex items-center overflow-hidden rounded-xl border-2 border-[#D99B26]/65 bg-white shadow-xs transition-colors focus-within:border-[#0D2B1D] focus-within:ring-2 focus-within:ring-[#D99B26]/35">
+                <span className="border-r border-[#E6DFD3] bg-[#F3EDE2] px-3.5 py-3 text-base font-bold text-[#0D2B1D] select-none">
+                  +91
+                </span>
+                <Input
+                  ref={lookupInputRef}
+                  id="gavran-check-purchase-input"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  autoFocus
+                  maxLength={14}
+                  placeholder={t(
+                    text(
+                      "10 अंकी मोबाईल नंबर टाका",
+                      "10 अंकों का मोबाइल नंबर डालें",
+                      "Enter 10-digit mobile number",
+                    ),
+                  )}
+                  value={cleanMobile}
+                  onChange={(e) => {
+                    const next = normalizeIndianMobile(e.target.value);
+                    setMobile(next);
+                    if (lookupError) setLookupError(null);
+                  }}
+                  className="h-12 border-0 bg-transparent px-3.5 text-lg font-bold tracking-wider text-[#0D2B1D] tabular-nums shadow-none placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:text-[#465B50]/70 focus-visible:ring-0"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                {lookupError ? (
+                  <p className="font-semibold text-destructive">{lookupError}</p>
+                ) : mobileValid ? (
+                  <p className="inline-flex items-center gap-1 font-semibold text-[#1B8A4B]">
+                    <Check className="size-3.5" aria-hidden="true" />
+                    {t(text("नंबर योग्य आहे", "नंबर सही है", "Valid mobile number"))}
+                  </p>
+                ) : (
+                  <p className="text-[#465B50]">
+                    {lookupTarget === "ebook" ? "ebook.gavranfarm.in" : "app.gavranfarm.in"}
+                  </p>
+                )}
+                <span className="shrink-0 font-semibold text-[#465B50] tabular-nums">
+                  {cleanMobile.length}/10
+                </span>
+              </div>
+            </div>
+
+            {mobileValid ? (
+              <a
+                href={lookupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleLookupOpen}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D99B26] to-[#F4C95D] px-6 text-base font-extrabold text-[#0D2B1D] shadow-soft transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D2B1D] focus-visible:ring-offset-2"
+              >
+                <span>
+                  {lookupTarget === "ebook"
+                    ? t(text("माझे ई-बुक उघडा", "मेरी ई-बुक खोलें", "Open My E-Book"))
+                    : t(text("माझे PRO ॲप उघडा", "मेरा PRO ऐप खोलें", "Open My PRO App"))}
+                </span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <Button
+                type="submit"
+                variant="gold"
+                size="xl"
+                className="w-full font-extrabold shadow-soft"
+              >
+                <span>
+                  {lookupTarget === "ebook"
+                    ? t(text("माझे ई-बुक उघडा", "मेरी ई-बुक खोलें", "Open My E-Book"))
+                    : t(text("माझे PRO ॲप उघडा", "मेरा PRO ऐप खोलें", "Open My PRO App"))}
+                </span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Button>
+            )}
+
+            <p className="border-t border-[#E6DFD3] pt-3 text-center text-xs leading-relaxed text-[#465B50]">
+              {t(
+                text(
+                  "पेमेंट होऊनही अ‍ॅक्सेस मिळाला नाही का? ",
+                  "भुगतान के बाद भी एक्सेस नहीं मिला? ",
+                  "Paid but didn't get access? ",
+                ),
+              )}
+              <a
+                href={whatsappLink(whatsappPurchaseHelpMessage(lang, lookupTarget, cleanMobile))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#0D2B1D] underline decoration-[#D99B26] underline-offset-2 hover:text-[#16422D]"
+              >
+                {t(text("WhatsApp वर मदत घ्या", "WhatsApp पर मदद लें", "Get help on WhatsApp"))}
+              </a>
+            </p>
+          </form>
         </DialogContent>
       </Dialog>
     </PaymentModalContext.Provider>

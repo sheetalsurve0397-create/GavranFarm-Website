@@ -22,11 +22,12 @@ describe("Official offer", () => {
     expect(FARM_OFFER.ebook).toBe(99);
     expect(FARM_OFFER.ebookOriginal).toBe(199);
   });
-  it("describes the e-book as 15 chapters and 50 pages", () => {
+  it("describes the e-book as 50 chapters and 150+ pages with 15 preview chapters", () => {
+    expect(FARM_OFFER.ebookChapters).toBe(50);
+    expect(FARM_OFFER.ebookPages).toBe(150);
     expect(chapters).toHaveLength(15);
-    expect(FARM_OFFER.ebookPages).toBe(50);
   });
-  it("groups the 15 chapters into three groups of five", () => {
+  it("groups the 15 preview chapters into three groups of five", () => {
     expect([
       chapters.slice(0, 5).length,
       chapters.slice(5, 10).length,
